@@ -5,7 +5,7 @@ meta: Zo richt je als glazenwasser je Google Bedrijfsprofiel in: de juiste categ
 h1: Je Bedrijfsprofiel als glazenwasser: stap voor stap
 zoekwoord: google bedrijfsprofiel glazenwasser
 datePublished: 2026-10-24
-dateModified: 2026-11-19
+dateModified: 2026-11-23
 og: ["Google Bedrijfsprofiel", "voor glazenwassers", "Stap voor stap: categorie, werkgebied, foto's,", "updates en reviews."]
 gerelateerd: ["wat-is-geo", "meer-reviews-glazenwasser"]
 faq: [{"vraag": "Mag ik 'glazenwasser' en mijn plaatsnaam in mijn bedrijfsnaam zetten?", "antwoord": "Alleen als dat echt je bedrijfsnaam is, zoals op je bus, je facturen en je website. Google staat niet toe dat je zoekwoorden, plaatsnamen of diensten aan je naam toevoegt. Die horen in je categorie, je diensten en je beschrijving."}, {"vraag": "Moet ik mijn huisadres op mijn profiel laten zien?", "antwoord": "Nee. Komen klanten niet naar jou toe, dan moet je je adres zelfs verbergen. Je stelt in plaats daarvan een servicegebied in met de plaatsen waar je werkt."}, {"vraag": "Hoeveel plaatsen kan ik als werkgebied instellen?", "antwoord": "Maximaal 20 servicegebieden, en de grens ligt niet verder dan ongeveer 2 uur rijden van je bedrijf. Een straal rond je adres instellen kan niet; je kiest plaatsen, postcodes of andere gebieden."}, {"vraag": "Mag ik klanten korting geven als ze een review schrijven?", "antwoord": "Nee. Google verbiedt elke beloning in ruil voor een review, ook korting of een gratis extra beurt. Vragen om een eerlijke review mag wel, zolang je het iedereen vraagt en niemand onder druk zet."}, {"vraag": "Hoe vaak moet ik een update plaatsen?", "antwoord": "Daar is geen regel voor. Updates die ouder zijn dan zes maanden worden wel gearchiveerd. Een paar keer per maand een korte update met een foto houdt je profiel zichtbaar actief, en dat kost je hooguit tien minuten."}]
@@ -50,7 +50,7 @@ Werk je vanuit huis en komen klanten niet naar jou toe? Dan ben je voor Google e
 - De grens ligt niet verder dan ongeveer **2 uur rijden** van je bedrijf.
 - Een straal rond je adres kan niet; je kiest echt gebieden.
 
-Zet hier de plaatsen en kernen waar je je rondes rijdt, niet de hele provincie. Wie in Berkel-Enschot werkt maar niet in Tilburg-Noord, zet Berkel-Enschot erin. Een wijziging kan tot 48 uur duren voordat hij zichtbaar is.
+Zet hier de plaatsen en kernen waar je je rondes rijdt, niet de hele provincie. Wie in Berkel-Enschot werkt maar niet in Tilburg-Noord, zet Berkel-Enschot erin. Een wijziging kan tot 48 uur duren voordat hij zichtbaar is. Waar je dit precies instelt en wanneer je je adres wel laat staan, lees je in [je servicegebied in Google instellen](/kennis/servicegebied-google-instellen).
 
 ## Stap 5: diensten, beschrijving, openingstijden en contact
 

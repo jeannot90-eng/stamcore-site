@@ -29,6 +29,7 @@
 | 2026-11-12 | Gepland kennisartikel live (taak kennisartikel-publiceren): klanten-werven-glazenwasser | https://stam-core.nl/kennis/klanten-werven-glazenwasser | kennis: klanten-werven-glazenwasser |
 | 2026-11-16 | Gepland kennisartikel live (taak kennisartikel-publiceren): negatieve-review-reageren | https://stam-core.nl/kennis/negatieve-review-reageren | kennis: negatieve-review-reageren |
 | 2026-11-19 | Gepland kennisartikel live (taak kennisartikel-publiceren): winter-glazenwasser-omzet | https://stam-core.nl/kennis/winter-glazenwasser-omzet | kennis: winter-glazenwasser-omzet |
+| 2026-11-23 | Gepland kennisartikel live (taak kennisartikel-publiceren): servicegebied-google-instellen | https://stam-core.nl/kennis/servicegebied-google-instellen | kennis: servicegebied-google-instellen |
 
 ## Indexering aangevraagd (Search Console)
 
