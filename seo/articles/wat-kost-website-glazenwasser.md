@@ -5,7 +5,7 @@ meta: Wat kost een website voor een glazenwasser? Zelf bouwen, freelancer of bur
 h1: Wat kost een website voor een glazenwasser in 2026?
 zoekwoord: wat kost een website glazenwasser
 datePublished: 2026-11-10
-dateModified: 2026-11-10
+dateModified: 2026-11-26
 og: ["Wat kost een website", "voor een glazenwasser?", "Eenmalig, per jaar en je eigen tijd:", "zo vergelijk je eerlijk."]
 gerelateerd: ["website-traag-op-mobiel", "google-bedrijfsprofiel-glazenwasser"]
 faq: [{"vraag": "Is een Google Bedrijfsprofiel genoeg, zonder website?", "antwoord": "Voor een start kan het. Het profiel is gratis en laat je in Google Maps verschijnen. Maar een profiel heeft weinig ruimte om per dienst en per plaats uit te leggen wat je doet, en veel klanten zoeken je na een tip van de buren nog even op. Een eenvoudige site met je diensten en werkgebied vult dat gat."}, {"vraag": "Is een gratis websitebouwer goed genoeg?", "antwoord": "Om te proberen wel. Let op wat er bij de gratis versie ontbreekt: vaak kun je geen eigen domeinnaam koppelen en staat er reclame van de bouwer op je site. Voor een bedrijf dat vertrouwen moet uitstralen, wil je minstens je eigen domeinnaam. Reken dus met de betaalde versie."}, {"vraag": "Van wie is de website als ik hem laat maken?", "antwoord": "Wie de site maakt, heeft automatisch het auteursrecht. Spreek daarom vooraf schriftelijk af dat de website, de teksten en de domeinnaam van jou worden. Dan kun je later aanpassen of overstappen zonder toestemming te vragen of extra te betalen."}, {"vraag": "Kan ik klein beginnen en later uitbreiden?", "antwoord": "Ja, en dat is vaak verstandig. Begin met een homepage, een pagina per dienst en je werkgebied. Pagina's per plaats of een boekingsmodule kunnen erbij als je ziet waar de aanvragen vandaan komen. Vraag wel vooraf wat een extra pagina later kost."}]
@@ -69,7 +69,7 @@ De prijs gaat vooral omhoog door het aantal pagina's en wie de teksten schrijft.
 
 - **Een pagina per dienst.** Ramen, zonnepanelen, dakgoten, kozijnen, zakelijk. Iemand die zonnepanelen wil laten reinigen, wil een pagina over zonnepanelen zien, niet een regel onderaan je homepage.
 - **Je werkgebied in beeld.** De plaatsen en wijken waar je echt rijdt. Een pagina per plaats kost meer werk, maar helpt om gevonden te worden waar je al een ronde hebt.
-- **Een aanvraag in een minuut.** Adres, soort woning, gewenste frequentie. Hoe korter het formulier, hoe vaker iemand het afmaakt.
+- **Een aanvraag in een minuut.** Adres, soort woning, gewenste frequentie. Hoe korter het formulier, hoe vaker iemand het afmaakt. Zet er ook bij wat een beurt ongeveer kost; waarom dat helpt, lees je in [prijzen op je website zetten: wel of niet](/kennis/prijzen-op-website).
 - **Echte foto's.** Je bus, je werk, je team. Die maak je zelf, en dat scheelt geld en levert betere foto's op dan stockbeelden.
 - **Snel op mobiel.** Je klant zoekt op zijn telefoon. Een zwaar thema met sliders en plugins kost later meer aan onderhoud en verbeteren. Lees ook [waarom een website traag kan zijn op mobiel](/kennis/website-traag-op-mobiel).
 

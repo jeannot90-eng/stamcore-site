@@ -1,5 +1,5 @@
 ---
-status: concept
+status: live
 title: Prijzen op je website zetten: wel of niet? | Stam Core
 meta: Prijzen op je website zetten als vakman of servicebedrijf? De voor- en nadelen, vanaf-prijzen, prijs per klus en wat de regels van de ACM zeggen.
 h1: Prijzen op je website zetten: wel of niet?

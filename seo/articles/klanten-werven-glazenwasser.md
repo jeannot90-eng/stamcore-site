@@ -5,7 +5,7 @@ meta: Klanten werven als glazenwasser zonder geld te verbranden: wijkgericht wer
 h1: Klanten werven als glazenwasser: wat werkt echt?
 zoekwoord: klanten werven glazenwasser
 datePublished: 2026-11-12
-dateModified: 2026-11-19
+dateModified: 2026-11-26
 og: ["Klanten werven", "als glazenwasser", "Wijkgericht, dichter rijden", "en beter gevonden worden."]
 gerelateerd: ["google-bedrijfsprofiel-glazenwasser", "meer-reviews-glazenwasser"]
 faq: [{"vraag": "Werkt flyeren nog als glazenwasser?", "antwoord": "Ja, als je het gericht doet. Een flyer in de straten waar je al wast, met de dag waarop je er toch bent, werkt beter dan duizend flyers in een wijk waar je nog niemand hebt. Zet er je telefoonnummer, WhatsApp en een QR-code naar je site op."}, {"vraag": "Moet ik korting geven aan nieuwe klanten?", "antwoord": "Dat hoeft niet. Een eerste beurt met korting trekt vooral mensen die op prijs kiezen. Een duidelijke vaste prijs en het gemak van een vaste dag overtuigen vaak beter. Wil je toch iets geven, koppel het dan aan een abonnement in plaats van aan één beurt."}, {"vraag": "Hoe snel levert lokale SEO klanten op?", "antwoord": "Dat valt niet te beloven. Een goed ingericht Bedrijfsprofiel en pagina's per plaats hebben tijd nodig voordat Google ze laat zien. Reken eerder in maanden dan in weken, en blijf in de tussentijd gewoon werven in de wijken waar je al rijdt."}]
@@ -69,7 +69,7 @@ Mond-tot-mond is voor de meeste glazenwassers nog steeds de grootste bron van ni
 Een paar dingen kosten vooral geld of tijd:
 
 - **Overal tegelijk werven.** Liever één wijk goed vullen dan vijf wijken half.
-- **Concurreren op de laagste prijs.** Klanten die voor de laagste prijs komen, vertrekken ook weer voor de laagste prijs. En je ronde wordt er niet winstgevender van.
+- **Concurreren op de laagste prijs.** Klanten die voor de laagste prijs komen, vertrekken ook weer voor de laagste prijs. En je ronde wordt er niet winstgevender van. Laat liever op je site zien wat een beurt kost, zodat klanten weten waar ze aan toe zijn. Hoe je dat aanpakt, lees je in [prijzen op je website zetten](/kennis/prijzen-op-website).
 - **Reviews kopen of belonen.** Google haalt die weg en kan je profiel beperken. Vraag gewoon iedereen op dezelfde manier.
 - **Losse advertenties zonder pagina erachter.** Wie op een advertentie klikt en op een trage of algemene pagina landt, haakt af.
 
