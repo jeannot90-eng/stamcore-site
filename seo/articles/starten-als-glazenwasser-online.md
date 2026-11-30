@@ -1,11 +1,11 @@
 ---
-status: concept
+status: live
 title: Starten als glazenwasser: vindbaar vanaf dag één | Stam Core
 meta: Starten als glazenwasser en meteen gevonden worden: een goede naam en domein, je Google Bedrijfsprofiel, de eerste reviews en een eenvoudige website.
 h1: Net gestart als glazenwasser? Zo ben je vanaf dag één vindbaar
 zoekwoord: starten als glazenwasser
-datePublished: 2026-12-28
-dateModified: 2026-12-28
+datePublished: 2026-11-30
+dateModified: 2026-11-30
 og: ["Starten als", "glazenwasser", "Naam, profiel, eerste reviews", "en een eenvoudige website."]
 gerelateerd: ["google-bedrijfsprofiel-glazenwasser", "wat-kost-website-glazenwasser"]
 faq: [{"vraag": "Heb ik meteen een website nodig?", "antwoord": "Een Google Bedrijfsprofiel is de eerste stap, en levert in het begin vaak de meeste aanvragen op. Een eenvoudige website met je diensten, je werkgebied en een belknop maakt je daarna een stuk geloofwaardiger. Hij hoeft niet groot te zijn om te werken."}, {"vraag": "Moet ik me inschrijven bij KVK voordat ik begin?", "antwoord": "Als je als ondernemer aan de slag gaat, schrijf je je in bij KVK. Daarmee krijg je onder meer een KVK-nummer, dat je ook op je website en facturen zet. Wat er verder bij komt kijken, zoals btw en verzekeringen, bespreek je het best met een boekhouder of adviseur."}, {"vraag": "Hoe kom ik aan mijn eerste reviews?", "antwoord": "Vraag iedere eerste klant om een eerlijke review, met een directe link via WhatsApp. Familie en vrienden die geen klant zijn, laat je erbuiten: Google verbiedt reviews van mensen met een persoonlijke band met het bedrijf."}]

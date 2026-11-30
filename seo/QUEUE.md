@@ -34,7 +34,7 @@ Volgorde = KENNISARTIKELEN.md §3. Titel, zoekwoord en insteek staan daar.
 | artikel | winter-glazenwasser-omzet | live | 2026-11-19 | Gepland op 2026-11-19, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | servicegebied-google-instellen | live | 2026-11-23 | Gepland op 2026-11-23, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | prijzen-op-website | live | 2026-11-26 | Gepland op 2026-11-26, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
-| artikel | starten-als-glazenwasser-online | gepland | 2026-11-30 | Concept 2026-11-10 (batch op verzoek Jeannot); taak kennisartikel-publiceren zet hem op deze datum live; gekozen als een van de 3 glazenwasserartikelen |
+| artikel | starten-als-glazenwasser-online | live | 2026-11-30 | Gepland op 2026-11-30, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | fotos-bedrijfsprofiel | gepland | 2026-12-03 | Concept 2026-11-10, op 2026-11-16 herschreven voor servicebedrijven algemeen (verzoek Jeannot: minder glazenwasserfocus); taak kennisartikel-publiceren zet hem op deze datum live |
 | artikel | whatsapp-business-tips | gepland | 2026-12-07 | Concept 2026-11-10, op 2026-11-16 herschreven voor servicebedrijven algemeen (verzoek Jeannot: minder glazenwasserfocus); taak kennisartikel-publiceren zet hem op deze datum live; slug was whatsapp-business-glazenwasser |
 | artikel | google-ads-glazenwasser | gepland | 2026-12-10 | Concept 2026-11-10 (batch op verzoek Jeannot); taak kennisartikel-publiceren zet hem op deze datum live; gekozen als een van de 3 glazenwasserartikelen |
