@@ -5,7 +5,7 @@ meta: Zo richt je als glazenwasser je Google Bedrijfsprofiel in: de juiste categ
 h1: Je Bedrijfsprofiel als glazenwasser: stap voor stap
 zoekwoord: google bedrijfsprofiel glazenwasser
 datePublished: 2026-10-24
-dateModified: 2026-11-30
+dateModified: 2026-12-03
 og: ["Google Bedrijfsprofiel", "voor glazenwassers", "Stap voor stap: categorie, werkgebied, foto's,", "updates en reviews."]
 gerelateerd: ["wat-is-geo", "meer-reviews-glazenwasser"]
 faq: [{"vraag": "Mag ik 'glazenwasser' en mijn plaatsnaam in mijn bedrijfsnaam zetten?", "antwoord": "Alleen als dat echt je bedrijfsnaam is, zoals op je bus, je facturen en je website. Google staat niet toe dat je zoekwoorden, plaatsnamen of diensten aan je naam toevoegt. Die horen in je categorie, je diensten en je beschrijving."}, {"vraag": "Moet ik mijn huisadres op mijn profiel laten zien?", "antwoord": "Nee. Komen klanten niet naar jou toe, dan moet je je adres zelfs verbergen. Je stelt in plaats daarvan een servicegebied in met de plaatsen waar je werkt."}, {"vraag": "Hoeveel plaatsen kan ik als werkgebied instellen?", "antwoord": "Maximaal 20 servicegebieden, en de grens ligt niet verder dan ongeveer 2 uur rijden van je bedrijf. Een straal rond je adres instellen kan niet; je kiest plaatsen, postcodes of andere gebieden."}, {"vraag": "Mag ik klanten korting geven als ze een review schrijven?", "antwoord": "Nee. Google verbiedt elke beloning in ruil voor een review, ook korting of een gratis extra beurt. Vragen om een eerlijke review mag wel, zolang je het iedereen vraagt en niemand onder druk zet."}, {"vraag": "Hoe vaak moet ik een update plaatsen?", "antwoord": "Daar is geen regel voor. Updates die ouder zijn dan zes maanden worden wel gearchiveerd. Een paar keer per maand een korte update met een foto houdt je profiel zichtbaar actief, en dat kost je hooguit tien minuten."}]
@@ -75,7 +75,7 @@ Begin met je **logo** en een **omslagfoto**, en voeg daarna eigen werk toe:
 - Een voor-en-na van een serre, een dakkapel of zonnepanelen.
 - Een korte video van een ronde, zonder klanten of huisnummers in beeld.
 
-Laat herkenbare klanten, kentekens en huisnummers weg, tenzij je toestemming hebt. Stockfoto's van een glimlachende glazenwasser in een overall overtuigen niemand; je eigen bus wel.
+Laat herkenbare klanten, kentekens en huisnummers weg, tenzij je toestemming hebt. Stockfoto's van een glimlachende glazenwasser in een overall overtuigen niemand; je eigen bus wel. Meer voorbeelden en tips lees je in [welke foto's werken op je Bedrijfsprofiel](/kennis/fotos-bedrijfsprofiel).
 
 ## Stap 7: updates plaatsen
 

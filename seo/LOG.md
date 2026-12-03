@@ -32,6 +32,7 @@
 | 2026-11-23 | Gepland kennisartikel live (taak kennisartikel-publiceren): servicegebied-google-instellen | https://stam-core.nl/kennis/servicegebied-google-instellen | kennis: servicegebied-google-instellen |
 | 2026-11-26 | Gepland kennisartikel live (taak kennisartikel-publiceren): prijzen-op-website | https://stam-core.nl/kennis/prijzen-op-website | kennis: prijzen-op-website |
 | 2026-11-30 | Gepland kennisartikel live (taak kennisartikel-publiceren): starten-als-glazenwasser-online | https://stam-core.nl/kennis/starten-als-glazenwasser-online | kennis: starten-als-glazenwasser-online |
+| 2026-12-03 | Gepland kennisartikel live (taak kennisartikel-publiceren): fotos-bedrijfsprofiel | https://stam-core.nl/kennis/fotos-bedrijfsprofiel | kennis: fotos-bedrijfsprofiel |
 
 ## Indexering aangevraagd (Search Console)
 

@@ -5,7 +5,7 @@ meta: Je servicegebied in je Google Bedrijfsprofiel goed instellen als je bij de
 h1: Je servicegebied in je Google Bedrijfsprofiel instellen als je bij de klant werkt
 zoekwoord: servicegebied google bedrijfsprofiel
 datePublished: 2026-11-23
-dateModified: 2026-11-23
+dateModified: 2026-12-03
 og: ["Je servicegebied", "instellen in Google", "Adres verbergen, gebieden kiezen", "en wat het wel en niet doet."]
 gerelateerd: ["google-bedrijfsprofiel-glazenwasser", "wat-is-geo"]
 faq: [{"vraag": "Moet ik mijn huisadres in Google zetten?", "antwoord": "Nee. Ontvang je geen klanten op dat adres, dan haal je het adres uit je profiel en vul je alleen je servicegebied in. Google gebruikt je adres nog wel om je bedrijf te verifiëren, maar het wordt dan niet getoond."}, {"vraag": "Word ik beter gevonden als ik meer plaatsen toevoeg?", "antwoord": "Niet automatisch. Je servicegebied laat zien waar je werkt. Of je in een plaats ook in de zoekresultaten komt, hangt af van meer, zoals afstand, reviews en hoe goed je profiel en website bij de zoekvraag passen. Kies dus de plaatsen waar je echt komt."}, {"vraag": "Hoe lang duurt het voordat een wijziging zichtbaar is?", "antwoord": "Volgens Google kan het na goedkeuring tot 48 uur duren voordat een wijziging in je servicegebied zichtbaar is. Soms wordt een wijziging eerst gecontroleerd."}, {"vraag": "Kan ik een straal rond mijn woonplaats instellen?", "antwoord": "Nee, een straal in kilometers kan niet. Je kiest plaatsen, gemeenten, postcodegebieden of regio's. Kies er hooguit twintig, binnen ongeveer twee uur rijden van je bedrijf."}, {"vraag": "Ik heb een werkplaats waar soms klanten komen. Wat dan?", "antwoord": "Ontvang je klanten op je adres, bijvoorbeeld in een showroom of werkplaats, dan mag je adres zichtbaar blijven en stel je daarnaast een servicegebied in. Komen er nooit klanten, haal het adres dan weg."}]
@@ -32,7 +32,7 @@ Er is ook een mengvorm. Heb je een werkplaats of showroom waar klanten terechtku
 4. **Ga naar Servicegebied** en typ de plaatsen, gemeenten of regio's waar je werkt. Kies ze uit de lijst die Google voorstelt.
 5. **Sla op.** Na goedkeuring kan het tot 48 uur duren voordat je de wijziging ziet.
 
-Is je profiel verder nog niet compleet, begin dan bij de basis: categorie, diensten, foto's en beschrijving. Hoe je dat aanpakt, lees je in [je Bedrijfsprofiel goed inrichten](/kennis/google-bedrijfsprofiel-glazenwasser). Dat artikel gebruikt een glazenwasser als voorbeeld, maar de stappen zijn voor elk servicebedrijf gelijk. Hier gaan we dieper in op het servicegebied zelf.
+Is je profiel verder nog niet compleet, begin dan bij de basis: categorie, diensten, foto's en beschrijving. Hoe je dat aanpakt, lees je in [je Bedrijfsprofiel goed inrichten](/kennis/google-bedrijfsprofiel-glazenwasser). Dat artikel gebruikt een glazenwasser als voorbeeld, maar de stappen zijn voor elk servicebedrijf gelijk. Welke beelden je het best kunt plaatsen, staat in [foto's voor je Google Bedrijfsprofiel](/kennis/fotos-bedrijfsprofiel). Hier gaan we dieper in op het servicegebied zelf.
 
 ## Welke plaatsen kies je?
 
