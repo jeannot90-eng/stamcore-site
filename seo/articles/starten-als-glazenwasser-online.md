@@ -5,7 +5,7 @@ meta: Starten als glazenwasser en meteen gevonden worden: een goede naam en dome
 h1: Net gestart als glazenwasser? Zo ben je vanaf dag één vindbaar
 zoekwoord: starten als glazenwasser
 datePublished: 2026-11-30
-dateModified: 2026-11-30
+dateModified: 2026-12-07
 og: ["Starten als", "glazenwasser", "Naam, profiel, eerste reviews", "en een eenvoudige website."]
 gerelateerd: ["google-bedrijfsprofiel-glazenwasser", "wat-kost-website-glazenwasser"]
 faq: [{"vraag": "Heb ik meteen een website nodig?", "antwoord": "Een Google Bedrijfsprofiel is de eerste stap, en levert in het begin vaak de meeste aanvragen op. Een eenvoudige website met je diensten, je werkgebied en een belknop maakt je daarna een stuk geloofwaardiger. Hij hoeft niet groot te zijn om te werken."}, {"vraag": "Moet ik me inschrijven bij KVK voordat ik begin?", "antwoord": "Als je als ondernemer aan de slag gaat, schrijf je je in bij KVK. Daarmee krijg je onder meer een KVK-nummer, dat je ook op je website en facturen zet. Wat er verder bij komt kijken, zoals btw en verzekeringen, bespreek je het best met een boekhouder of adviseur."}, {"vraag": "Hoe kom ik aan mijn eerste reviews?", "antwoord": "Vraag iedere eerste klant om een eerlijke review, met een directe link via WhatsApp. Familie en vrienden die geen klant zijn, laat je erbuiten: Google verbiedt reviews van mensen met een persoonlijke band met het bedrijf."}]
@@ -56,7 +56,7 @@ Een website hoeft voor een starter niet groot te zijn. Wel moet hij een paar din
 - **Laten zien wat je doet**: ramen buiten, binnen, kozijnen, en eventueel extra diensten.
 - **Laten zien waar je werkt**: de plaatsen in je werkgebied.
 - **Een duidelijke prijs of prijsindicatie**, zodat een klant weet waar hij aan toe is.
-- **Een belknop en een WhatsApp-knop**, goed zichtbaar op een telefoon.
+- **Een belknop en een WhatsApp-knop**, goed zichtbaar op een telefoon. Hoe je die knop maakt, lees je in [WhatsApp Business tips voor vakmensen](/kennis/whatsapp-business-tips).
 - **Een kort aanvraagformulier.**
 - **Je KVK-nummer en contactgegevens**, voor vertrouwen.
 - **Snel laden op een telefoon.**

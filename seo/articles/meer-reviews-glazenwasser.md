@@ -5,7 +5,7 @@ meta: Meer Google reviews krijgen als glazenwasser? Zo maak je je reviewlink en 
 h1: Zo krijg je als glazenwasser meer Google-reviews
 zoekwoord: meer google reviews krijgen
 datePublished: 2026-10-26
-dateModified: 2026-11-16
+dateModified: 2026-12-07
 og: ["Meer Google-reviews", "als glazenwasser", "Reviewlink, QR-code, het juiste moment", "en de regels van Google."]
 gerelateerd: ["google-bedrijfsprofiel-glazenwasser", "wat-is-geo"]
 faq: [{"vraag": "Hoeveel reviews heb ik nodig?", "antwoord": "Daar is geen vast getal voor. Kijk naar de drie glazenwassers die in jouw plaats bovenaan Google Maps staan: dat is je vergelijking. In onze scans van acht Brabantse steden had bijna de helft van die bedrijven minder dan tien reviews."}, {"vraag": "Wat als een klant geen Google-account heeft?", "antwoord": "Om een review te plaatsen moet de klant ingelogd zijn met een Google-account. Dat account kan ook met een bestaand e-mailadres worden aangemaakt, het hoeft geen Gmail te zijn. Wil iemand dat niet, laat het dan rusten."}, {"vraag": "Mag ik familie of vrienden om een review vragen?", "antwoord": "Alleen als ze echt klant zijn en geen persoonlijke band met het bedrijf hebben. Google verbiedt reviews bij een belangenconflict, zoals van (oud-)medewerkers of mensen met een persoonlijke band. Laat familie dus liever buiten je profiel."}, {"vraag": "Kan ik een slechte review laten verwijderen?", "antwoord": "Alleen als de review tegen het contentbeleid van Google ingaat, bijvoorbeeld omdat het geen echte ervaring is. Dan kun je hem melden. Een eerlijke maar negatieve review blijft staan; reageer er dan rustig op en los het probleem op."}]
@@ -40,7 +40,7 @@ Google heeft een directe link die de klant meteen bij het invulscherm brengt. Zo
 3. Klik op **Kopiëren** om de link te kopiëren, of deel hem direct.
 4. Wil je de QR-code? Klik er met de rechtermuisknop op en kies **Afbeelding opslaan als**.
 
-De QR-code maak je alleen op een computer, niet in de app op je telefoon. Bewaar de link op een plek waar je hem snel terugvindt, bijvoorbeeld als vaste notitie in WhatsApp of in je planningssoftware.
+De QR-code maak je alleen op een computer, niet in de app op je telefoon. Bewaar de link op een plek waar je hem snel terugvindt, bijvoorbeeld als snel antwoord in WhatsApp Business (hoe dat werkt, lees je in [WhatsApp Business tips voor vakmensen](/kennis/whatsapp-business-tips)) of in je planningssoftware.
 
 Goed om te weten: een klant moet ingelogd zijn met een Google-account om een review te plaatsen. Dat account mag ook gekoppeld zijn aan een gewoon e-mailadres. Heb je een profiel nog niet goed staan, begin dan eerst bij [je Bedrijfsprofiel goed inrichten](/kennis/google-bedrijfsprofiel-glazenwasser); reviews op een half ingevuld profiel leveren minder op.
 
