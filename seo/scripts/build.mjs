@@ -337,6 +337,13 @@ function markdown(md) {
 }
 
 const articleTpl = read('seo/templates/article.html');
+// Kop van een artikel: altijd de publicatiedatum; "bijgewerkt op" alleen als dateModified later is (een inhoudelijke wijziging).
+const datumRegel = (a) => {
+  const pub = `gepubliceerd op <time datetime="${a.datePublished}">${datumLeesbaar(a.datePublished)}</time>`;
+  return a.dateModified && a.dateModified > a.datePublished
+    ? `${pub} &middot; bijgewerkt op <time datetime="${a.dateModified}">${datumLeesbaar(a.dateModified)}</time>`
+    : pub;
+};
 const glazen = niches.glazenwasser;
 function buildArticle(a, isPreview) {
   const faq = Array.isArray(a.faq) ? a.faq.map((f) => ({ vraag: f.vraag, antwoord: fillTokens(f.antwoord) })) : [];
@@ -357,7 +364,7 @@ function buildArticle(a, isPreview) {
     ogImage: articleOg(a),
     jsonld: jsonldStr({ '@context': 'https://schema.org', '@graph': graph }),
     pijlerUrl: glazen.pijlerUrl, pijlerTitel: glazen.pijlerTitel, seoPijlerUrl: glazen.seoPijlerUrl, seoPijlerTitel: glazen.seoPijlerTitel,
-    auteur: config.bedrijf.eigenaar, dateModified: a.dateModified || a.datePublished, datumLeesbaar: datumLeesbaar(a.dateModified || a.datePublished),
+    auteur: config.bedrijf.eigenaar, datumRegel: datumRegel(a),
     bodyHtml: markdown(a.body),
     faqHtml: faq.length ? `<section class="relative py-16">
   <div class="absolute inset-x-0 top-0 h-px hairline"></div>
@@ -397,7 +404,7 @@ if (liveArticles.length) {
     pijlerUrl: glazen.pijlerUrl, pijlerTitel: glazen.pijlerTitel, seoPijlerUrl: glazen.seoPijlerUrl, seoPijlerTitel: glazen.seoPijlerTitel,
     jsonld: jsonldStr(jsonld),
     artikelenHtml: lijst.map((a) => `<a href="${a.url}" class="reveal block rounded-2xl border border-white/5 bg-slate-900/40 p-6 transition hover:border-electric-500/40">
-      <p class="text-xs text-slate-500"><time datetime="${a.dateModified || a.datePublished}">${datumLeesbaar(a.dateModified || a.datePublished)}</time></p>
+      <p class="text-xs text-slate-500"><time datetime="${a.datePublished}">${datumLeesbaar(a.datePublished)}</time></p>
       <h2 class="mt-2 font-display text-xl font-bold text-white">${esc(a.h1)}</h2>
       <p class="mt-2 text-slate-400">${esc(a.meta)}</p>
       <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-electric-400">Lees het artikel &rarr;</span>

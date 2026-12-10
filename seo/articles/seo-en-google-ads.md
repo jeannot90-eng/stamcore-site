@@ -5,7 +5,7 @@ meta: SEO en Google Ads: wat doet je vindbaarheid voor je advertenties, en ander
 h1: Wat doet SEO voor je Google Ads, en andersom?
 zoekwoord: seo en google ads
 datePublished: 2026-10-29
-dateModified: 2026-12-10
+dateModified: 2026-10-29
 og: ["SEO en Google Ads", "helpt het een het ander?", "Wat je website doet voor je advertenties,", "en wat Ads je leert over je SEO."]
 gerelateerd: ["google-bedrijfsprofiel-glazenwasser", "meer-reviews-glazenwasser"]
 faq: [{"vraag": "Kom ik hoger in de gewone zoekresultaten als ik ga adverteren?", "antwoord": "Nee. Google houdt betaalde en organische resultaten strikt gescheiden. Geld uitgeven aan Google Ads heeft geen invloed op je positie in de gratis resultaten of in Maps."}, {"vraag": "Kan ik met Google Ads stoppen als mijn SEO op orde is?", "antwoord": "Dat hangt af van hoe goed je organisch al gevonden wordt op de zoektermen die klanten opleveren. Koppel Search Console aan Google Ads en bekijk het rapport betaalde en organische zoekresultaten: daar zie je per zoekterm of je al zonder advertentie verschijnt. Bouw het dan stap voor stap af in plaats van alles in één keer stil te zetten."}, {"vraag": "Waar zie ik mijn kwaliteitsscore?", "antwoord": "In Google Ads, in het overzicht van je zoekwoorden. Voeg de kolommen voor de kwaliteitsscore en de drie onderdelen toe: verwachte klikfrequentie, advertentierelevantie en ervaring op de landingspagina."}, {"vraag": "Moet ik voor elke advertentie een aparte pagina maken?", "antwoord": "Niet voor elke advertentie, wel per dienst en eventueel per plaats. Een advertentie voor zonnepanelen reinigen hoort uit te komen op een pagina over zonnepanelen reinigen, niet op je homepage. Die pagina's helpen tegelijk je SEO."}]
