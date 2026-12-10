@@ -1,11 +1,11 @@
 ---
-status: concept
+status: live
 title: Google Ads voor glazenwassers: wanneer zinvol? | Stam Core
 meta: Google Ads voor glazenwassers: wanneer het zinvol is, hoe je je werkgebied instelt, welk budget-denken past en waarom de pagina achter je advertentie telt.
 h1: Google Ads voor glazenwassers: wanneer is het zinvol?
 zoekwoord: google ads glazenwasser
-datePublished: 2026-12-21
-dateModified: 2026-12-21
+datePublished: 2026-12-10
+dateModified: 2026-12-10
 og: ["Google Ads", "voor glazenwassers", "Wanneer het zinvol is,", "en waar je op let."]
 gerelateerd: ["seo-en-google-ads", "wat-kost-website-glazenwasser"]
 faq: [{"vraag": "Hoeveel budget heb ik nodig voor Google Ads?", "antwoord": "Daar is geen vast bedrag voor. Je bepaalt zelf een dagbudget en betaalt per klik. Begin klein, met één campagne in je eigen werkgebied, en kijk na een paar weken hoeveel aanvragen het oplevert en wat een aanvraag je kost. Dan weet je of je moet opschalen of stoppen."}, {"vraag": "Kan ik Google Ads zelf doen?", "antwoord": "Ja, maar trek er tijd voor uit. Een campagne opzetten is niet moeilijk. Hem goed houden wel: zoektermen nalopen, uitsluitingen toevoegen, je budget bijsturen. Wie het laat lopen, betaalt vaak voor klikken die niets opleveren."}, {"vraag": "Is Google Ads beter dan SEO?", "antwoord": "Ze doen iets anders. Google Ads geeft direct zichtbaarheid zolang je betaalt. SEO kost tijd, maar blijft werken als je stopt met betalen. Voor de meeste glazenwassers is een goede basis in SEO het fundament, en Google Ads een extra op momenten dat je snel klanten wilt."}]

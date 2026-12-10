@@ -34,6 +34,7 @@
 | 2026-11-30 | Gepland kennisartikel live (taak kennisartikel-publiceren): starten-als-glazenwasser-online | https://stam-core.nl/kennis/starten-als-glazenwasser-online | kennis: starten-als-glazenwasser-online |
 | 2026-12-03 | Gepland kennisartikel live (taak kennisartikel-publiceren): fotos-bedrijfsprofiel | https://stam-core.nl/kennis/fotos-bedrijfsprofiel | kennis: fotos-bedrijfsprofiel |
 | 2026-12-07 | Gepland kennisartikel live (taak kennisartikel-publiceren): whatsapp-business-tips | https://stam-core.nl/kennis/whatsapp-business-tips | kennis: whatsapp-business-tips |
+| 2026-12-10 | Gepland kennisartikel live (taak kennisartikel-publiceren): google-ads-glazenwasser | https://stam-core.nl/kennis/google-ads-glazenwasser | kennis: google-ads-glazenwasser |
 
 ## Indexering aangevraagd (Search Console)
 

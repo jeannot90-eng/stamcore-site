@@ -37,7 +37,7 @@ Volgorde = KENNISARTIKELEN.md §3. Titel, zoekwoord en insteek staan daar.
 | artikel | starten-als-glazenwasser-online | live | 2026-11-30 | Gepland op 2026-11-30, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | fotos-bedrijfsprofiel | live | 2026-12-03 | Gepland op 2026-12-03, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | whatsapp-business-tips | live | 2026-12-07 | Gepland op 2026-12-07, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
-| artikel | google-ads-glazenwasser | gepland | 2026-12-10 | Concept 2026-11-10 (batch op verzoek Jeannot); taak kennisartikel-publiceren zet hem op deze datum live; gekozen als een van de 3 glazenwasserartikelen |
+| artikel | google-ads-glazenwasser | live | 2026-12-10 | Gepland op 2026-12-10, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | offerteformulier-dat-werkt | gepland | 2026-12-14 | Concept 2026-11-10, op 2026-11-16 herschreven voor servicebedrijven algemeen (verzoek Jeannot: minder glazenwasserfocus); taak kennisartikel-publiceren zet hem op deze datum live |
 | artikel | domeinnaam-kiezen-bedrijf | gepland | 2026-12-17 | Concept 2026-11-10, op 2026-11-16 herschreven voor servicebedrijven algemeen (verzoek Jeannot: minder glazenwasserfocus); taak kennisartikel-publiceren zet hem op deze datum live; slug was domeinnaam-email-glazenwasser |
 | artikel | zonnepanelen-reinigen-extra-dienst | concept | - | Geparkeerd 2026-11-16 op verzoek Jeannot (minder glazenwasserfocus); concept blijft staan, niet gepland |
