@@ -1,0 +1,105 @@
+{
+  "plaats": "Oosterhout",
+  "slug": "oosterhout",
+  "ring": 1,
+  "kernen": ["Oosterhout", "Den Hout", "Dorst", "Oosteind"],
+  "buurplaatsen": ["dongen", "breda", "geertruidenberg", "made", "tilburg"],
+  "wikidata": "https://www.wikidata.org/wiki/Q12912978",
+  "wikipedia": "https://nl.wikipedia.org/wiki/Oosterhout_(Noord-Brabant)",
+  "bronnen": [
+    { "feit": "Gemeente Oosterhout: 58.739 inwoners op 1 januari 2026 (CBS); kernen naast de stad o.a. Den Hout, Dorst en Oosteind", "bron": "https://nl.wikipedia.org/wiki/Oosterhout_(gemeente)" },
+    { "feit": "Dubbelcentrum met de Markt en de Heuvel als centrale pleinen; de Heuvel is beschermd stadsgezicht", "bron": "https://nl.wikipedia.org/wiki/Oosterhout_(Noord-Brabant)" },
+    { "feit": "Winkelhart is het overdekte winkelcentrum Arendshof; in Dommelbergen en Oosterheide liggen de winkelcentra Arkendonk en Zuiderhout", "bron": "https://nl.wikipedia.org/wiki/Oosterhout_(Noord-Brabant)" },
+    { "feit": "Langs de havens aan het Wilhelminakanaal liggen uitgebreide bedrijventerreinen; industrieterrein Weststad met distributiecentra; betonbedrijven langs de haven", "bron": "https://nl.wikipedia.org/wiki/Oosterhout_(Noord-Brabant)" },
+    { "feit": "Bereikbaar via A27 en A59, busstation in het centrum, geen treinstation", "bron": "https://nl.wikipedia.org/wiki/Oosterhout_(Noord-Brabant)" },
+    { "feit": "Oosterhout ligt ten noorden van Breda en ten noordwesten van Tilburg", "bron": "https://nl.wikipedia.org/wiki/Oosterhout_(Noord-Brabant)" },
+    { "feit": "Lokale resultaten in Google: relevantie, afstand en bekendheid", "bron": "https://support.google.com/business/answer/7091" }
+  ],
+  "diensten": {
+    "website-laten-maken": {
+      "status": "live",
+      "title": "Website laten maken in Oosterhout | Stam Core",
+      "meta": "Website laten maken in Oosterhout? Een snelle site die laat zien wat je doet, gebouwd door een ondernemer uit Oosterhout. Eenmalig {website_eenmalig}, {btw}.",
+      "h1": "Een website laten maken in Oosterhout, door een ondernemer uit Oosterhout",
+      "intro": [
+        "Je wilt een website die klanten uit Oosterhout en omgeving laat zien wat je doet, en die ervoor zorgt dat ze bellen, appen of langskomen. Die bouw ik voor je, vanuit Oosterhout zelf.",
+        "Eén aanspreekpunt, een vaste prijs en een site die van jou is."
+      ],
+      "lokaal_titel": "Een webbouwer om de hoek",
+      "lokaal": [
+        "Stam Core zit aan de Rietbeemd in Oosterhout. Wil je eerst kennismaken, dan drinken we koffie bij mij of ik kom naar jouw zaak, werkplaats of kantoor. Dat praat makkelijker dan een videogesprek met een bureau dat je stad niet kent.",
+        "Tijdens de bouw zie je de site groeien en kun je op elk moment even bellen of binnenlopen. Na de livegang blijf ik je aanspreekpunt voor vragen en aanpassingen."
+      ],
+      "lokaal_eigen": "Naast Stam Core run ik in Oosterhout Kustermans Glas & Gevelreiniging. Ik ken dus het verschil tussen een website die er mooi uitziet en een website die werk oplevert.",
+      "ondernemen_titel": "Ondernemen in Oosterhout",
+      "ondernemen": [
+        "Oosterhout heeft een dubbelcentrum met twee pleinen: de Markt en de Heuvel. Daaromheen en in het overdekte winkelcentrum Arendshof zitten winkels en horeca. In de wijken Dommelbergen en Oosterheide liggen de winkelcentra Arkendonk en Zuiderhout, elk met een eigen publiek uit de buurt.",
+        "Een groot deel van de bedrijvigheid zit niet in het centrum, maar op de bedrijventerreinen langs het Wilhelminakanaal en op Weststad, met onder meer distributiecentra en betonbedrijven. Daar komt weinig aanloop. Wie daar zit, moet online gevonden worden door de klant die hij zoekt.",
+        "Bij de gemeente horen ook de kerkdorpen Den Hout, Dorst en Oosteind. Noem ze op je site als je er werkt, zodat iemand die op 'Dorst' of 'Oosteind' zoekt, ziet dat je daar komt.",
+        "Wat betekent dat voor je website? Een winkel of salon aan de Heuvel heeft vooral openingstijden, een route en een goede indruk van de zaak nodig. Een installateur of aannemer heeft meer aan duidelijke diensten en een werkgebied met de kernen erbij. Oosterhout heeft geen treinstation, dus wie naar je toe komt, komt met de auto, de fiets of de bus. Zet parkeren en bereikbaarheid er dus ook op."
+      ],
+      "faq_plaats": [
+        { "vraag": "Kom je ook langs in Dorst, Den Hout of Oosteind?", "antwoord": "Ja. Die kerkdorpen horen bij de gemeente Oosterhout en liggen om de hoek. Een kennismaking bij jou op de zaak of aan de keukentafel kan gewoon." },
+        { "vraag": "Werk je ook voor bedrijven in Breda of Dongen?", "antwoord": "Ja. Oosterhout is mijn thuisbasis, maar ondernemers uit Breda, Dongen, Geertruidenberg en Made zijn ook welkom. Afspreken kan daar ook, en anders bellen we of spreken we online af." }
+      ],
+      "cta_titel": "Eerst kijken hoe je huidige site ervoor staat?",
+      "cta": "Doe de gratis website-scan: je ziet direct hoe snel je site is en wat er beter kan. Liever eerst even bellen of langskomen in Oosterhout? Dat kan ook."
+    },
+    "lokale-seo": {
+      "status": "live",
+      "title": "Lokale SEO in Oosterhout | Stam Core",
+      "meta": "Lokale SEO in Oosterhout: beter gevonden worden in Google en Maps, met pagina's per dienst en kern. Door een ondernemer uit Oosterhout, vanaf {groei_pm} p/m.",
+      "h1": "Lokale SEO in Oosterhout: gevonden worden door klanten uit je eigen stad",
+      "intro": [
+        "Als iemand in Oosterhout zoekt naar wat jij doet, wil je dat hij jou vindt, in Google en in Google Maps. Daar werk ik elke maand aan, met pagina's per dienst en plaats, een bijgehouden Bedrijfsprofiel en een vaste reviewroutine.",
+        "Zonder beloftes over posities, wel met een maandoverzicht waarin je ziet hoe het loopt."
+      ],
+      "lokaal_titel": "Waarom lokale SEO uit Oosterhout zelf",
+      "lokaal": [
+        "Lokale SEO draait om plaatsnamen, wijken en wegen die je klant kent. Ik woon en werk in Oosterhout, dus ik hoef niet op te zoeken waar Arkendonk ligt of hoe je van Dorst naar Den Hout rijdt.",
+        "We spreken af in Oosterhout, bij mij aan de Rietbeemd of bij jou op de zaak. Elke maand zie je wat er gedaan is, en je kunt altijd even bellen of langskomen."
+      ],
+      "lokaal_eigen": "Ik run in Oosterhout ook een eigen bedrijf, Kustermans Glas & Gevelreiniging. Hoe lokale klanten zoeken en kiezen, merk ik dus elke week zelf.",
+      "ondernemen_titel": "Gevonden worden in Oosterhout",
+      "ondernemen": [
+        "Een zoekopdracht als 'kapper Oosterhout' of 'hovenier Oosterhout' toont bovenaan meestal een kaart met een paar bedrijven, en pas daaronder de gewone resultaten. Google kijkt daarbij naar hoe goed je profiel bij de zoekvraag past, hoe ver je weg bent en hoe bekend je bent, bijvoorbeeld door reviews.",
+        "Oosterhout is geen dorp waar iedereen iedereen kent. De gemeente telt ruim 58.000 inwoners, verdeeld over de stad en de kerkdorpen Den Hout, Dorst en Oosteind. Binnen de stad liggen wijken als Dommelbergen en Oosterheide, elk met een eigen winkelcentrum. Omdat afstand meetelt, kan iemand in Dorst in Google Maps andere bedrijven zien dan iemand aan de Markt.",
+        "Daarom werk ik met pagina's per dienst en per kern. Een schilder die ook in Oosteind werkt, krijgt daar een eigen pagina voor. Een kapsalon bij de Arendshof heeft vooral een sterk Bedrijfsprofiel nodig, met foto's, openingstijden en reviews. Een bedrijf op Weststad of langs het Wilhelminakanaal dat vooral voor andere bedrijven werkt, heeft meer aan pagina's per dienst en een werkgebied dat verder reikt dan Oosterhout zelf."
+      ],
+      "faq_plaats": [
+        { "vraag": "Heb ik ook pagina's nodig voor Dorst, Den Hout en Oosteind?", "antwoord": "Als je daar werkt wel. Ze horen bij de gemeente Oosterhout, maar het zijn eigen plaatsen met een eigen naam. Met een pagina per kern laat je zien dat je er echt komt." },
+        { "vraag": "Werk je ook aan mijn vindbaarheid in Breda of Tilburg?", "antwoord": "Ja, als je daar klanten wilt. Plaatsen buiten Oosterhout krijgen dan hun eigen pagina's. Reken er wel op dat in grotere steden meer bedrijven op dezelfde zoekwoorden gevonden willen worden." }
+      ],
+      "cta_titel": "Hoe sta je er nu voor in Oosterhout?",
+      "cta": "Doe de gratis website-scan, dan zie je direct wat er aan je site beter kan. Of bel of app me, dan kijken we samen hoe je in Google Maps te vinden bent."
+    },
+    "google-ads-uitbesteden": {
+      "status": "live",
+      "_status": "Blijft concept zolang config.prijzen.ads_beheer_pm ontbreekt (zie diensten.json → vereist_prijs).",
+      "title": "Google Ads uitbesteden in Oosterhout | Stam Core",
+      "meta": "Google Ads uitbesteden in Oosterhout: advertenties alleen in je eigen werkgebied, beheerd door een ondernemer die zelf adverteert. Budget gaat naar Google.",
+      "h1": "Google Ads uitbesteden in Oosterhout: adverteren waar je klanten zitten",
+      "intro": [
+        "Lokale SEO heeft tijd nodig. Google Ads kun je vandaag aanzetten: je advertentie kan meteen verschijnen bij de zoekopdrachten die je kiest. Ik beheer je campagnes vanuit Oosterhout, gericht op de plaatsen waar je echt werkt."
+      ],
+      "lokaal_titel": "Ads-beheer van iemand die zelf adverteert",
+      "lokaal": [
+        "Ik adverteer al jaren met Google Ads voor mijn eigen bedrijf. Ik weet wat een klik kost als het je eigen geld is, en hoe snel een campagne budget opslokt zonder dat er iemand belt.",
+        "Je kunt langskomen aan de Rietbeemd, of ik kom bij jou. Elke maand hoor je wat je advertenties hebben gedaan en wat ik heb aangepast."
+      ],
+      "lokaal_eigen": "Dat eigen bedrijf is Kustermans Glas & Gevelreiniging, net als Stam Core gevestigd in Oosterhout.",
+      "ondernemen_titel": "Adverteren in en rond Oosterhout",
+      "ondernemen": [
+        "Met Google Ads kies je zelf waar je advertentie verschijnt. Voor een ondernemer in Oosterhout is dat meestal de stad zelf, de kerkdorpen Den Hout, Dorst en Oosteind, en een straal eromheen. Adverteren in heel Noord-Brabant is zelden nodig en kost vooral budget.",
+        "Oosterhout ligt aan de A27 en de A59, met Breda ten zuiden en Tilburg ten zuidoosten. Werk je ook voor klanten in die steden, dan neem je ze apart mee, met een eigen budget en eigen advertentieteksten. Zo zie je per plaats wat het oplevert.",
+        "Een zaak in het centrum, bij de Markt, de Heuvel of de Arendshof, adverteert anders dan een bedrijf op Weststad. De een wil mensen naar de winkel krijgen, de ander wil een offerteaanvraag van een ander bedrijf. Daar hoort een andere campagne bij, met andere zoekwoorden en een andere pagina waarop je advertentie uitkomt."
+      ],
+      "faq_plaats": [
+        { "vraag": "Kun je alleen in Oosterhout en de kerkdorpen adverteren?", "antwoord": "Ja. In Google Ads stel je precies in op welke plaatsen of binnen welke straal je advertenties verschijnen. Zo betaal je niet voor klikken van mensen buiten je werkgebied." },
+        { "vraag": "Werk je ook voor bedrijven in Dongen of Geertruidenberg?", "antwoord": "Ja, ondernemers uit Dongen, Geertruidenberg en de rest van de regio zijn ook welkom. Langskomen kan, en anders spreken we online af." }
+      ],
+      "cta_titel": "Is je site klaar voor advertenties?",
+      "cta": "Een advertentie is zo goed als de pagina waarop hij uitkomt. Doe de gratis website-scan, of bel of app me om je plannen te bespreken."
+    }
+  }
+}

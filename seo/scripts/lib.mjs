@@ -180,3 +180,33 @@ export function resolveUrl(url) {
   }
   return null;
 }
+
+// ── Lokaal spoor (LOKAAL-PLAN.md) ───────────────────────────────────────────
+// Stam Core als lokaal webbureau: pijlers (/website-laten-maken, /lokale-seo), /werkgebied en dienst × plaats.
+// Een dienst met vereist_prijs blijft concept zolang die prijs niet in config.prijzen staat (tenzij publiceren_zonder_prijs).
+export function loadLokaal() {
+  const base = 'seo/lokaal';
+  if (!exists(`${base}/diensten.json`)) return null;
+  const d = readJson(`${base}/diensten.json`);
+  const plaatsDir = path.join(SEO, 'lokaal', 'plaatsen');
+  const plaatsen = (fs.existsSync(plaatsDir) ? fs.readdirSync(plaatsDir) : [])
+    .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
+    .map((f) => ({ ...readJson(`${base}/plaatsen/${f}`), _file: `${base}/plaatsen/${f}` }));
+  const page = (slug) => ({ slug, url: `/${slug}`, file: `${slug}.html`, canonical: `${SITE}/${slug}` });
+  for (const x of d.diensten) {
+    if (x.pijler) { x.pijlerUrl = `/${x.key}`; x.pijlerTitel = x.naam; }
+    x.prijsOk = !x.vereist_prijs || config.prijzen[x.vereist_prijs] != null || !!x.publiceren_zonder_prijs;
+  }
+  const pijlers = d.diensten.filter((x) => x.pijler).map((x) => {
+    const { data, body } = parseFrontmatter(read(`${base}/pijlers/${x.key}.md`));
+    return { ...data, body, dienst: x, ...page(x.key) };
+  });
+  const paginas = [];
+  for (const p of plaatsen) for (const x of d.diensten) {
+    const pd = p.diensten?.[x.key];
+    if (!pd) continue;
+    const live = pd.status === 'live' && x.prijsOk;
+    paginas.push({ ...page(`${x.key}-${p.slug}`), plaats: p, dienst: x, d: pd, status: live ? 'live' : 'concept', geblokkeerd: pd.status === 'live' && !x.prijsOk });
+  }
+  return { ...d, plaatsen, pijlers, paginas, werkgebied: page('werkgebied') };
+}

@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { ROOT, SITE, config, exists, today, loadNiches, loadCities, loadArticles, cityInfo } from './lib.mjs';
+import { ROOT, SITE, config, exists, today, loadNiches, loadCities, loadArticles, cityInfo, loadLokaal } from './lib.mjs';
 
 const git = (...args) => { try { return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { return ''; } };
 function fileDate(file) {
@@ -22,6 +22,13 @@ for (const s of config.statischeSitemap) {
 for (const c of loadCities().filter((c) => c.status === 'live').sort((a, b) => a.slug.localeCompare(b.slug))) {
   const info = cityInfo(c, niches[c.niche]);
   entries.push({ loc: info.canonical, lastmod: c.gewijzigd || c.gepubliceerd || today(), priority: '0.7' });
+}
+// Lokaal spoor: pijlers, /werkgebied en live dienst × plaats-pagina's (lastmod uit git, zoals de vaste pagina's).
+const L = loadLokaal();
+if (L) {
+  for (const pj of L.pijlers) if (exists(pj.file)) entries.push({ loc: pj.canonical, lastmod: fileDate(pj.file), priority: '0.9' });
+  if (exists(L.werkgebied.file)) entries.push({ loc: L.werkgebied.canonical, lastmod: fileDate(L.werkgebied.file), priority: '0.8' });
+  for (const pg of L.paginas.filter((p) => p.status === 'live')) if (exists(pg.file)) entries.push({ loc: pg.canonical, lastmod: fileDate(pg.file), priority: '0.8' });
 }
 const liveArtikelen = loadArticles().filter((a) => a.status === 'live');
 if (liveArtikelen.length && exists('kennis/index.html')) {

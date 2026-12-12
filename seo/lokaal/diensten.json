@@ -1,0 +1,90 @@
+{
+  "_uitleg": "Lokaal spoor (LOKAAL-PLAN.md): Stam Core als lokaal webbureau. Per dienst de gedeelde blokken, FAQ-pool en paginapatronen. Plaatsen staan in seo/lokaal/plaatsen/{slug}.json. Draai daarna `npm run build`.",
+  "bedrijfsprofiel": "https://maps.google.com/?cid=17300764218077348729",
+  "_bedrijfsprofiel": "Google Bedrijfsprofiel van Stam Core (Maps, cid). Gevonden en gecontroleerd op 2026-12-12.",
+  "verboden_branche": "schoonma|glazenwas|glasbewas|gevelreinig|ramen was|toiletverhuur",
+  "_verboden_branche": "LOKAAL-PLAN §1.4: geen schoonmaak- of glazenwassersbedrijven als voorbeeldbranche op de lokale pagina's. Tekst tussen <!-- branche-ok --> en <!-- /branche-ok --> (de cases en de zin over Kustermans) telt niet mee.",
+  "cases": [
+    { "naam": "Clean up support Nederland", "url": "/werk.html#cleanup", "status": "mag",
+      "tekst": "Nieuw merk, een website, lokale SEO met pagina's per plaats, een ingericht Google Bedrijfsprofiel en een vaste reviewlink. Lighthouse geeft de site 100 voor SEO en 100 voor Best Practices. De eerste aanvraag via het contactformulier kwam binnen op 25 november 2026." },
+    { "naam": "Toilethelden.nl", "url": "/werk.html#toilethelden", "status": "mag",
+      "tekst": "Een nieuw verhuurmerk met een eigen website. De eerste aanvraag via het contactformulier kwam binnen op 25 november 2026." },
+    { "naam": "Autorijschool Lisette", "status": "wacht-op-livegang",
+      "_status": "Pas noemen na livegang (gepland 1 januari 2027) en na akkoord van de klant. seo:check faalt zolang de naam op een lokale pagina staat." }
+  ],
+  "diensten": [
+    {
+      "key": "website-laten-maken",
+      "naam": "Website laten maken",
+      "kort": "Website",
+      "wa_onderwerp": "een nieuwe website",
+      "pijler": true,
+      "serviceType": "Website laten maken voor ondernemers",
+      "anker_plaats": "Website laten maken in {plaats}",
+      "krijg_titel": "Wat je krijgt",
+      "krijg": [
+        { "titel": "Een website die bij je bedrijf past", "tekst": "Geen sjabloon met jouw logo erop, maar een site rond wat jij doet en wat je klant wil weten: je diensten, je werkgebied, je prijzen of werkwijze en hoe je bereikbaar bent." },
+        { "titel": "Snel en goed op mobiel", "tekst": "De meeste bezoekers komen via hun telefoon. De site laadt snel, leest prettig op een klein scherm en de knop om te bellen of te appen staat waar je duim hem zoekt." },
+        { "titel": "Klaar voor Google", "tekst": "Titels, beschrijvingen, koppen en structuur kloppen vanaf de eerste dag. Je Google Bedrijfsprofiel richt ik in en koppel ik aan de site." },
+        { "titel": "Hosting en onderhoud geregeld", "tekst": "Je hoeft niets te installeren of bij te werken. Hosting en onderhoud zitten in elk pakket. De website, het domein en de teksten zijn van jou." }
+      ],
+      "faq_pool": [
+        { "vraag": "Wat kost een website laten maken?", "antwoord": "De website kost {website_eenmalig} eenmalig. Daarna betaal je {start_pm} per maand voor hosting en onderhoud (pakket Start). Wil je ook gevonden worden in je regio, dan kies je een pakket met lokale SEO. Alle bedragen zijn {btw}." },
+        { "vraag": "Van wie is de website?", "antwoord": "Van jou: de website, het domein, de teksten en de pagina's. Stop je later, dan neem je alles mee." },
+        { "vraag": "Moet ik zelf teksten en foto's aanleveren?", "antwoord": "Je vertelt wat je doet, voor wie en waar. De teksten schrijf ik op basis van dat gesprek, en jij leest ze na. Eigen foto's van je werk, je team of je zaak werken het best; heb je die niet, dan zoeken we samen een oplossing." }
+      ]
+    },
+    {
+      "key": "lokale-seo",
+      "naam": "Lokale SEO",
+      "kort": "Lokale SEO",
+      "wa_onderwerp": "lokale SEO",
+      "pijler": true,
+      "serviceType": "Lokale SEO voor ondernemers",
+      "anker_plaats": "Lokale SEO in {plaats}",
+      "krijg_titel": "Wat lokale SEO inhoudt",
+      "krijg": [
+        { "titel": "Pagina's per dienst en plaats", "tekst": "Elke maand komen er nieuwe pagina's bij voor de diensten die je levert en de plaatsen waar je werkt. Elke pagina heeft eigen inhoud, zodat Google ziet wat je doet en waar." },
+        { "titel": "Je Bedrijfsprofiel bijgehouden", "tekst": "Categorieën, diensten, werkgebied, openingstijden en foto's houd ik actueel. Dat profiel bepaalt voor een groot deel of je in Google Maps verschijnt." },
+        { "titel": "Reviews zonder gedoe", "tekst": "Je krijgt een vaste reviewlink, een QR-code en een kant-en-klaar appje. Dat verstuur je zelf na de klus, op het moment dat je klant tevreden is." },
+        { "titel": "Elke maand een overzicht", "tekst": "Je ziet hoe vaak je in Google gevonden wordt, hoe vaak mensen doorklikken en hoe vaak ze je vanuit Google bellen. Zonder jargon." }
+      ],
+      "faq_pool": [
+        { "vraag": "Wat kost lokale SEO?", "antwoord": "Lokale SEO zit in de pakketten Groei ({groei_pm} per maand) en Top ({top_pm} per maand), plus de website van {website_eenmalig} eenmalig. Beide pakketten lopen minimaal 3 maanden en zijn daarna per maand opzegbaar. Alle bedragen zijn {btw}." },
+        { "vraag": "Wanneer zie ik resultaat?", "antwoord": "Dat valt niet te beloven en ik doe het ook niet. Nieuwe pagina's moeten eerst door Google gevonden en opgenomen worden. Reken eerder in maanden dan in weken. In je maandoverzicht zie je precies hoe het loopt." },
+        { "vraag": "Stuur jij reviewverzoeken naar mijn klanten?", "antwoord": "Nee. Jij kent je klanten en weet wanneer ze tevreden zijn. Je krijgt van mij de link, de QR-code en een tekstje; versturen doe je zelf." }
+      ]
+    },
+    {
+      "key": "google-ads-uitbesteden",
+      "naam": "Google Ads uitbesteden",
+      "kort": "Google Ads",
+      "wa_onderwerp": "Google Ads",
+      "pijler": false,
+      "pijlerUrl": "/werkgebied",
+      "pijlerTitel": "Werkgebied",
+      "serviceType": "Google Ads-beheer voor lokale ondernemers",
+      "anker_plaats": "Google Ads in {plaats}",
+      "vereist_prijs": "ads_beheer_pm",
+      "publiceren_zonder_prijs": false,
+      "_vereist_prijs": "LOKAAL-PLAN §5: deze pagina's blijven concept (alleen _preview) zolang config.prijzen.ads_beheer_pm ontbreekt, tenzij publiceren_zonder_prijs op true staat (besluit Jeannot).",
+      "krijg_titel": "Wat Ads-beheer inhoudt",
+      "krijg": [
+        { "titel": "Campagnes op je eigen werkgebied", "tekst": "Je advertenties verschijnen alleen bij mensen in de plaatsen waar je echt werkt, en alleen op zoekwoorden waar een klant achter zit." },
+        { "titel": "Een pagina die past bij de advertentie", "tekst": "Wie op je advertentie klikt, komt op een pagina over precies die dienst in precies die plaats. Niet op een algemene homepage waar hij zelf moet zoeken." },
+        { "titel": "Budget apart en in jouw account", "tekst": "Het advertentiebudget betaal je rechtstreeks aan Google, vanuit je eigen account. Je ziet zelf wat er uitgegeven wordt. Het beheer is een apart bedrag." },
+        { "titel": "Bijsturen op wat het oplevert", "tekst": "Zoekwoorden die niets opleveren gaan eruit, wat werkt krijgt meer ruimte. Je hoort elke maand wat er is aangepast en waarom." }
+      ],
+      "faq_pool": [
+        { "vraag": "Zit het advertentiebudget in de prijs?", "antwoord": "Nee. Het advertentiebudget gaat rechtstreeks van jouw account naar Google. Het beheer is een apart bedrag, zodat je altijd ziet wat waarheen gaat." },
+        { "vraag": "Hoeveel aanvragen levert Google Ads op?", "antwoord": "Dat hangt af van je branche, je budget en je werkgebied, en het valt niet vooraf te beloven. Wat wel zo is: een advertentie staat er meteen, terwijl SEO tijd nodig heeft om op te bouwen." },
+        { "vraag": "Kan ik Ads combineren met lokale SEO?", "antwoord": "Ja. Ads levert direct zichtbaarheid op, SEO bouwt op wat blijft. De pagina's per dienst en plaats die je voor SEO maakt, zijn ook de beste landingspagina's voor je advertenties." }
+      ]
+    }
+  ],
+  "ringen": [
+    { "ring": 1, "titel": "Oosterhout", "plaatsen": ["Oosterhout"], "tekst": "Hier zit Stam Core. Hier begin ik, en hier spreek je me het makkelijkst." },
+    { "ring": 2, "titel": "Rondom Oosterhout", "plaatsen": ["Breda", "Tilburg", "Dongen", "Geertruidenberg", "Raamsdonksveer", "Made"], "tekst": "Plaatsen op korte afstand van Oosterhout. Pagina's per plaats volgen; zit je hier, dan kun je nu ook al bij me terecht." },
+    { "ring": 3, "titel": "West-Brabant en verder", "plaatsen": ["Etten-Leur", "Waalwijk", "Roosendaal", "Bergen op Zoom", "Drimmelen"], "tekst": "Iets verder weg, maar nog steeds in de buurt. Afspreken kan hier ook, net als bellen of beeldbellen." }
+  ]
+}

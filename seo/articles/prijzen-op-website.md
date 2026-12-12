@@ -86,3 +86,5 @@ Gebruik je Google Ads, dan helpt een pagina met duidelijke prijzen ook daar: wie
 Prijzen op je website zetten levert meestal meer en betere aanvragen op dan "prijs op aanvraag". Kies een vaste prijs, een tarief met een rekenvoorbeeld, een eerlijke vanaf-prijs of voorbeeldklussen. Houd je aan de regels: voor particulieren inclusief btw en zonder verrassingen achteraf.
 
 Ook Stam Core zet de eigen prijzen gewoon op de site: kijk maar op de [pagina met prijzen](/prijzen). Hoe een prijzenpagina past in een complete site voor een servicebedrijf, zie je op onze [website voor glazenwassers](/website-glazenwasser), en [wat zo'n website kost](/kennis/wat-kost-website-glazenwasser) lees je in een apart artikel.
+
+Zit je in Oosterhout of de kerkdorpen eromheen en wil je een nieuwe site met je prijzen erop? Kijk bij [een website laten maken in Oosterhout](/website-laten-maken-oosterhout).

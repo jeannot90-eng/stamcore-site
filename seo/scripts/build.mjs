@@ -17,7 +17,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
   ROOT, GENERATOR_MARK, PREVIEW_DIR, config, SITE, read, exists, esc, slugify, asParagraphs, euro, datumLeesbaar, today,
-  TOKENS, fillTokens, render, loadNiches, loadCities, loadArticles, cityInfo, isExcluded, parseScan, analyseScan,
+  TOKENS, fillTokens, render, loadNiches, loadCities, loadArticles, cityInfo, isExcluded, parseScan, analyseScan, loadLokaal,
 } from './lib.mjs';
 import { kiesKansen } from './kansen.mjs';
 import { offers as pakketOffers, pakketPartials } from './pakketten.mjs';
@@ -145,6 +145,24 @@ const partials = {
   ...Object.fromEntries(['header', 'footer', 'scripts', 'scanblok'].map((n) => [n, read(`templates/partials/${n}.html`).trimEnd()])),
   ...pakketPartials(), // prijsblokken uit seo/config.json (zie pakketten.mjs)
 };
+// Footer-kolom "Werkgebied" met de live lokale pagina's (LOKAAL-PLAN.md §6). Vóór het renderen, zodat elke pagina dezelfde footer krijgt.
+const L = loadLokaal();
+if (L) {
+  const lokaalLive = L.paginas.filter((p) => p.status === 'live');
+  const lnk = (href, label) => `          <li><a class="text-slate-300 transition hover:text-white" href="${href}">${esc(label)}</a></li>`;
+  const kolom = `
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Werkgebied</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+${[...lokaalLive.map((o) => lnk(o.url, fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))), lnk('/werkgebied', 'Alle plaatsen')].join('\n')}
+        </ul>
+      </div>
+      `;
+  const src = read('templates/partials/footer.html');
+  const out = replaceBetween(src, '<!-- WERKGEBIED:START -->', '<!-- WERKGEBIED:END -->', kolom, 'templates/partials/footer.html');
+  if (out !== src) fs.writeFileSync(path.join(ROOT, 'templates/partials/footer.html'), out);
+  partials.footer = out.trimEnd();
+}
 const fillPartials = (src) => src.replace(/<!-- partial:(\w+) -->[\s\S]*?<!-- \/partial:\1 -->/g, (m, n) => {
   if (!partials[n]) { errors.push(`onbekende partial "${n}"`); return m; }
   return `<!-- partial:${n} -->\n${partials[n]}\n<!-- /partial:${n} -->`;
@@ -454,6 +472,253 @@ for (const niche of Object.values(niches)) {
     kennisHtml: kennisList(niche),
   })));
   console.log(`✓ ${niche.seoPijlerUrl}`);
+}
+
+// ── 4b. Lokaal spoor (LOKAAL-PLAN.md): pijlers, /werkgebied en dienst × plaats ─────────
+if (L) {
+  const lokaalTpl = read('seo/templates/lokaal.html');
+  const paras = (arr) => asParagraphs(arr).map((t) => `<p>${mdInline(fillTokens(t))}</p>`).join('\n        ');
+  const kop = (label, h2) => `<span class="reveal text-sm font-semibold uppercase tracking-[0.18em] text-electric-400">${esc(label)}</span>
+    <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">${esc(h2)}</h2>`;
+  const sectie = (inner, { uniek = false, breed = false, id = '' } = {}) => `${uniek ? '<!-- uniek -->\n' : ''}<section${id ? ` id="${id}"` : ''} class="relative py-20 sm:py-24">
+  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
+  <div class="mx-auto ${breed ? 'max-w-7xl' : 'max-w-3xl'} px-6">
+    ${inner}
+  </div>
+</section>${uniek ? '\n<!-- /uniek -->' : ''}`;
+  const knoppen = (scanUrl, wa) => `<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href="${scanUrl}" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-electric-700 px-7 py-4 text-base font-semibold text-white shadow-lg shadow-electric-500/25 transition hover:bg-electric-600 sm:w-auto">Doe de gratis website-scan</a>
+        <a href="${wa}" target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-7 py-4 text-base font-semibold text-white transition hover:bg-white/10 sm:w-auto">App via WhatsApp</a>
+      </div>`;
+  const hero = ({ crumbs, h1, intro, scanUrl, wa }) => `<section class="glow-grid relative overflow-hidden pt-40 pb-16 sm:pt-48 sm:pb-20">
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent,#020617)]"></div>
+  <div class="mx-auto max-w-7xl px-6">
+    <!-- uniek -->
+    <nav aria-label="Broodkruimel" class="text-center text-sm text-slate-400">
+      ${crumbs.map(([n, u]) => (u ? `<a href="${u}" class="transition hover:text-white">${esc(n)}</a>` : `<span class="text-slate-300">${esc(n)}</span>`)).join(' <span class="px-1 text-slate-600">/</span> ')}
+    </nav>
+    <div class="mx-auto mt-6 max-w-4xl text-center">
+      <h1 class="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl">${esc(h1)}</h1>
+      <div class="mx-auto mt-7 max-w-2xl space-y-4 text-left text-lg leading-relaxed text-slate-300 sm:text-center">
+        ${paras(intro)}
+      </div>
+      <!-- /uniek -->
+      ${knoppen(scanUrl, wa)}
+    </div>
+  </div>
+</section>`;
+  const krijgHtml = (x) => sectie(`${kop(x.kort, fillTokens(x.krijg_titel))}
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2">
+      ${x.krijg.map((k) => `<li class="reveal rounded-3xl border border-white/5 card-sheen p-7">
+        <h3 class="font-display text-lg font-bold text-white">${esc(k.titel)}</h3>
+        <p class="mt-3 text-slate-400">${esc(fillTokens(k.tekst))}</p>
+      </li>`).join('\n      ')}
+    </ul>`, { breed: false });
+  const casesLive = L.cases.filter((c) => c.status === 'mag');
+  const casesHtml = `<!-- branche-ok -->
+${sectie(`${kop('Uit de praktijk', 'Recent werk')}
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      ${casesLive.map((c) => `<div class="reveal rounded-3xl border border-white/5 bg-slate-900/40 p-7">
+        <h3 class="font-display text-lg font-bold text-white">${esc(c.naam)}</h3>
+        <p class="mt-3 text-slate-400">${esc(c.tekst)}</p>
+        <a href="${c.url}" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-electric-400 transition hover:gap-2 hover:text-white">Bekijk de case &rarr;</a>
+      </div>`).join('\n      ')}
+    </div>
+    <p class="reveal mt-8 text-slate-400">Benieuwd wat klanten over Stam Core zeggen? <a href="${L.bedrijfsprofiel}" target="_blank" rel="noopener" class="font-semibold text-electric-400 transition hover:text-white">Lees de reviews op Google</a>.</p>`)}
+<!-- /branche-ok -->`;
+  const prijzenHtml = (x) => (x.vereist_prijs && config.prijzen[x.vereist_prijs] == null
+    ? sectie(`${kop('Kosten', 'Wat het kost')}
+    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+      <p>Het beheer spreken we per opdracht af, afhankelijk van je werkgebied en het aantal campagnes. Het advertentiebudget betaal je apart en rechtstreeks aan Google.</p>
+      <p>Heb je nog geen website, of past je site niet bij je advertenties? Bekijk dan de <a href="/prijzen" class="font-semibold text-electric-400 transition hover:text-white">pakketten en prijzen</a> voor een website.</p>
+    </div>`)
+    : `<section class="relative py-20 sm:py-24">
+  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
+  <div class="mx-auto max-w-5xl px-6">
+    ${kop('Prijzen', 'Wat het kost')}
+    <!-- partial:pakketcompact --><!-- /partial:pakketcompact -->
+  </div>
+</section>`);
+  const faqHtml = (plaatsFaq, pool) => sectie(`${kop('Vragen', 'Veelgestelde vragen')}
+    <div class="mt-10 space-y-4">
+      <!-- uniek -->
+      ${plaatsFaq.map(faqItemHtml).join('\n      ')}
+      <!-- /uniek -->
+      ${pool.map(faqItemHtml).join('\n      ')}
+    </div>`);
+  const faqFill = (arr) => (arr || []).map((f) => ({ vraag: fillTokens(f.vraag), antwoord: fillTokens(f.antwoord) }));
+  const ctaHtml = (titel, tekst, scanUrl, wa) => `<section class="relative py-20">
+  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
+  <div class="mx-auto max-w-4xl px-6">
+    <div class="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-slate-900/60 to-slate-950 p-10 text-center sm:p-14">
+      <!-- uniek -->
+      <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">${esc(titel)}</h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-slate-300">${esc(fillTokens(tekst))}</p>
+      <!-- /uniek -->
+      ${knoppen(scanUrl, wa)}
+      <p class="mt-6 text-sm text-slate-400">Of bel <a href="tel:${config.bedrijf.telefoonIntl}" class="font-semibold text-electric-400 transition hover:text-white">${esc(config.bedrijf.telefoon)}</a>. Langskomen kan op ${esc(config.bedrijf.straat)} in ${esc(config.bedrijf.plaats)}, op afspraak.</p>
+    </div>
+  </div>
+</section>`;
+  const pill = (href, label) => `<li><a href="${href}" class="${pillCls}">${esc(label)}</a></li>`;
+  const livePaginas = L.paginas.filter((p) => p.status === 'live');
+  const lokaalPage = ({ title, meta, canonical, jsonld, mainHtml, preview = false }) => finish(render(lokaalTpl, {
+    ...sharedVars, slug: '', title, meta: fillTokens(meta), canonical, robotsMeta: preview ? noindex : '', ogImage: OG, jsonld: jsonldStr(jsonld), mainHtml,
+  }));
+  const plaatsCity = (p) => ({ '@type': 'City', name: p.plaats, sameAs: [p.wikidata, p.wikipedia].filter(Boolean) });
+
+  // Dienst × plaats
+  for (const pg of L.paginas) {
+    const { plaats: p, dienst: x, d } = pg;
+    const preview = pg.status !== 'live';
+    const scanUrl = `/website-scan?bron=${pg.slug}`;
+    const wa = waUrl(`Hoi Jeannot, ik heb een bedrijf in ${p.plaats} en heb een vraag over ${x.wa_onderwerp}.`);
+    const faqPlaats = faqFill(d.faq_plaats), pool = faqFill(x.faq_pool);
+    const andereDiensten = L.paginas.filter((o) => o.plaats === p && o !== pg && o.status === 'live');
+    const buren = (p.buurplaatsen || []).map((s) => L.paginas.find((o) => o.plaats.slug === s && o.dienst === x && o.status === 'live')).filter(Boolean);
+    const jsonld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Service', '@id': `${pg.canonical}#service`, name: d.h1, serviceType: x.serviceType, url: pg.canonical,
+        provider: { '@id': `${SITE}/#organization` }, areaServed: plaatsCity(p),
+        ...(x.vereist_prijs && config.prijzen[x.vereist_prijs] == null ? {} : { offers }) },
+      breadcrumb([['Home', `${SITE}/`], [x.pijlerTitel, `${SITE}${x.pijlerUrl}`], [p.plaats, pg.canonical]]),
+      faqPage([...faqPlaats, ...pool]),
+    ] };
+    const main = [
+      hero({ crumbs: [['Home', '/'], [x.pijlerTitel, x.pijlerUrl], [p.plaats]], h1: d.h1, intro: d.intro, scanUrl, wa }),
+      sectie(`${kop('Lokaal', d.lokaal_titel)}
+    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+        ${paras(d.lokaal)}
+        <!-- branche-ok --><p>${mdInline(d.lokaal_eigen)}</p><!-- /branche-ok -->
+    </div>`, { uniek: true }),
+      sectie(`${kop(p.plaats, d.ondernemen_titel)}
+    <ul class="reveal mt-6 flex flex-wrap gap-2">${p.kernen.map((k) => `<li class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">${esc(k)}</li>`).join('')}</ul>
+    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+        ${paras(d.ondernemen)}
+    </div>`, { uniek: true }),
+      krijgHtml(x),
+      casesHtml,
+      prijzenHtml(x),
+      faqHtml(faqPlaats, pool),
+      ctaHtml(d.cta_titel, d.cta, scanUrl, wa),
+      `<section class="relative pb-20">
+  <div class="mx-auto max-w-4xl px-6 text-center">
+    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Meer in ${esc(p.plaats)} en omgeving</p>
+    <ul class="mt-5 flex flex-wrap justify-center gap-3">
+      ${[...andereDiensten.map((o) => pill(o.url, fillTokens(o.dienst.anker_plaats, { plaats: p.plaats }))),
+        ...buren.map((o) => pill(o.url, fillTokens(x.anker_plaats, { plaats: o.plaats.plaats }))),
+        pill('/werkgebied', 'Werkgebied: alle plaatsen')].join('\n      ')}
+    </ul>
+    <p class="mt-6 text-sm text-slate-500"><a href="${x.pijlerUrl}" class="transition hover:text-white">&larr; ${esc(x.pijlerTitel)}</a></p>
+  </div>
+</section>`,
+    ].join('\n\n');
+    const html = lokaalPage({ title: d.title, meta: d.meta, canonical: pg.canonical, jsonld, mainHtml: main, preview });
+    if (preview) { write(`${PREVIEW_DIR}/${pg.file}`, html); console.log(`◌ concept → ${PREVIEW_DIR}/${pg.file}${pg.geblokkeerd ? `  (wacht op prijs: config.prijzen.${x.vereist_prijs})` : ''}`); }
+    else { write(pg.file, html); console.log(`✓ ${pg.url}`); }
+  }
+
+  // Pijlers
+  for (const pj of L.pijlers) {
+    const x = pj.dienst;
+    const scanUrl = `/website-scan?bron=${pj.slug}`;
+    const wa = waUrl(`Hoi Jeannot, ik heb een vraag over ${x.wa_onderwerp} voor mijn bedrijf.`);
+    const faq = [...faqFill(pj.faq), ...faqFill(x.faq_pool)];
+    const perPlaats = livePaginas.filter((o) => o.dienst === x);
+    const jsonld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Service', '@id': `${pj.canonical}#service`, name: x.naam, serviceType: x.serviceType, url: pj.canonical,
+        provider: { '@id': `${SITE}/#organization` }, areaServed: L.plaatsen.filter((p) => p.ring === 1).map(plaatsCity), offers },
+      breadcrumb([['Home', `${SITE}/`], [x.naam, pj.canonical]]),
+      faqPage(faq),
+    ] };
+    const main = [
+      hero({ crumbs: [['Home', '/'], [x.naam]], h1: fillTokens(pj.h1), intro: pj.intro, scanUrl, wa }),
+      `<section class="relative py-16 sm:py-20">
+  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
+  <div class="mx-auto max-w-3xl space-y-5 px-6 text-lg leading-relaxed text-slate-300">
+      ${markdown(pj.body)}
+  </div>
+</section>`,
+      krijgHtml(x),
+      perPlaats.length ? sectie(`${kop('Per plaats', `${x.naam} bij jou in de buurt`)}
+    <ul class="reveal mt-8 flex flex-wrap gap-3">
+      ${perPlaats.map((o) => pill(o.url, fillTokens(x.anker_plaats, { plaats: o.plaats.plaats }))).join('\n      ')}
+      ${pill('/werkgebied', 'Het hele werkgebied')}
+    </ul>`) : '',
+      casesHtml,
+      prijzenHtml(x),
+      faqHtml([], faq),
+      ctaHtml('Even sparren over je bedrijf?', 'Doe de gratis website-scan en zie direct hoe je site ervoor staat. Of bel of app me, dan kijken we samen wat je nodig hebt.', scanUrl, wa),
+    ].filter(Boolean).join('\n\n');
+    write(pj.file, lokaalPage({ title: pj.title, meta: pj.meta, canonical: pj.canonical, jsonld, mainHtml: main }));
+    console.log(`✓ ${pj.url}`);
+  }
+
+  // Werkgebied
+  {
+    const wg = L.werkgebied;
+    const jsonld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'CollectionPage', '@id': `${wg.canonical}#pagina`, name: 'Werkgebied', url: wg.canonical, inLanguage: 'nl-NL',
+        publisher: { '@id': `${SITE}/#organization` },
+        mainEntity: { '@type': 'ItemList', itemListElement: livePaginas.map((o, i) => ({ '@type': 'ListItem', position: i + 1, url: o.canonical, name: o.d.h1 })) } },
+      breadcrumb([['Home', `${SITE}/`], ['Werkgebied', wg.canonical]]),
+    ] };
+    const ringHtml = L.ringen.map((r) => {
+      const links = livePaginas.filter((o) => o.plaats.ring === r.ring);
+      return `<div class="reveal rounded-3xl border border-white/5 bg-slate-900/40 p-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-electric-400">Ring ${r.ring}</p>
+        <h3 class="mt-2 font-display text-xl font-bold text-white">${esc(r.titel)}</h3>
+        <p class="mt-3 text-slate-400">${esc(r.tekst)}</p>
+        <ul class="mt-5 flex flex-wrap gap-2">${r.plaatsen.map((n) => `<li class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">${esc(n)}</li>`).join('')}</ul>
+        ${links.length ? `<ul class="mt-5 space-y-2">${links.map((o) => `<li><a href="${o.url}" class="font-semibold text-electric-400 transition hover:text-white">${esc(fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))} &rarr;</a></li>`).join('')}</ul>` : ''}
+      </div>`;
+    }).join('\n      ');
+    const main = [
+      hero({ crumbs: [['Home', '/'], ['Werkgebied']], h1: 'Werkgebied: ondernemers in en rond Oosterhout',
+        intro: ['Stam Core zit in Oosterhout. Daar begin ik, en van daaruit werk ik ring voor ring verder: eerst de stad zelf, dan de plaatsen eromheen, dan de rest van West-Brabant.', 'Zo blijf ik dichtbij genoeg om langs te komen en ken ik de plaatsen waar ik pagina\'s voor schrijf.'],
+        scanUrl: '/website-scan?bron=werkgebied', wa: waUrl('Hoi Jeannot, ik heb een bedrijf in de regio en heb een vraag over mijn website.') }),
+      sectie(`${kop('Per ring', 'Waar ik werk')}
+    <div class="mt-10 grid gap-5">
+      ${ringHtml}
+    </div>`, { breed: false }),
+      sectie(`${kop('Diensten', 'Wat ik voor je doe')}
+    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+      <p>Ik bouw websites voor ondernemers en zorg dat ze gevonden worden in hun eigen regio. Lees meer over <a href="/website-laten-maken" class="font-semibold text-electric-400 transition hover:text-white">een website laten maken</a> of over <a href="/lokale-seo" class="font-semibold text-electric-400 transition hover:text-white">lokale SEO</a>. Wat het kost, staat op de pagina met <a href="/prijzen" class="font-semibold text-electric-400 transition hover:text-white">prijzen</a>.</p>
+      <p>Zit je buiten deze plaatsen? Dan kun je ook bij me terecht. We bellen of spreken online af, en je site wordt net zo goed.</p>
+    </div>`),
+      sectie(`${kop('Waarom ringen', 'Eerst dichtbij, dan verder')}
+    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+      <p>Een pagina over een plaats is alleen goed als hij over die plaats gaat: de kernen, de winkelgebieden, de bedrijventerreinen en hoe ondernemers daar gevonden worden. Dat schrijf ik het best over plaatsen die ik ken. Daarom begin ik in Oosterhout en breid ik uit naar de plaatsen eromheen.</p>
+      <p>Een nieuwe ring komt pas als de pagina's van de vorige ring door Google zijn opgenomen. Zo groeit het werkgebied stap voor stap, zonder lege pagina's met alleen een andere plaatsnaam.</p>
+    </div>`),
+      ctaHtml('Ondernemer in de regio?', 'Doe de gratis website-scan en zie direct hoe je site ervoor staat, of bel of app me voor een kennismaking.', '/website-scan?bron=werkgebied', waUrl('Hoi Jeannot, ik wil graag kennismaken.')),
+    ].join('\n\n');
+    write(wg.file, lokaalPage({ title: 'Werkgebied: Oosterhout en omgeving | Stam Core', meta: 'Stam Core werkt vanuit Oosterhout voor ondernemers in de stad, de kerkdorpen en de regio eromheen. Bekijk per plaats wat ik doe voor je website en vindbaarheid.', canonical: wg.canonical, jsonld, mainHtml: main }));
+    console.log(`✓ ${wg.url}`);
+  }
+
+  // Homepage-blok "Werkgebied"
+  if (exists('index.html')) {
+    const home = `
+<!-- ================= WERKGEBIED (gegenereerd uit seo/lokaal) ================= -->
+<section id="werkgebied" class="relative py-24 sm:py-28">
+  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="reveal text-sm font-semibold uppercase tracking-[0.18em] text-electric-400">Werkgebied</span>
+      <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Ondernemer in Oosterhout of omgeving?</h2>
+      <p class="reveal mt-5 text-lg text-slate-400">Stam Core zit aan de Rietbeemd in Oosterhout. Ondernemers uit de buurt spreek ik het liefst gewoon in het echt.</p>
+    </div>
+    <ul class="reveal mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3">
+${livePaginas.map((o) => `      ${pill(o.url, fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))}`).join('\n')}
+      ${pill('/werkgebied', 'Het hele werkgebied')}
+    </ul>
+  </div>
+</section>
+`;
+    const src = read('index.html');
+    const out = replaceBetween(src, '<!-- WERKGEBIED-HOME:START -->', '<!-- WERKGEBIED-HOME:END -->', home, 'index.html');
+    if (out !== src) write('index.html', out);
+  }
 }
 
 // ── 5. Oude gegenereerde pagina's opruimen ───────────────────────────────────

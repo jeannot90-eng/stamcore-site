@@ -86,3 +86,5 @@ Wil je ook buiten je eigen woonplaats gevonden worden, dan helpt het servicegebi
 Je servicegebied laat Google en klanten zien waar je werkt, zonder dat je huisadres online staat. Kies alleen de plaatsen waar je echt komt, maximaal twintig. Wil je in die plaatsen ook gevonden worden, zorg dan voor een pagina per plaats, reviews en overal dezelfde gegevens.
 
 Wil je weten of je website goed laat zien waar je werkt? Doe de [gratis website-scan](/website-scan?bron=kennis-servicegebied-google-instellen). Binnen een minuut zie je hoe je site scoort op snelheid en vindbaarheid.
+
+Heb je een bedrijf in of rond Oosterhout en wil je dat iemand anders dit voor je bijhoudt? Lees wat [lokale SEO in Oosterhout](/lokale-seo-oosterhout) inhoudt.

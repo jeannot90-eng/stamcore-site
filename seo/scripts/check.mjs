@@ -8,13 +8,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   ROOT, SITE, PREVIEW_DIR, config, read, exists, slugify, words, loadNiches, loadCities, loadArticles, cityInfo, isExcluded,
-  visibleText, uniqueText, trigrams, jaccard, resolveUrl,
+  visibleText, uniqueText, trigrams, jaccard, resolveUrl, loadLokaal,
 } from './lib.mjs';
 import { TOEGESTANE_BEDRAGEN } from './pakketten.mjs';
 
 const niches = loadNiches();
 const cities = loadCities();
 const articles = loadArticles();
+const L = loadLokaal();
 
 // ── Welke pagina's? ─────────────────────────────────────────────────────────
 const pages = [];
@@ -36,6 +37,17 @@ for (const a of articles) {
   add(live ? a.file : `${PREVIEW_DIR}/${a.file}`, 'artikel', a.url, { preview: !live });
 }
 
+// Lokaal spoor (LOKAAL-PLAN.md): pijlers, /werkgebied en dienst × plaats (concepten in _preview).
+if (L) {
+  for (const pj of L.pijlers) add(pj.file, 'lokaal-pijler', pj.url, { isPijler: true, lokaal: true });
+  add(L.werkgebied.file, 'werkgebied', L.werkgebied.url, { isPijler: true, lokaal: true });
+  for (const pg of L.paginas) {
+    const live = pg.status === 'live';
+    add(live ? pg.file : `${PREVIEW_DIR}/${pg.file}`, 'lokaal', pg.url, { preview: !live, lokaal: true, pg });
+    if (live && !exists(pg.file)) pages.push({ file: pg.file, type: 'lokaal', url: pg.url, missing: true });
+  }
+}
+
 // Titels/meta/h1 van de hele site, voor uniekheid
 const sitePages = [
   ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')),
@@ -53,8 +65,11 @@ for (const f of sitePages) {
   push('title', getTitle(h)); push('meta', getMeta(h)); getH1s(h).forEach((v) => push('h1', v));
 }
 
-const MIN_WORDS = { stad: 700, artikel: 1000, 'seo-pijler': 1000, pijler: 1000, overzicht: 250 };
+const MIN_WORDS = { lokaal: 700, 'lokaal-pijler': 1000, werkgebied: 300, stad: 700, artikel: 1000, 'seo-pijler': 1000, pijler: 1000, overzicht: 250 };
 const TYPES = {
+  lokaal: ['Service', 'BreadcrumbList', 'FAQPage'],
+  'lokaal-pijler': ['Service', 'BreadcrumbList', 'FAQPage'],
+  werkgebied: ['CollectionPage', 'BreadcrumbList'],
   stad: ['Service', 'BreadcrumbList', 'FAQPage'],
   'seo-pijler': ['Service', 'BreadcrumbList', 'FAQPage'],
   pijler: ['Service', 'BreadcrumbList'],
@@ -62,7 +77,7 @@ const TYPES = {
   overzicht: ['CollectionPage', 'BreadcrumbList'],
 };
 const verboden = [...config.verboden, ...config.verboden_namen].map((v) => v.toLowerCase());
-const pijlerUrls = new Set(Object.values(niches).map((n) => n.pijlerUrl));
+const pijlerUrls = new Set([...Object.values(niches).map((n) => n.pijlerUrl), ...(L ? [...L.pijlers.map((p) => p.url), L.werkgebied.url] : [])]);
 
 // ── Per pagina ──────────────────────────────────────────────────────────────
 const results = [];
@@ -97,6 +112,10 @@ for (const p of pages) {
   if (p.type === 'stad') {
     nUniek = words(uniqueText(html)).length;
     if (nUniek < 350) fout.push(`${nUniek} woorden in de unieke blokken (minimaal 350)`);
+  }
+  if (p.type === 'lokaal') {
+    nUniek = words(uniqueText(html)).length;
+    if (nUniek < 300) fout.push(`${nUniek} woorden in de unieke blokken (minimaal 300)`);
   }
 
   // JSON-LD
@@ -162,6 +181,22 @@ for (const p of pages) {
     if (!service?.areaServed?.name) fout.push('Service-schema mist areaServed met plaatsnaam');
     else if (p.wikidata && !(service.areaServed.sameAs || []).includes(p.wikidata)) fout.push('areaServed mist de Wikidata-link uit de stads-JSON');
   }
+  // Lokaal spoor (LOKAAL-PLAN.md §1 en §7)
+  if (p.lokaal) {
+    const zonderOk = visibleText(html.replace(/<!-- branche-ok -->[\s\S]*?<!-- \/branche-ok -->/g, ' '));
+    const br = zonderOk.match(new RegExp(L.verboden_branche, 'i'));
+    if (br) fout.push(`schoonmaak- of glazenwassersbedrijf als voorbeeld: "${br[0]}" (LOKAAL-PLAN §1.4; alleen binnen <!-- branche-ok -->)`);
+    for (const c of L.cases.filter((c) => c.status !== 'mag')) if (text.toLowerCase().includes(c.naam.toLowerCase())) fout.push(`case "${c.naam}" staat op ${c.status} en mag nog niet genoemd worden`);
+  }
+  if (p.type === 'lokaal') {
+    if (/\d/.test(uniqueText(html)) && !(p.pg.plaats.bronnen || []).length) fout.push('bevat getallen, maar "bronnen" in de plaats-JSON is leeg');
+    let service = null;
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try { service = (JSON.parse(m[1])['@graph'] || []).find((n) => n['@type'] === 'Service') || service; } catch { /* al gemeld */ }
+    }
+    if (!service?.areaServed?.name) fout.push('Service-schema mist areaServed met plaatsnaam');
+    else if (p.pg.plaats.wikidata && !(service.areaServed.sameAs || []).includes(p.pg.plaats.wikidata)) fout.push('areaServed mist de Wikidata-link uit de plaats-JSON');
+  }
   if (/VOORBEELDDATA/.test(html)) (p.preview ? waarschuwing : fout).push('bevat VOORBEELDDATA (geen echte Maps-scan)');
   if (p.preview && !/<meta name="robots" content="noindex">/.test(html)) fout.push('concept zonder noindex');
 
@@ -197,6 +232,30 @@ for (const patroon of config.herhaalpatronen || []) {
   const re = new RegExp(patroon, 'i');
   const met = stadRes.filter((r) => re.test(uniqueText(r.html)));
   if (met.length > 1) for (const r of met) r.fout.push(`formulering /${patroon}/ staat op ${met.length} stadspagina's (max 1): ${met.filter((x) => x !== r).map((x) => x.p.url).join(', ')}`);
+}
+
+// ── Lokaal spoor: uniekheid tussen dienst × plaats-pagina's, Ads zonder prijs ─────────────
+const lokRes = results.filter((r) => r.p.type === 'lokaal' && r.html);
+for (let i = 0; i < lokRes.length; i++) for (let j = i + 1; j < lokRes.length; j++) {
+  const a = lokRes[i], b = lokRes[j];
+  const u = jaccard(trigrams(uniqueText(a.html)), trigrams(uniqueText(b.html)));
+  const f = jaccard(trigrams(a.text), trigrams(b.text));
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  if (u > 0.25) for (const [x, y] of [[a, b], [b, a]]) x.fout.push(`unieke blokken lijken te veel op ${y.p.url} (${pct(u)} overlap, max 25%)`);
+  if (f > 0.6) for (const [x, y] of [[a, b], [b, a]]) x.fout.push(`hele pagina lijkt te veel op ${y.p.url} (${pct(f)} overlap, max 60%)`);
+  else if (f > 0.5) for (const [x, y] of [[a, b], [b, a]]) x.waarschuwing.push(`hele pagina lijkt op ${y.p.url} (${pct(f)} overlap, advies ≤ 50%)`);
+}
+{
+  const zinnenL = (html) => new Set(uniqueText(html).split(/(?<=[.!?])\s+/).map((z) => z.toLowerCase().replace(/\s+/g, ' ').trim()).filter((z) => words(z).length >= 12));
+  const per = lokRes.map((r) => zinnenL(r.html));
+  for (let i = 0; i < lokRes.length; i++) for (let j = i + 1; j < lokRes.length; j++) for (const z of per[i]) if (per[j].has(z)) {
+    const kort = z.length > 90 ? `${z.slice(0, 90)}…` : z;
+    lokRes[i].fout.push(`zin staat ook op ${lokRes[j].p.url}: "${kort}"`);
+    lokRes[j].fout.push(`zin staat ook op ${lokRes[i].p.url}: "${kort}"`);
+  }
+}
+if (L) for (const pg of L.paginas) if (pg.status !== 'live' && exists(pg.file)) {
+  results.push({ p: { file: pg.file, url: pg.url, type: 'lokaal' }, fout: [pg.geblokkeerd ? `staat live zonder prijs (config.prijzen.${pg.dienst.vereist_prijs} ontbreekt, LOKAAL-PLAN §5)` : 'concept staat als live pagina in de root'], waarschuwing: [] });
 }
 
 // ── Kennisartikelen (KENNISARTIKELEN.md §7) ──────────────────────────────────
@@ -271,6 +330,17 @@ for (let i = 0; i < artikelZinnen.length; i++) for (let j = i + 1; j < artikelZi
     const r = results.find((x) => x.p.file === file);
     if (r) r.fout.push(...fout);
     else results.push({ p: { file, url: `/${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`, type: 'bedragen' }, fout, waarschuwing: [] });
+  }
+}
+
+// ── Geen aggregateRating voor Stam Core zelf (LOKAAL-PLAN.md §1.5), hele site ─────────
+{
+  const lijst = (dir) => (exists(dir) ? fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`) : []);
+  for (const file of [...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')), ...lijst('kennis'), ...lijst(PREVIEW_DIR)]) {
+    if (!/aggregateRating/.test(read(file))) continue;
+    const r = results.find((x) => x.p.file === file);
+    const msg = 'bevat aggregateRating (niet toegestaan voor Stam Core zelf)';
+    if (r) r.fout.push(msg); else results.push({ p: { file, url: `/${file}`, type: 'schema' }, fout: [msg], waarschuwing: [] });
   }
 }
 
