@@ -9,6 +9,10 @@
       "tekst": "Nieuw merk, een website, lokale SEO met pagina's per plaats, een ingericht Google Bedrijfsprofiel en een vaste reviewlink. Lighthouse geeft de site 100 voor SEO en 100 voor Best Practices. De eerste aanvraag via het contactformulier kwam binnen op 25 november 2026." },
     { "naam": "Toilethelden.nl", "url": "/werk.html#toilethelden", "status": "mag",
       "tekst": "Een nieuw verhuurmerk met een eigen website. De eerste aanvraag via het contactformulier kwam binnen op 25 november 2026." },
+    { "naam": "Nestvrij.nl", "url": "/werk.html#nestvrij", "status": "mag",
+      "tekst": "Nieuw merk voor vogelwering in West-Brabant: een pagina per dienst en per gemeente, pakketten met vaste prijzen, een kennisbank en een offerteformulier dat met de postcode begint. Binnen twee weken kwamen de eerste leads binnen." },
+    { "naam": "Dakalsnieuw.nl", "url": "/werk.html#dakalsnieuw", "status": "mag",
+      "tekst": "Het dakmerk van Kustermans Reiniging: pagina's per dienst en per plaats, prijzen per vierkante meter op de site en aanvragen via een dakfoto op WhatsApp." },
     { "naam": "Autorijschool Lisette", "status": "wacht-op-livegang",
       "_status": "Pas noemen na livegang (gepland 1 januari 2027) en na akkoord van de klant. seo:check faalt zolang de naam op een lokale pagina staat." }
   ],
