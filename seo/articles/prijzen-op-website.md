@@ -78,7 +78,7 @@ Gebruik je Google Ads, dan helpt een pagina met duidelijke prijzen ook daar: wie
 2. Kies voor de rest een tarief per eenheid, een vanaf-prijs of voorbeeldklussen.
 3. Maak een lijstje toeslagen, zoals spoed, hoogte of slechte bereikbaarheid.
 4. Controleer of je prijzen voor particulieren inclusief btw en verplichte kosten zijn.
-5. Zet alles op een prijzenpagina, met uitleg wanneer het meer wordt.
+5. Zet alles op een prijzenpagina, met uitleg wanneer het meer wordt, en zet er een knop naar [een kort offerteformulier](/kennis/offerteformulier-dat-werkt) onder voor klussen die afwijken.
 6. Verwijs vanaf je dienstpagina's naar die prijzen en zet de belangrijkste ook in je Bedrijfsprofiel.
 
 ## Samengevat

@@ -1,5 +1,5 @@
 ---
-status: concept
+status: live
 title: Offerte formulier op je website dat werkt | Stam Core
 meta: Een offerte formulier op je website dat klanten wél invullen: weinig velden, keuzes in plaats van typen, foto's, mobiel eerst en een snelle bevestiging.
 h1: Een offerteformulier op je website dat klanten wél invullen

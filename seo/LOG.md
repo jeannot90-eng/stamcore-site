@@ -36,6 +36,7 @@
 | 2026-12-07 | Gepland kennisartikel live (taak kennisartikel-publiceren): whatsapp-business-tips | https://stam-core.nl/kennis/whatsapp-business-tips | kennis: whatsapp-business-tips |
 | 2026-12-10 | Gepland kennisartikel live (taak kennisartikel-publiceren): google-ads-glazenwasser | https://stam-core.nl/kennis/google-ads-glazenwasser | kennis: google-ads-glazenwasser |
 | 2026-12-12 | Lokaal spoor ring 1 (LOKAAL-PLAN.md): pijlers website-laten-maken en lokale-seo, werkgebied, Oosterhout × website en lokale SEO; Ads-pagina als concept (geen prijs) | https://stam-core.nl/website-laten-maken · https://stam-core.nl/lokale-seo · https://stam-core.nl/werkgebied · https://stam-core.nl/website-laten-maken-oosterhout · https://stam-core.nl/lokale-seo-oosterhout | lokaal: ring 1 Oosterhout |
+| 2026-12-14 | Gepland kennisartikel live (taak kennisartikel-publiceren): offerteformulier-dat-werkt | https://stam-core.nl/kennis/offerteformulier-dat-werkt | kennis: offerteformulier-dat-werkt |
 
 ## Indexering aangevraagd (Search Console)
 

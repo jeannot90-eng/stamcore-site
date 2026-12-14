@@ -80,7 +80,7 @@ Wil je het eenvoudiger, doe dan de [gratis website-scan](/website-scan). Die mee
 - Zet een slider bovenaan om naar één vaste foto.
 - Schakel plugins en widgets uit die je de afgelopen maanden niet hebt gebruikt.
 - Haal een ingesloten kaart uit je footer en zet er je werkgebied in tekst neer.
-- Controleer of je telefoonnummer en een knop voor WhatsApp of een offerte meteen in beeld staan, zonder dat iemand hoeft te scrollen.
+- Controleer of je telefoonnummer en een knop voor WhatsApp of een offerte meteen in beeld staan, zonder dat iemand hoeft te scrollen. Hoe je daarna [een offerteformulier maakt dat klanten wél invullen](/kennis/offerteformulier-dat-werkt), lees je in een apart artikel.
 - Meet daarna opnieuw met PageSpeed Insights en noteer de score, zodat je ziet wat het heeft opgeleverd.
 
 ## Wanneer je het beter laat doen
