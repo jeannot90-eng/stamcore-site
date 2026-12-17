@@ -3,8 +3,8 @@
 //    leest en nieuwe pagina's vindt. Vereist dat het serviceaccount in Search Console 'Volledig' heeft.
 // 2. IndexNow (Bing e.a.) gaat automatisch via netlify/functions/deploy-succeeded.js. Met --indexnow
 //    meld je de nieuwe en gewijzigde URL's (lastmod vandaag of gisteren) hier ook zelf aan.
-// 3. Daarna de indexcheck (seo:index): status per URL, en voor elke URL die nog niet in Google staat
-//    een directe link naar URL-inspectie om "Indexering aanvragen" te klikken. Daar is geen API voor.
+// 3. Daarna de indexcheck (seo:index): status per URL en de lijst voor "Indexering aanvragen": URL plakken
+//    in de zoekbalk van Search Console. Daar is geen API en geen directe link per URL voor.
 import { readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -63,6 +63,6 @@ if (process.argv.includes('--indexnow')) {
   }
 }
 
-// ── 3. Indexcheck met links voor "Indexering aanvragen" ─────────────────────────────────
+// ── 3. Indexcheck met de lijst voor "Indexering aanvragen" ───────────────────────────────
 console.log('');
 spawnSync(process.execPath, [fileURLToPath(new URL('./index-check.mjs', import.meta.url))], { stdio: 'inherit' });

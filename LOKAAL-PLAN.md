@@ -128,4 +128,4 @@ Maak `seo/lokaal/AANVRAGEN.md`: een tabel die Jeannot wekelijks bijwerkt met dat
 2. Laat Jeannot een kort plan zien: welke pagina's er al zijn, welke je toevoegt, en hoe je kannibalisatie met de homepage voorkomt. Wacht op akkoord.
 3. Bouw `/werkgebied`, zo nodig de pijlers, `/website-laten-maken-oosterhout` en `/lokale-seo-oosterhout`. De Ads-pagina als concept (§5).
 4. Draai `npm run seo:all`, laat het rapport zien, en wacht op Jeannots review voordat je publiceert.
-5. Daarna: geef de lijst met URL's voor indexering in Search Console (`npm run seo:aanmelden` geeft die met directe links), en een lijst met alle `[[INVULLEN]]`-punten.
+5. Daarna: geef de lijst met URL's voor indexering in Search Console (`npm run seo:aanmelden` geeft die, belangrijkste eerst), en een lijst met alle `[[INVULLEN]]`-punten.

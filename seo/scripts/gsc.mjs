@@ -34,7 +34,7 @@ export async function token(key, scope = LEZEN) {
   return j.access_token;
 }
 
-// Directe link naar URL-inspectie in Search Console. Daar klik je op "Indexering aanvragen":
-// daar is geen API voor (de Indexing API van Google is alleen voor vacatures en livestreams).
-export const inspectieLink = (site, url) =>
-  `https://search.google.com/search-console/inspect?resource_id=${encodeURIComponent(site)}&id=${encodeURIComponent(url)}`;
+// Overzicht van de property in Search Console. Een directe link naar URL-inspectie per URL bestaat niet
+// (Search Console gebruikt een interne id); plak de URL in de zoekbalk bovenin. "Indexering aanvragen" heeft
+// geen API (de Indexing API van Google is alleen voor vacatures en livestreams).
+export const consoleLink = (site) => `https://search.google.com/search-console?resource_id=${encodeURIComponent(site)}`;

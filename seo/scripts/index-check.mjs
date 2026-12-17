@@ -73,8 +73,9 @@ for (const r of rows.sort((a, b) => (a.verdict === 'PASS') - (b.verdict === 'PAS
 const ja = rows.filter((r) => r.verdict === 'PASS').length;
 console.log(`\n${ja}/${rows.length} geïndexeerd.`);
 
-// Directe links naar URL-inspectie voor wat nog niet in Google staat. "Indexering aanvragen" kan alleen
-// met de hand (geen API); Google staat er ongeveer 10 per dag toe, dus de belangrijkste pagina's eerst.
+// Lijst voor "Indexering aanvragen", belangrijkste pagina's eerst. Die knop heeft geen API, en een directe link
+// per URL bestaat niet: Search Console gebruikt een interne id (inspect?...&id=<url> geeft een 404). Dus: URL
+// plakken in de zoekbalk bovenin Search Console. Google staat ongeveer 10 aanvragen per dag toe (17 dec: 8).
 const prio = (u) => {
   const p = kort(u);
   if (/^\/(website-laten-maken|lokale-seo|google-ads-uitbesteden)-[a-z-]+$/.test(p)) return 0; // dienst × plaats
@@ -83,7 +84,7 @@ const prio = (u) => {
 };
 const open = rows.filter((r) => r.verdict !== 'PASS').sort((a, b) => prio(a.url) - prio(b.url) || a.url.localeCompare(b.url));
 if (open.length) {
-  console.log('\nIndexering aanvragen: open de link, wacht tot de test klaar is en klik op "Indexering aanvragen".');
-  console.log('Google staat er ongeveer 10 per dag toe: begin bovenaan.\n');
-  open.forEach((r, i) => console.log(`${String(i + 1).padStart(2)}. ${kort(r.url)}\n    https://search.google.com/search-console/inspect?resource_id=${encodeURIComponent(site)}&id=${encodeURIComponent(r.url)}`));
+  console.log(`\nIndexering aanvragen: open https://search.google.com/search-console?resource_id=${encodeURIComponent(site)}`);
+  console.log('plak elke URL in de zoekbalk bovenin en klik op "Indexering aanvragen". Ongeveer 10 per dag: begin bovenaan.\n');
+  open.forEach((r, i) => console.log(`${String(i + 1).padStart(2)}. ${r.url}`));
 }
