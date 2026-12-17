@@ -96,7 +96,7 @@ bronnen: ["https://… (waarvoor)"]
 
 **Wekelijkse workflow, backlog en extra artikelregels:** [`KENNISARTIKELEN.md`](../KENNISARTIKELEN.md). De check meet de artikelregels (1.000–2.200 woorden, `zoekwoord` in title/H1/eerste alinea, ≥ 3 interne links in de tekst waaronder een pijler, `bronnen` bij getallen, `verboden_artikel` uit config, geen dubbele zinnen tussen artikelen) op de Markdown zelf. Persoonlijke ervaringen alleen uit `articles/input/{slug}.md` (template: `articles/input/_TEMPLATE.md`).
 
-Markdown: `##`/`###`, alinea's, `-` lijsten, `1.` stappen, `- [ ]` checklist, `**vet**`, `[tekst](/url)`. Minimaal 1.000 woorden. Het template linkt zelf naar beide pijlers en `/prijzen`.
+Markdown: `##`/`###`, alinea's, `-` lijsten, `1.` stappen, `- [ ]` checklist, `**vet**`, `*cursief*`, `` `code` ``, `[tekst](/url)` en tabellen (GFM: kopregel, `|---|`-regel met `:---`/`---:`/`:---:` voor uitlijning, rijen; opmaak in cellen mag, een `|` in een cel schrijf je als `\|`). Een tabel krijgt de opmaak van de pakkettentabel en scrollt op mobiel horizontaal; vanaf 3 kolommen is hij minimaal 560px breed. Markdown die niet wordt omgezet (zoals een losse `|---|`), geeft een fout in de check. Minimaal 1.000 woorden. Het template linkt zelf naar beide pijlers en `/prijzen`.
 
 **Overzichtspagina `/kennis/`:** de build maakt `kennis/index.html` (template `seo/templates/kennis-index.html`) met alle live artikelen, nieuwste eerst, zodra er minstens één live artikel is. Header (menu "Meer" en mobiel) en footer linken naar `/kennis/`, dus elk artikel is vanaf elke pagina in twee klikken bereikbaar. De oude tijdelijke 302 van `/kennis` naar `/` is weg.
 

@@ -314,43 +314,85 @@ for (const r of concept) {
 }
 
 // ── 3. Kennisartikelen ────────────────────────────────────────────────────────
+// Inline opmaak (alinea's, lijsten, tabelcellen): `code`, **vet**, *cursief* of _cursief_ en [tekst](/url).
+// Code en links gaan eerst in een placeholder, zodat er binnen code of in een URL niets wordt opgemaakt.
 function mdInline(s) {
-  return esc(s)
+  const stukken = [];
+  const bewaar = (html) => `\u0000${stukken.push(html) - 1}\u0000`;
+  const opmaak = (t) => esc(t)
     .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white">$1</strong>')
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" class="font-semibold text-electric-400 underline-offset-4 hover:underline">$1</a>');
+    .replace(/(^|[^*\w])\*(?=\S)([^*]*?\S)\*(?![*\w])/g, '$1<em>$2</em>')
+    .replace(/(^|[^\w])_(?=\S)([^_]*?\S)_(?!\w)/g, '$1<em>$2</em>');
+  const tekst = String(s)
+    .replace(/`([^`]+)`/g, (_, c) => bewaar(`<code class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.9em] text-slate-100">${esc(c)}</code>`))
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, url) => bewaar(`<a href="${esc(url)}" class="font-semibold text-electric-400 underline-offset-4 hover:underline">${opmaak(t)}</a>`));
+  const herstel = (h) => h.replace(/\u0000(\d+)\u0000/g, (_, i) => herstel(stukken[i]));
+  return herstel(opmaak(tekst));
 }
+
+// GFM-tabel: kopregel, scheidingsregel (|---|; :--- links, ---: rechts, :---: midden) en rijen.
+// Opmaak zoals de pakkettentabel (seo/scripts/pakketten.mjs): scrollt horizontaal als hij te breed is.
+const TABEL_SCHEIDING = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+function tabelCellen(rij) {
+  let r = rij.trim();
+  if (r.startsWith('|')) r = r.slice(1);
+  if (r.endsWith('|') && !r.endsWith('\\|')) r = r.slice(0, -1);
+  return r.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
+}
+const tabelStart = (kop, scheiding) => kop.includes('|') && scheiding.includes('|') && TABEL_SCHEIDING.test(scheiding)
+  && tabelCellen(kop).length === tabelCellen(scheiding).length;
+const UITLIJNING = { links: 'text-left', midden: 'text-center', rechts: 'text-right' };
+function tabel(rijen) {
+  const kop = tabelCellen(rijen[0]);
+  const lijn = tabelCellen(rijen[1]).map((c) => UITLIJNING[c.startsWith(':') && c.endsWith(':') ? 'midden' : c.endsWith(':') ? 'rechts' : 'links']);
+  const cel = (tag, c, i, kleur) => `<${tag}${tag === 'th' ? ' scope="col"' : ''} class="px-4 py-3 ${lijn[i]} ${kleur}">${mdInline(c)}</${tag}>`;
+  const rows = rijen.slice(2).map((r) => {
+    const c = tabelCellen(r);
+    return `<tr class="border-t border-white/5">${kop.map((_, i) => cel('td', c[i] ?? '', i, 'text-slate-200')).join('')}</tr>`;
+  });
+  return `<div class="overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/60" tabindex="0" role="region" aria-label="Tabel">
+        <table class="w-full ${kop.length >= 3 ? 'min-w-[560px] ' : ''}text-base">
+          <thead class="bg-white/5"><tr>${kop.map((c, i) => cel('th', c, i, 'font-display font-semibold text-white')).join('')}</tr></thead>
+          <tbody>${rows.join('')}</tbody>
+        </table>
+      </div>`;
+}
+
 function markdown(md) {
-  const out = []; let list = null;
-  const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
-  for (const block of fillTokens(md).split(/\r?\n\s*\r?\n/)) {
-    const lines = block.split(/\r?\n/).filter((l) => l.trim());
-    if (!lines.length) continue;
+  const out = [];
+  const blok = (lines) => {
+    if (!lines.length) return;
+    const t = lines.findIndex((l, i) => i + 1 < lines.length && tabelStart(l, lines[i + 1]));
+    if (t !== -1) {
+      let eind = t + 2;
+      while (eind < lines.length && lines[eind].includes('|')) eind++;
+      blok(lines.slice(0, t));
+      out.push(tabel(lines.slice(t, eind)));
+      blok(lines.slice(eind));
+      return;
+    }
     const h = lines[0].match(/^(#{2,3})\s+(.*)$/);
     if (h && lines.length === 1) {
-      close();
       out.push(h[1] === '##'
         ? `<h2 class="pt-6 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">${mdInline(h[2])}</h2>`
         : `<h3 class="pt-2 font-display text-xl font-semibold text-white">${mdInline(h[2])}</h3>`);
-      continue;
+      return;
     }
     if (lines.every((l) => /^\s*([-*]|\d+\.)\s+/.test(l))) {
       const tag = /^\s*\d+\./.test(lines[0]) ? 'ol' : 'ul';
-      close();
       out.push(tag === 'ol' ? '<ol class="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-electric-400">' : '<ul class="space-y-2">');
-      list = tag;
       for (const l of lines) {
         const txt = l.replace(/^\s*([-*]|\d+\.)\s+/, '');
         const box = txt.match(/^\[( |x)\]\s+(.*)$/);
         out.push(tag === 'ol' ? `<li>${mdInline(txt)}</li>`
           : `<li class="flex gap-3"><span class="text-emerald-400">${box ? '&#9744;' : '&check;'}</span><span>${mdInline(box ? box[2] : txt)}</span></li>`);
       }
-      close();
-      continue;
+      out.push(`</${tag}>`);
+      return;
     }
-    close();
     out.push(`<p>${mdInline(lines.join(' '))}</p>`);
-  }
-  close();
+  };
+  for (const block of fillTokens(md).split(/\r?\n\s*\r?\n/)) blok(block.split(/\r?\n/).filter((l) => l.trim()));
   return out.join('\n      ');
 }
 

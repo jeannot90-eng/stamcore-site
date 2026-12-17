@@ -39,6 +39,7 @@
 | 2026-12-14 | Gepland kennisartikel live (taak kennisartikel-publiceren): offerteformulier-dat-werkt | https://stam-core.nl/kennis/offerteformulier-dat-werkt | kennis: offerteformulier-dat-werkt |
 | 2026-12-17 | Gepland kennisartikel live (taak kennisartikel-publiceren): domeinnaam-kiezen-bedrijf | https://stam-core.nl/kennis/domeinnaam-kiezen-bedrijf | kennis: domeinnaam-kiezen-bedrijf |
 | 2026-12-17 | Kennisartikel live (spoed, akkoord Jeannot): php-lek-website-veilig | https://stam-core.nl/kennis/php-lek-website-veilig | kennis: php-lek-website-veilig |
+| 2026-12-17 | Generator: Markdown-tabellen (plus `code` en *cursief*) worden echte HTML; de tabel in php-lek-website-veilig stond als losse tekst. Check meldt voortaan ruwe Markdown op de pagina | https://stam-core.nl/kennis/php-lek-website-veilig | kennis: markdown-tabellen ondersteunen |
 
 ## Indexering aangevraagd (Search Console)
 

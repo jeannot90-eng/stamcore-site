@@ -262,7 +262,9 @@ if (L) for (const pg of L.paginas) if (pg.status !== 'live' && exists(pg.file)) 
 // Gemeten op de Markdown van het artikel zelf (+ FAQ), niet op de vaste blokken van het template.
 const mdText = (md) => String(md)
   .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*\*/g, '')
-  .replace(/^\s*#{2,3}\s+/gm, '').replace(/^\s*([-*]|\d+\.)\s+(\[( |x)\]\s+)?/gm, '');
+  .replace(/^\s*#{2,3}\s+/gm, '').replace(/^\s*([-*]|\d+\.)\s+(\[( |x)\]\s+)?/gm, '')
+  // tabellen: scheidingsregel weg en | als spatie; `code`-tekens weg
+  .replace(/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/gm, '').replace(/\|/g, ' ').replace(/`/g, '');
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 // Zoekwoord "staat erin" als elk woord ervan als (begin van een) woord voorkomt: "glazenwasser" telt in "glazenwassers".
 const heeftZoekwoord = (veld, kw) => { const w = words(norm(veld)); return words(norm(kw)).every((k) => w.some((x) => x.startsWith(k))); };
@@ -291,6 +293,12 @@ for (const a of articles) {
   if (/\d/.test(`${body} ${faqTekst}`) && !bronnen.length) r.fout.push('bevat getallen of jaartallen, maar "bronnen" in de frontmatter is leeg');
   const bronInTekst = `${body} ${faqTekst}`.match(/\(bron\b|\bbronnen?:|volgens (wikipedia|[a-z]+\.(nl|com|org))/i);
   if (bronInTekst) r.fout.push(`bronvermelding in de artikeltekst: "${bronInTekst[0]}"`);
+
+  // Markdown die de generator niet heeft omgezet, staat letterlijk op de pagina (bijv. "|---|" van een tabel of `code`).
+  const artikelBody = (r.html || '').match(/<div class="article-body[^"]*">([\s\S]*?)<\/div>\s*<\/div>\s*<\/article>/);
+  const zichtbaar = artikelBody ? artikelBody[1].replace(/<code[^>]*>[\s\S]*?<\/code>/g, ' ').replace(/<[^>]+>/g, ' ') : '';
+  const ruw = zichtbaar.match(/\|\s*:?-{3,}|`[^`\n]+`|\*\*\S|\]\([^)\s]+\)|(^|\n)\s*#{2,3}\s/);
+  if (ruw) r.fout.push(`ruwe Markdown op de pagina: "${ruw[0].trim()}" (wordt niet omgezet door de generator)`);
 
   const input = exists(`seo/articles/input/${a.slug}.md`) ? read(`seo/articles/input/${a.slug}.md`).toLowerCase() : '';
   const laag = `${a.title} ${a.meta} ${a.h1} ${body} ${faqTekst}`.toLowerCase();
