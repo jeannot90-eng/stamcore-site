@@ -277,7 +277,7 @@ Als Jeannot zegt "maak de volgende stadspagina" of "verwerk de nieuwe scans":
 4. Draai `npm run seo:all`.
 5. Faalt de check: herschrijf de unieke blokken en draai opnieuw. Na drie mislukte pogingen stoppen en melden.
 6. Slaagt de check: commit (`seo: stadspagina {stad}`), push naar de main-branch (Netlify deployt), werk `QUEUE.md` en `LOG.md` bij.
-7. Meld aan Jeannot: de URL, de title, de H1, en de herinnering om de URL in Search Console te laten indexeren (URL-inspectie → indexering aanvragen).
+7. Wacht tot de deploy live staat en draai `npm run seo:aanmelden` (sitemap opnieuw bij Google; IndexNow gaat automatisch via de Netlify-functie `deploy-succeeded`). Meld aan Jeannot: de URL, de title, de H1 en de link "Indexering aanvragen" die het script voor de nieuwe URL geeft.
 
 ### 8.3 Elk kennisartikel (zelfstandig)
 Hetzelfde proces, met `seo/articles/{slug}.md`. Gebruik de volgorde uit §3.4.

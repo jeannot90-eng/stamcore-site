@@ -35,7 +35,7 @@ De run start elke maandag om 7:00 automatisch (geplande taak `kennisartikel-weke
 9. **Rapport aan Jeannot**, kort:
    - URL, title, H1, hoofdzoekwoord
    - in één zin welk gat het artikel vult ten opzichte van wat nu rankt
-   - herinnering: indexering aanvragen in Search Console
+   - de link "Indexering aanvragen" voor het artikel uit `npm run seo:aanmelden` (draai dat zodra de deploy live staat)
    - drie korte social-postconcepten (Facebook, Instagram, LinkedIn) die naar het artikel linken, met dezelfde regels (§4), zonder beloftes
    - eventuele twijfelpunten die Jeannot moet nalezen (bijv. vakinhoudelijke claims)
 

@@ -72,3 +72,18 @@ for (const r of rows.sort((a, b) => (a.verdict === 'PASS') - (b.verdict === 'PAS
 }
 const ja = rows.filter((r) => r.verdict === 'PASS').length;
 console.log(`\n${ja}/${rows.length} geïndexeerd.`);
+
+// Directe links naar URL-inspectie voor wat nog niet in Google staat. "Indexering aanvragen" kan alleen
+// met de hand (geen API); Google staat er ongeveer 10 per dag toe, dus de belangrijkste pagina's eerst.
+const prio = (u) => {
+  const p = kort(u);
+  if (/^\/(website-laten-maken|lokale-seo|google-ads-uitbesteden)-[a-z-]+$/.test(p)) return 0; // dienst × plaats
+  if (p === '/' || /^\/(website-laten-maken|lokale-seo|werkgebied|werk|prijzen|website-scan)/.test(p)) return 1;
+  return p.startsWith('/kennis/') ? 2 : 3;
+};
+const open = rows.filter((r) => r.verdict !== 'PASS').sort((a, b) => prio(a.url) - prio(b.url) || a.url.localeCompare(b.url));
+if (open.length) {
+  console.log('\nIndexering aanvragen: open de link, wacht tot de test klaar is en klik op "Indexering aanvragen".');
+  console.log('Google staat er ongeveer 10 per dag toe: begin bovenaan.\n');
+  open.forEach((r, i) => console.log(`${String(i + 1).padStart(2)}. ${kort(r.url)}\n    https://search.google.com/search-console/inspect?resource_id=${encodeURIComponent(site)}&id=${encodeURIComponent(r.url)}`));
+}

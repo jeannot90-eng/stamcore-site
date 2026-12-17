@@ -6,6 +6,7 @@ Het plan staat in [`SEO-PLAN.md`](../SEO-PLAN.md) en is leidend. Dit bestand bes
 npm run seo:all      # = seo:build → seo:check → seo:sitemap
 npm run build        # = build:css + seo:all (draai dit als je Tailwind-klassen hebt toegevoegd)
 npm run seo:index    # indexeringsstatus van alle sitemap-URL's (Search Console API; sleutel in %USERPROFILE%\.stamcore\gsc-key.json)
+npm run seo:aanmelden  # na elke deploy: sitemap opnieuw bij Google + seo:index met links voor "Indexering aanvragen" (-- --indexnow: ook zelf IndexNow)
 ```
 
 | Script | Wat het doet |
