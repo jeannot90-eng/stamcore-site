@@ -31,6 +31,7 @@ Volgorde = KENNISARTIKELEN.md §3. Titel, zoekwoord en insteek staan daar.
 | artikel | pagespeed-score-uitleg | live | 2026-11-10 | Wekelijkse run (artikel-run 6), akkoord Jeannot 10-11; invalshoek 'rapport lezen', oorzaken/oplossingen blijven bij website-traag-op-mobiel |
 | artikel | klanten-werven-glazenwasser | live | 2026-11-12 | Gepland op 2026-11-12, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | negatieve-review-reageren | live | 2026-11-16 | Gepland op 2026-11-16, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
+| artikel | php-lek-website-veilig | live | 2026-12-17 | Live na akkoord Jeannot (17 dec). Spoed, op verzoek Jeannot (PHP-release 17 dec, PHP 8.2 einde ondersteuning 31 dec). Na de release van 17 dec (rond 15:30 NL) details van php.net verwerken. Herinnering: in januari 2027 bijwerken (8.2 dan zonder ondersteuning). |
 | artikel | winter-glazenwasser-omzet | live | 2026-11-19 | Gepland op 2026-11-19, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | servicegebied-google-instellen | live | 2026-11-23 | Gepland op 2026-11-23, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | prijzen-op-website | live | 2026-11-26 | Gepland op 2026-11-26, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
