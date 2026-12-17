@@ -39,7 +39,7 @@ Volgorde = KENNISARTIKELEN.md §3. Titel, zoekwoord en insteek staan daar.
 | artikel | whatsapp-business-tips | live | 2026-12-07 | Gepland op 2026-12-07, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | google-ads-glazenwasser | live | 2026-12-10 | Gepland op 2026-12-10, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | offerteformulier-dat-werkt | live | 2026-12-14 | Gepland op 2026-12-14, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
-| artikel | domeinnaam-kiezen-bedrijf | gepland | 2026-12-17 | Concept 2026-11-10, op 2026-11-16 herschreven voor servicebedrijven algemeen (verzoek Jeannot: minder glazenwasserfocus); taak kennisartikel-publiceren zet hem op deze datum live; slug was domeinnaam-email-glazenwasser |
+| artikel | domeinnaam-kiezen-bedrijf | live | 2026-12-17 | Gepland op 2026-12-17, automatisch gepubliceerd (taak kennisartikel-publiceren); concept 2026-11-10, akkoord Jeannot |
 | artikel | zonnepanelen-reinigen-extra-dienst | concept | - | Geparkeerd 2026-11-16 op verzoek Jeannot (minder glazenwasserfocus); concept blijft staan, niet gepland |
 | artikel | abonnement-glazenwasser-online | concept | - | Geparkeerd 2026-11-16 op verzoek Jeannot (minder glazenwasserfocus); concept blijft staan, niet gepland |
 | artikel | zakelijke-klanten-glazenwasser | concept | - | Geparkeerd 2026-11-16 op verzoek Jeannot (minder glazenwasserfocus); concept blijft staan, niet gepland |

@@ -1,5 +1,5 @@
 ---
-status: concept
+status: live
 title: Domeinnaam kiezen voor je bedrijf | Stam Core
 meta: Een domeinnaam kiezen voor je bedrijf: een naam die past, waarom .nl, wat de regels zijn en hoe je een zakelijk e-mailadres op je eigen domein regelt.
 h1: Een domeinnaam kiezen voor je bedrijf, en een e-mailadres dat erbij past

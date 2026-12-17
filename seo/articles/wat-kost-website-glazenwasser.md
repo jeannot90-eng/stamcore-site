@@ -25,7 +25,7 @@ Ontwerp, opbouw van de pagina's, teksten, foto's en het instellen van je formuli
 
 ### Elk jaar: domein, hosting en onderhoud
 
-- **Domeinnaam:** je adres op internet, bijvoorbeeld jouwbedrijf.nl. Dat betaal je per jaar aan de partij waar je hem registreert.
+- **Domeinnaam:** je adres op internet, bijvoorbeeld jouwbedrijf.nl. Dat betaal je per jaar aan de partij waar je hem registreert. Hoe je een goede naam kiest, staat in [domeinnaam kiezen voor je bedrijf](/kennis/domeinnaam-kiezen-bedrijf).
 - **Hosting:** de server waar je site op staat. Welk abonnement je nodig hebt, hangt af van wat je site moet kunnen.
 - **Beveiligde verbinding (SSL):** het slotje in de adresbalk. Bij veel hostingpartijen inbegrepen, soms los te betalen.
 - **Onderhoud:** updates van de software en de plugins. Die moeten snel gebeuren, anders loop je risico op lekken. Doet niemand het, dan wordt een site na een tijd traag of onveilig.

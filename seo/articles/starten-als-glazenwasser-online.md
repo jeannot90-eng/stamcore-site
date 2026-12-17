@@ -22,7 +22,7 @@ Je bedrijfsnaam staat straks op je bus, je facturen, je Google-profiel, je websi
 - **Niet gebonden aan één plaats** als je ook in omliggende plaatsen wilt werken.
 - **Niet te veel op een bestaande naam lijkend**, om verwarring te voorkomen.
 
-Controleer of de naam als domeinnaam beschikbaar is voordat je hem op je bus laat zetten. Schrijf je in bij KVK als je als ondernemer begint; dan heb je ook een KVK-nummer voor je site en je facturen. Over btw, verzekeringen en de rest van de administratie laat je je het best adviseren door een boekhouder.
+Controleer of de naam als domeinnaam beschikbaar is voordat je hem op je bus laat zetten; waar je op let, lees je in [een domeinnaam kiezen voor je bedrijf](/kennis/domeinnaam-kiezen-bedrijf). Schrijf je in bij KVK als je als ondernemer begint; dan heb je ook een KVK-nummer voor je site en je facturen. Over btw, verzekeringen en de rest van de administratie laat je je het best adviseren door een boekhouder.
 
 ## Stap 2: je Google Bedrijfsprofiel
 
