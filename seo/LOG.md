@@ -41,6 +41,7 @@
 | 2026-12-17 | Kennisartikel live (spoed, akkoord Jeannot): php-lek-website-veilig | https://stam-core.nl/kennis/php-lek-website-veilig | kennis: php-lek-website-veilig |
 | 2026-12-17 | Generator: Markdown-tabellen (plus `code` en *cursief*) worden echte HTML; de tabel in php-lek-website-veilig stond als losse tekst. Check meldt voortaan ruwe Markdown op de pagina | https://stam-core.nl/kennis/php-lek-website-veilig | kennis: markdown-tabellen ondersteunen |
 | 2026-12-17 | Kennisartikel bijgewerkt na de PHP-release van 17 dec (uitgebrachte versies, advies van PHP, PHP 8.6 in de tabel); stond gepland voor ca. 15:30 maar was geen ingeplande taak | https://stam-core.nl/kennis/php-lek-website-veilig | kennis: php-lek bijgewerkt na release 17 december |
+| 2026-12-21 | Kennisartikel google-core-update live (artikel-run 18, wekelijkse taak kennisartikel-stamcore; nieuwsonderwerp: Google december 2026 core update, klaar 18 dec). In-tekstlink vanuit pagespeed-score-uitleg (dateModified ongemoeid). Backlog aangevuld met 6 onderwerpen. Geen onderhoud §9 (geen 4-voud) | https://stam-core.nl/kennis/google-core-update | kennis: google-core-update |
 
 ## Indexering aangevraagd (Search Console)
 

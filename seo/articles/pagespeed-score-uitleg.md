@@ -88,7 +88,7 @@ Welke oorzaken er meestal achter een rode meetwaarde zitten en wat je daar zelf 
 
 Een PageSpeed-score meet één pagina, niet je hele site en niet je bedrijf. Hij zegt niets over of een klant snel je telefoonnummer vindt, of je werkgebied duidelijk is en of je foto's van echt werk laten zien. Een site met een 95 die niet zegt in welke plaatsen je werkt, levert minder aanvragen op dan een site met een 75 die dat wel doet. Waar een goede site voor glazenwassers verder aan moet voldoen, lees je bij [een website voor glazenwassers](/website-glazenwasser).
 
-Ook voor Google is de score geen doel op zich. De ervaring van echte bezoekers telt mee in de zoekresultaten, maar een pagina die de vraag van de zoeker het best beantwoordt, gaat voor. Ook als je adverteert, speelt de ervaring op je pagina een rol; daar gaat het artikel over [wat SEO doet voor je Google Ads](/kennis/seo-en-google-ads) verder op in.
+Ook voor Google is de score geen doel op zich. De ervaring van echte bezoekers telt mee in de zoekresultaten, maar een pagina die de vraag van de zoeker het best beantwoordt, gaat voor. Zakt je site na een update van Google, kijk dan niet alleen naar je score: [wat je na een Google core update controleert](/kennis/google-core-update) lees je apart. Ook als je adverteert, speelt de ervaring op je pagina een rol; daar gaat het artikel over [wat SEO doet voor je Google Ads](/kennis/seo-en-google-ads) verder op in.
 
 ## Samengevat
 
