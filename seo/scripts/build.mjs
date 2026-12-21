@@ -668,7 +668,7 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
     const perPlaats = livePaginas.filter((o) => o.dienst === x);
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Service', '@id': `${pj.canonical}#service`, name: x.naam, serviceType: x.serviceType, url: pj.canonical,
-        provider: { '@id': `${SITE}/#organization` }, areaServed: L.plaatsen.filter((p) => p.ring === 1).map(plaatsCity), offers },
+        provider: { '@id': `${SITE}/#organization` }, areaServed: [...new Set([...L.plaatsen.filter((p) => p.ring === 1), ...perPlaats.map((o) => o.plaats)])].map(plaatsCity), offers },
       breadcrumb([['Home', `${SITE}/`], [x.naam, pj.canonical]]),
       faqPage(faq),
     ] };

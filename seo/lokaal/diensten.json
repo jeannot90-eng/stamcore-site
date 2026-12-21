@@ -88,7 +88,7 @@
   ],
   "ringen": [
     { "ring": 1, "titel": "Oosterhout", "plaatsen": ["Oosterhout"], "tekst": "Hier zit Stam Core. Hier begin ik, en hier spreek je me het makkelijkst." },
-    { "ring": 2, "titel": "Rondom Oosterhout", "plaatsen": ["Breda", "Tilburg", "Dongen", "Geertruidenberg", "Raamsdonksveer", "Made"], "tekst": "Plaatsen op korte afstand van Oosterhout. Pagina's per plaats volgen; zit je hier, dan kun je nu ook al bij me terecht." },
+    { "ring": 2, "titel": "Rondom Oosterhout", "plaatsen": ["Breda", "Tilburg", "Dongen", "Geertruidenberg", "Raamsdonksveer", "Made"], "tekst": "Plaatsen op korte afstand van Oosterhout. Afspreken kan bij jou op de zaak of bij mij aan de Rietbeemd." },
     { "ring": 3, "titel": "West-Brabant en verder", "plaatsen": ["Etten-Leur", "Waalwijk", "Roosendaal", "Bergen op Zoom", "Drimmelen"], "tekst": "Iets verder weg, maar nog steeds in de buurt. Afspreken kan hier ook, net als bellen of beeldbellen." }
   ]
 }

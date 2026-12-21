@@ -1,0 +1,116 @@
+{
+  "plaats": "Tilburg",
+  "slug": "tilburg",
+  "ring": 2,
+  "kernen": [
+    "Tilburg",
+    "Berkel-Enschot",
+    "Udenhout",
+    "Biezenmortel"
+  ],
+  "buurplaatsen": [
+    "dongen",
+    "oosterhout",
+    "breda"
+  ],
+  "wikidata": "https://www.wikidata.org/wiki/Q9871",
+  "wikipedia": "https://nl.wikipedia.org/wiki/Tilburg",
+  "bronnen": [
+    {
+      "feit": "Gemeente Tilburg: 230.757 inwoners op 1 januari 2026, achtste gemeente van Nederland; naast de stad de dorpen Berkel-Enschot, Udenhout en Biezenmortel",
+      "bron": "https://nl.wikipedia.org/wiki/Tilburg_(gemeente)"
+    },
+    {
+      "feit": "Heuvelstraat belangrijkste winkelstraat, met Heuvelpoort, Emmapassage en Pieter Vreedeplein; winkelcentra buiten de ringbanen o.a. Westermarkt (West), Buurmalsenplein en Heyhoef (Reeshof), Wagnerplein (Noord)",
+      "bron": "https://nl.wikipedia.org/wiki/Tilburg"
+    },
+    {
+      "feit": "Spoorzone rond de LocHal herontwikkeld met woningen, kantoren en horeca; Piushaven herontwikkeld tot horeca- en uitgaansgebied",
+      "bron": "https://nl.wikipedia.org/wiki/Tilburg"
+    },
+    {
+      "feit": "Tien grotere industrieterreinen; Kraaiven, Loven en Vossenberg samen 7600 bedrijven en bijna 100.000 werknemers",
+      "bron": "https://nl.wikipedia.org/wiki/Tilburg"
+    },
+    {
+      "feit": "Dongen ligt op fietsafstand van Oosterhout, Tilburg en Breda; N629 Oosterhout–Dongen en N632 Dongen–Tilburg",
+      "bron": "https://nl.wikipedia.org/wiki/Dongen_(gemeente)"
+    },
+    {
+      "feit": "Lokale resultaten in Google: relevantie, afstand en bekendheid",
+      "bron": "https://support.google.com/business/answer/7091"
+    }
+  ],
+  "diensten": {
+    "website-laten-maken": {
+      "status": "live",
+      "title": "Website laten maken in Tilburg | Stam Core",
+      "meta": "Website laten maken in Tilburg? Een snelle site die laat zien wat je doet en klanten laat bellen of appen, gebouwd in Oosterhout. Eenmalig {website_eenmalig}, {btw}.",
+      "h1": "Een website laten maken in Tilburg, met één vast aanspreekpunt",
+      "intro": [
+        "Heb je een bedrijf in Tilburg, Berkel-Enschot of Udenhout en wil je een website die klanten oplevert? Ik bouw een site die snel laadt, duidelijk vertelt wat je doet en het makkelijk maakt om contact op te nemen.",
+        "Je praat met mij van begin tot eind. Een vaste prijs, geen verrassingen, en de site is van jou."
+      ],
+      "lokaal_titel": "Vanuit Oosterhout, via Dongen",
+      "lokaal": [
+        "Stam Core zit in Oosterhout. Tilburg ligt aan de andere kant van Dongen, dus afspreken bij jou op de zaak of op kantoor kan prima. Liever bij mij? Dan spreken we af aan de Rietbeemd in Oosterhout.",
+        "Tijdens de bouw zie je de site groeien en kun je altijd even bellen. Na de livegang blijf ik je aanspreekpunt."
+      ],
+      "lokaal_eigen": "Naast Stam Core heb ik een eigen bedrijf in Oosterhout, Kustermans Glas & Gevelreiniging. Wat een website moet opleveren, merk ik daar elke week.",
+      "ondernemen_titel": "Ondernemen in Tilburg",
+      "ondernemen": [
+        "Tilburg is met ruim 230.000 inwoners de achtste gemeente van Nederland. Bij de gemeente horen ook de dorpen Berkel-Enschot, Udenhout en Biezenmortel.",
+        "Het kernwinkelgebied ligt rond de Heuvelstraat, met de Heuvelpoort, de Emmapassage en het Pieter Vreedeplein. Daarbuiten hebben de wijken hun eigen winkelcentra, zoals de Westermarkt in West, Heyhoef en het Buurmalsenplein in de Reeshof en het Wagnerplein in Noord. In de Spoorzone rond de LocHal en langs de Piushaven zijn nieuwe plekken voor horeca en ondernemers ontstaan.",
+        "Tilburg is ook een echte industriestad. Alleen al op Kraaiven, Loven en Vossenberg zitten samen zo'n 7600 bedrijven.",
+        "Wat betekent dat voor je website? Een zaak in het centrum deelt een paar straten met veel andere zaken, dus je site moet snel laten zien wat jou anders maakt. Een installateur of bouwbedrijf op Kraaiven of Loven wordt vooral gevonden op dienst en werkgebied, ook in de dorpen rond de stad. Zet die dorpen er dan ook echt op."
+      ],
+      "faq_plaats": [
+        {
+          "vraag": "Kom je ook langs in Tilburg?",
+          "antwoord": "Ja. Vanuit Oosterhout rijd ik via Dongen naar Tilburg, dus een kennismaking bij jou op de zaak kan gewoon. We kunnen ook bij mij in Oosterhout afspreken, of eerst bellen."
+        },
+        {
+          "vraag": "Maak je ook websites voor bedrijven in Berkel-Enschot en Udenhout?",
+          "antwoord": "Ja. Die dorpen horen bij de gemeente Tilburg, maar klanten zoeken vaak op de naam van het dorp zelf. Werk je daar, dan zetten we die namen duidelijk op je site."
+        }
+      ],
+      "cta_titel": "Eerst weten hoe je site ervoor staat?",
+      "cta": "Start met de gratis website-scan: daarin staat hoe snel je site laadt en waar het beter kan. Of bel of app me, dan plannen we een kennismaking in Tilburg of Oosterhout."
+    },
+    "lokale-seo": {
+      "status": "live",
+      "title": "Lokale SEO in Tilburg | Stam Core",
+      "meta": "Lokale SEO in Tilburg: beter gevonden worden in Google en Maps, in de stad en in Berkel-Enschot, Udenhout en Biezenmortel. Vanuit Oosterhout, vanaf {groei_pm} p/m.",
+      "h1": "Lokale SEO in Tilburg: zichtbaar in je eigen deel van de stad",
+      "intro": [
+        "Klanten in Tilburg zoeken op wat ze nodig hebben, vaak met de stad of hun wijk erbij. Ik zorg dat jouw bedrijf dan in beeld komt, in Google en in Google Maps, met pagina's per dienst en plaats, een bijgehouden Bedrijfsprofiel en een vaste reviewroutine.",
+        "Posities beloof ik niet. Wel zie je elke maand wat er gedaan is en hoe het loopt."
+      ],
+      "lokaal_titel": "Een vaste partner uit de regio",
+      "lokaal": [
+        "Ik zit in Oosterhout, aan de andere kant van Dongen. Afspreken in Tilburg is dus geen probleem, en bij mij aan de Rietbeemd kan ook.",
+        "Je hebt één aanspreekpunt. Elke maand krijg je een overzicht, en tussendoor kun je altijd bellen."
+      ],
+      "lokaal_eigen": "Ik heb in Oosterhout ook mijn eigen bedrijf, Kustermans Glas & Gevelreiniging. Hoe klanten in de regio zoeken en kiezen, zie ik daar zelf.",
+      "ondernemen_titel": "Gevonden worden in Tilburg",
+      "ondernemen": [
+        "Een zoekopdracht als 'fysiotherapeut Tilburg' of 'hovenier Tilburg' toont bovenaan meestal een kaartje met een paar bedrijven. Welke dat zijn, hangt af van hoe goed een profiel bij de zoekvraag past, van de afstand tot de zoeker en van hoe bekend een bedrijf is, onder meer door reviews.",
+        "In een stad met ruim 230.000 inwoners maakt die afstand veel uit. De Reeshof, Noord en het centrum rond de Heuvelstraat zijn elk een eigen gebied, en Berkel-Enschot, Udenhout en Biezenmortel zijn dorpen met een eigen naam. Iemand in Udenhout krijgt in Google Maps dus andere bedrijven te zien dan iemand in de Spoorzone.",
+        "Daarom werk ik met pagina's per dienst en per deel van je werkgebied. Een kapsalon in de Reeshof heeft het meest aan een sterk Bedrijfsprofiel met foto's, openingstijden en reviews. Een bedrijf op Vossenberg of Kraaiven dat vooral voor andere bedrijven werkt, wint meer met goede dienstpagina's en een werkgebied dat verder gaat dan de stad.",
+        "In Tilburg willen veel bedrijven op dezelfde zoekwoorden gevonden worden. Een goede plek in de kaart kost daar meer tijd dan in een dorp."
+      ],
+      "faq_plaats": [
+        {
+          "vraag": "Moet ik aparte pagina's maken voor de Reeshof of Berkel-Enschot?",
+          "antwoord": "Alleen als je daar echt veel werkt en er iets eigens over te vertellen hebt. Een pagina met alleen een andere plaatsnaam helpt niet. Een pagina met je werk, je route en je klanten daar wel."
+        },
+        {
+          "vraag": "Hoe lang duurt het voor ik in Tilburg beter gevonden word?",
+          "antwoord": "Dat verschilt per branche en per zoekwoord. Op zoektermen met een wijk of dorp erin gaat het vaak sneller dan op 'dienst + Tilburg'. In je maandoverzicht zie je wat er verandert."
+        }
+      ],
+      "cta_titel": "Hoe goed ben je nu te vinden in Tilburg?",
+      "cta": "Begin met de gratis website-scan voor je site. Wil je weten hoe je in de kaart van Google staat in jouw deel van Tilburg? Bel of app me, dan zoeken we het samen uit."
+    }
+  }
+}
