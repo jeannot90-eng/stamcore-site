@@ -51,3 +51,10 @@
 | 2026-10-24 | sitemap.xml opnieuw ingediend | Claude |
 | 2026-10-24 | https://stam-core.nl/website-glazenwasser-tilburg | Claude |
 | 2026-10-24 | https://stam-core.nl/seo-glazenwasser | Jeannot |
+| 2026-12-21 | https://stam-core.nl/website-laten-maken-dongen | Claude (Chrome) |
+| 2026-12-21 | https://stam-core.nl/lokale-seo-dongen | Claude (Chrome) |
+| 2026-12-21 | https://stam-core.nl/website-laten-maken-made | Claude (Chrome) |
+| 2026-12-21 | https://stam-core.nl/lokale-seo-made | Claude (Chrome) |
+| 2026-12-21 | https://stam-core.nl/website-laten-maken-geertruidenberg | Claude (Chrome) |
+| 2026-12-21 | https://stam-core.nl/lokale-seo-geertruidenberg | Claude (Chrome) |
+| 2026-12-21 | https://stam-core.nl/website-laten-maken-breda | Claude (Chrome) |
