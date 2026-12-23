@@ -39,6 +39,14 @@
     {
       "feit": "Lokale resultaten in Google: relevantie, afstand en bekendheid",
       "bron": "https://support.google.com/business/answer/7091"
+    },
+    {
+      "feit": "Google Maps, \"schilder tilburg\", eigen meting op 2026-12-23 (zonder advertenties): bovenste drie hebben 39, 40 en 2 reviews, alle drie een website; daarboven één advertentie",
+      "bron": "https://www.google.com/maps/search/schilder+tilburg"
+    },
+    {
+      "feit": "Google Maps, \"kapper tilburg\", eigen meting op 2026-12-23 (zonder advertenties): bovenste drie hebben 363, 183 en 131 reviews; de eerste zit aan de Westermarkt, de derde aan het Buurmalsenplein in de Reeshof",
+      "bron": "https://www.google.com/maps/search/kapper+tilburg"
     }
   ],
   "diensten": {
@@ -61,9 +69,44 @@
       "ondernemen": [
         "Tilburg is met ruim 230.000 inwoners de achtste gemeente van Nederland. Bij de gemeente horen ook de dorpen Berkel-Enschot, Udenhout en Biezenmortel.",
         "Het kernwinkelgebied ligt rond de Heuvelstraat, met de Heuvelpoort, de Emmapassage en het Pieter Vreedeplein. Daarbuiten hebben de wijken hun eigen winkelcentra, zoals de Westermarkt in West, Heyhoef en het Buurmalsenplein in de Reeshof en het Wagnerplein in Noord. In de Spoorzone rond de LocHal en langs de Piushaven zijn nieuwe plekken voor horeca en ondernemers ontstaan.",
-        "Tilburg is ook een echte industriestad. Alleen al op Kraaiven, Loven en Vossenberg zitten samen zo'n 7600 bedrijven.",
+        "Tilburg is ook een echte industriestad. Kraaiven, Loven en Vossenberg zijn grote bedrijventerreinen.",
         "Wat betekent dat voor je website? Een zaak in het centrum deelt een paar straten met veel andere zaken, dus je site moet snel laten zien wat jou anders maakt. Een installateur of bouwbedrijf op Kraaiven of Loven wordt vooral gevonden op dienst en werkgebied, ook in de dorpen rond de stad. Zet die dorpen er dan ook echt op."
       ],
+      "aanpak_titel": "Zo loopt het als je in Tilburg zit",
+      "aanpak": [
+        {
+          "titel": "Kennismaken waar jij werkt",
+          "tekst": "In de Spoorzone, op Loven of in een praktijk aan huis in Udenhout. We kijken dan meteen samen naar sites uit jouw vak die je goed vindt."
+        },
+        {
+          "titel": "Eén opdracht per pagina",
+          "tekst": "Elke pagina krijgt één doel: bellen, boeken of een offerte vragen. Vooral bij bedrijven met veel diensten schept dat rust."
+        },
+        {
+          "titel": "Op afstand door",
+          "tekst": "Na het eerste gesprek gaat het meeste per telefoon en app. Dat scheelt jou tijd, en wil je bij de oplevering weer in het echt afspreken, dan kan dat."
+        }
+      ],
+      "voorbeelden_titel": "Van de Piushaven tot Kraaiven",
+      "voorbeelden": [
+        {
+          "titel": "Horeca aan de Piushaven",
+          "tekst": "Menukaart als gewone tekst en niet als pdf, reserveren met één tik en foto's die op een telefoon snel openen."
+        },
+        {
+          "titel": "Winkel bij de Westermarkt of het Wagnerplein",
+          "tekst": "Buurtklanten kennen je al. De site is er voor de nieuwe bewoners: wat verkoop je, hoe laat ben je open?"
+        },
+        {
+          "titel": "Productiebedrijf op Vossenberg",
+          "tekst": "Laat de hal zien, noem de capaciteit en zet er een technisch contactpersoon bij. Een sollicitant kijkt trouwens ook mee."
+        }
+      ],
+      "zoek_titel": "Wat je concurrenten al hebben",
+      "zoek": [
+        "Bij mijn zoekopdracht naar een schilder in Tilburg, op 23 december 2026, hadden de drie bedrijven bovenaan in Google Maps elk een website. In reviews liepen ze ver uiteen: twee rond de veertig, één met twee. Een bedrijf met weinig reviews kan hier dus gewoon tussen de rest staan."
+      ],
+      "kort": "Je weet vooraf precies waar je aan toe bent, want [alle prijzen](/prijzen) staan online. [Bekijk een paar projecten](/werk) om te zien of mijn stijl je ligt.",
       "faq_plaats": [
         {
           "vraag": "Kom je ook langs in Tilburg?",
@@ -72,6 +115,14 @@
         {
           "vraag": "Maak je ook websites voor bedrijven in Berkel-Enschot en Udenhout?",
           "antwoord": "Ja. Die dorpen horen bij de gemeente Tilburg, maar klanten zoeken vaak op de naam van het dorp zelf. Werk je daar, dan zetten we die namen duidelijk op je site."
+        },
+        {
+          "vraag": "Ik ben net begonnen als ondernemer in Tilburg. Is een website dan al nodig?",
+          "antwoord": "Een eenvoudige wel. Mensen die je naam horen, zoeken je op. Begin met een paar pagina's en breid uit als je weet welke klussen je het meest krijgt. Je hoeft niet alles in één keer te doen."
+        },
+        {
+          "vraag": "Moet mijn site ook in het Engels?",
+          "antwoord": "Alleen als je klanten dat vragen. Werk je met studenten, expats of buitenlandse bedrijven, dan is een Engelse versie van de belangrijkste pagina handig. Voor de meeste vakbedrijven is Nederlands genoeg."
         }
       ],
       "cta_titel": "Eerst weten hoe je site ervoor staat?",
@@ -80,7 +131,7 @@
     "lokale-seo": {
       "status": "live",
       "title": "Lokale SEO in Tilburg | Stam Core",
-      "meta": "Lokale SEO in Tilburg: beter gevonden worden in Google en Maps, in de stad en in Berkel-Enschot, Udenhout en Biezenmortel. Vanuit Oosterhout, vanaf {groei_pm} p/m.",
+      "meta": "Lokale SEO in Tilburg: beter gevonden worden in Google en Maps, in de stad en in Berkel-Enschot, Udenhout en Biezenmortel. Vanaf {groei_pm} p/m.",
       "h1": "Lokale SEO in Tilburg: zichtbaar in je eigen deel van de stad",
       "intro": [
         "Klanten in Tilburg zoeken op wat ze nodig hebben, vaak met de stad of hun wijk erbij. Ik zorg dat jouw bedrijf dan in beeld komt, in Google en in Google Maps, met pagina's per dienst en plaats, een bijgehouden Bedrijfsprofiel en een vaste reviewroutine.",
@@ -99,6 +150,42 @@
         "Daarom werk ik met pagina's per dienst en per deel van je werkgebied. Een kapsalon in de Reeshof heeft het meest aan een sterk Bedrijfsprofiel met foto's, openingstijden en reviews. Een bedrijf op Vossenberg of Kraaiven dat vooral voor andere bedrijven werkt, wint meer met goede dienstpagina's en een werkgebied dat verder gaat dan de stad.",
         "In Tilburg willen veel bedrijven op dezelfde zoekwoorden gevonden worden. Een goede plek in de kaart kost daar meer tijd dan in een dorp."
       ],
+      "aanpak_titel": "Tilburg per stadsdeel aanpakken",
+      "aanpak": [
+        {
+          "titel": "Je adres als middelpunt",
+          "tekst": "Rond je zaak heb je in Google Maps de meeste kans. Zit je in Noord, dan bouwen we van het Wagnerplein naar buiten, en niet andersom."
+        },
+        {
+          "titel": "De dorpen een eigen pagina geven",
+          "tekst": "Berkel-Enschot, Udenhout en Biezenmortel hebben eigen namen en eigen klanten. Een goede pagina over je werk daar is snel gemaakt en blijft staan."
+        },
+        {
+          "titel": "Elke maand een stukje erbij",
+          "tekst": "Een nieuwe dienst, een extra wijk of betere foto's. Ik leg vast wat er gedaan is, zodat je na een half jaar kunt terugkijken."
+        }
+      ],
+      "voorbeelden_titel": "Voor wie werkt wat?",
+      "voorbeelden": [
+        {
+          "titel": "Kapsalon in de Reeshof",
+          "tekst": "Klanten komen uit de buurt en boeken op hun telefoon. Het profiel is belangrijker dan de site, zolang de boekknop goed werkt."
+        },
+        {
+          "titel": "Hovenier met klanten in Udenhout",
+          "tekst": "Een pagina over tuinen in het dorp, met eigen foto's, en een servicegebied dat klopt met waar je echt rijdt."
+        },
+        {
+          "titel": "Technische groothandel op Loven",
+          "tekst": "Monteurs zoeken op merk en onderdeel. Productpagina's met voorraad en afhaaltijden brengen dan meer dan een wijkpagina."
+        }
+      ],
+      "zoek_titel": "Bovenaan staan zaken uit de wijken",
+      "zoek": [
+        "Ik zocht op 23 december 2026 op een kapper in Tilburg. De bovenste zaak zit aan de Westermarkt en nummer drie aan het Buurmalsenplein in de Reeshof. Hun aantal reviews: 363 en 131.",
+        "Je hoeft dus niet aan de Heuvelstraat te zitten om bovenaan te staan. Een zaak in een wijkwinkelcentrum met een goed profiel en veel echte klanten kan het net zo goed."
+      ],
+      "kort": "Lees [hoe lokale SEO in elkaar zit](/lokale-seo) als je er nog weinig van weet. Ben je al verder, ga dan direct naar [de pakketten](/prijzen).",
       "faq_plaats": [
         {
           "vraag": "Moet ik aparte pagina's maken voor de Reeshof of Berkel-Enschot?",
@@ -107,6 +194,14 @@
         {
           "vraag": "Hoe lang duurt het voor ik in Tilburg beter gevonden word?",
           "antwoord": "Dat verschilt per branche en per zoekwoord. Op zoektermen met een wijk of dorp erin gaat het vaak sneller dan op 'dienst + Tilburg'. In je maandoverzicht zie je wat er verandert."
+        },
+        {
+          "vraag": "Ik werk door heel Tilburg en heb geen winkel. Hoe kom ik dan in Maps?",
+          "antwoord": "Met een servicegebied in plaats van een zichtbaar adres. Je geeft op in welke delen van de stad en in welke dorpen je komt. Google gebruikt je vestigingsplaats nog wel om de afstand te bepalen."
+        },
+        {
+          "vraag": "Helpt het als ik ook voor Goirle of Waalwijk een pagina maak?",
+          "antwoord": "Als je er klanten hebt wel. Voor de gewone zoekresultaten is zo'n pagina nuttig. Maak hem pas als je iets over je werk daar kunt laten zien, anders kun je de tijd beter in Tilburg zelf steken."
         }
       ],
       "cta_titel": "Hoe goed ben je nu te vinden in Tilburg?",

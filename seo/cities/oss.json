@@ -33,6 +33,21 @@
     "Dat werk zit verspreid over een flink aantal bedrijventerreinen, van Vorstengrafdonk en De Geer tot het havengebied Elzenburg, Moleneind en Danenhoef. Wie daar een paar klanten heeft, kan er een zakelijke ronde omheen bouwen. Een vaste dag per terrein houdt die ronde overzichtelijk, en één tevreden bedrijf kent vaak de buren. Zo groeit zakelijk werk stap voor stap, zonder dat je ervoor de hele gemeente door moet.",
     "Particulier in de dorpen, zakelijk op de terreinen: geef ze op je site elk hun eigen plek, dan weet elke klant meteen dat je er ook voor hem of haar bent."
   ],
+  "aanpak": [
+    {
+      "titel": "Berghem en Geffen eerst",
+      "tekst": "Op de stadsnaam heeft één bedrijf al 135 reviews. Met een dorpsnaam begin je dichter bij huis. Berghem heeft ruim 11.000 inwoners, dus daar kun je een hele ronde vullen."
+    },
+    {
+      "titel": "Eén dag per bedrijventerrein",
+      "tekst": "Vorstengrafdonk op dinsdag, Elzenburg op donderdag: zo'n indeling kun je gewoon op je site zetten. Een bedrijf ziet dan direct of het past."
+    },
+    {
+      "titel": "Ussen en Ruwaard volgen",
+      "tekst": "Zodra de dorpen lopen, komen de grote wijken in de stad erbij. Tegen die tijd heb je reviews verzameld en sta je er sterker voor."
+    }
+  ],
+  "kort": "Je hoeft niet alles tegelijk te laten maken. De website is de basis; hoeveel er daarna maandelijks bijkomt, kies je zelf bij [de prijzen](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Mijn klanten zitten vooral in Berghem en Geffen. Kan ik daar mee beginnen?",
@@ -41,12 +56,11 @@
     {
       "vraag": "Heeft lokale SEO zin als één bedrijf bovenaan al heel veel reviews heeft?",
       "antwoord": "Ja, maar kies waar je begint. Op de stadsnaam haal je zo'n bedrijf niet snel in. Op de naam van een dorp of wijk ligt het anders, en daar kun je met een pagina die echt over die plek gaat terrein winnen terwijl je reviews groeien."
+    },
+    {
+      "vraag": "Wat wil een laboratorium of farmabedrijf van een glazenwasser weten?",
+      "antwoord": "Hoe je je aanmeldt, wanneer je komt en of je je aan huisregels voor hygiëne en veiligheid houdt. Zet dat kort op je zakelijke pagina. Heb je een VCA-certificaat, noem dat dan ook."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "teksten",
-    "glazenwasser"
   ],
   "cta_tekst": "Van Berghem tot Ussen: je website moet op een telefoon snel en duidelijk zijn. Doe de gratis website-scan en zie meteen hoe jouw homepage scoort, wat Google mist en waar je het beste kunt beginnen.",
   "nabije_steden": [
@@ -79,7 +93,7 @@
     }
   ],
   "gepubliceerd": "2026-10-24",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 1,
     "reageert": 4,
@@ -90,9 +104,5 @@
   "wijken_wikidata": {
     "Ussen": "https://www.wikidata.org/wiki/Q26267380",
     "Megen": "https://www.wikidata.org/wiki/Q1862257"
-  },
-  "systeem_wijken": [
-    "Berghem",
-    "Ussen"
-  ]
+  }
 }

@@ -5,7 +5,7 @@
   "regio": "brabant",
   "status": "live",
   "title": "Website glazenwasser Best | Stam Core",
-  "meta": "Glazenwasser in Best? Geen van de drie bovenaan in Google Maps heeft een pagina voor Best of de buurten. Zo vind je klanten in Batadorp, Heivelden en Aarle.",
+  "meta": "Glazenwasser in Best? Geen van de drie bovenaan in Google Maps heeft een pagina voor Best of de buurten. Zo vind je klanten in Batadorp en Heivelden.",
   "h1": "Glazenwasser in Best: van Batadorp tot de buurtschappen",
   "intro": [
     "Best telt bijna 32.000 inwoners en ligt waar de A2, de A50 en de A58 samenkomen. Naast het dorp zelf horen de buurtschappen Aarle en De Vleut bij de gemeente; in 2028 gaat Best samen met Oirschot verder als Best-Oirschot.",
@@ -30,6 +30,21 @@
     "Later bracht Philips Healthcare het dorp verder op gang: in Best ontwikkelt en produceert het röntgen- en MRI-systemen, op een eigen campus. Rond zo'n campus en de bedrijventerreinen langs het Wilhelminakanaal zitten kantoren en bedrijfshallen die een vaste zakelijke ronde waard zijn.",
     "Door de fusie met Oirschot in 2028 wordt het werkgebied vanzelf groter. Rijd je ook in Oirschot, dan kun je dat nu al een eigen pagina geven, zodat je er staat voordat de nieuwe gemeente begint."
   ],
+  "aanpak": [
+    {
+      "titel": "Laten zien dat je uit de buurt komt",
+      "tekst": "De bedrijven bovenaan bedienen een hele regio. Jouw voorsprong is dat je de buurten van binnenuit kent, van Speelheide tot Heivelden. Dat hoort in je teksten en bij je foto's."
+    },
+    {
+      "titel": "Batadorp als visitekaart",
+      "tekst": "Klus je in Batadorp, maak daar dan een korte fotoreeks van: ramen vooraf, je manier van werken, het resultaat. Eén zo'n pagina zegt meer dan een lijst met referenties."
+    },
+    {
+      "titel": "Alvast klaar voor Oirschot",
+      "tekst": "Een pagina voor Oirschot kan nu al online. Google krijgt dan ruim de tijd om hem op te nemen voordat de gemeenten samengaan."
+    }
+  ],
+  "kort": "Je begint met een website die van jou is, en daarna groeit het aantal pagina's in het tempo dat je kiest. De [pakketten en bedragen](/prijzen) staan op één pagina bij elkaar.",
   "faq_stad": [
     {
       "vraag": "Moet ik mijn site aanpassen als Best en Oirschot in 2028 samengaan?",
@@ -38,12 +53,11 @@
     {
       "vraag": "De bedrijven bovenaan in Maps werken in de hele regio. Kan ik daar als glazenwasser uit Best tegenop?",
       "antwoord": "Ja, juist met lokaal werk. Laat zien dat je in Best zelf zit of er vast rijdt, met foto's uit de buurt, reviews van klanten uit Best en een pagina per buurt. Dat kan een bedrijf dat de hele regio bedient, moeilijk evenaren."
+    },
+    {
+      "vraag": "Heeft het zin om de boerderijen bij Aarle en De Vleut op mijn site te noemen?",
+      "antwoord": "Ja. Wie een langgevelboerderij heeft, wil weten of je ervaring hebt met oudere gevels en of je zo ver het buitengebied in rijdt. Noem beide buurtschappen in je werkgebied en laat zien dat je er komt."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "afstand",
-    "eigendom"
   ],
   "cta_tekst": "Van Batadorp tot De Vleut: een klant die je vindt, wil snel zien wat je doet en hoe hij je bereikt. Doe de gratis website-scan en zie direct waar je homepage tijd of vindbaarheid verliest.",
   "nabije_steden": [
@@ -72,7 +86,7 @@
     }
   ],
   "gepubliceerd": "2026-10-29",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 3,
     "reviewsHoog": 2,
@@ -84,9 +98,5 @@
     "Aarle": "https://www.wikidata.org/wiki/Q13427900",
     "De Vleut": "https://www.wikidata.org/wiki/Q2624269",
     "Batadorp": "https://www.wikidata.org/wiki/Q2198018"
-  },
-  "systeem_wijken": [
-    "Batadorp",
-    "Heivelden"
-  ]
+  }
 }

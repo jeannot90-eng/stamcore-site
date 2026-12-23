@@ -12,7 +12,8 @@ npm run seo:aanmelden  # na elke deploy: sitemap opnieuw bij Google + seo:index 
 | Script | Wat het doet |
 |---|---|
 | `seo:build` | Bouwt stadspagina's, de SEO-pijler en kennisartikelen; werkt "Per stad" en "Kennis" op de pijler bij; zet header/footer/scripts en inline CSS in alle pagina's. Concepten gaan naar `_preview/` (noindex, niet in git). |
-| `seo:check` | Kwaliteitscheck uit het plan (§6). Exit code 1 bij een fout. Rapport per pagina: OK / WAARSCHUWING / FOUT. |
+| `seo:check` | Kwaliteitscheck uit het plan (§6). Exit code 1 bij een fout. Rapport per pagina: OK / WAARSCHUWING / FOUT. Controleert ook alle vaste pagina's op gedachtestreepjes (`—`), meta-omschrijving 120–155 tekens en eigen URL's met `.html`. Draait daarna de overlapmeting. |
+| `seo:overlap` | Meet per plaatspagina welk deel van de reeksen van 6 woorden ook op een andere pagina staat (hoofdcontent, plaatsnaam gemaskeerd). Boven `config.overlap.max` (25%) faalt de build. Gedeelde zinnen zien: `node seo/scripts/overlap.mjs --paar /url-a /url-b`. |
 | `seo:sitemap` | Schrijft `sitemap.xml` volledig opnieuw. |
 
 ## Bestanden
@@ -20,12 +21,12 @@ npm run seo:aanmelden  # na elke deploy: sitemap opnieuw bij Google + seo:index 
 | Pad | Inhoud |
 |---|---|
 | `config.json` | Prijzen en voorwaarden, contactgegevens, case-feiten (Lighthouse), uitgesloten steden (incl. kernen), verboden woorden, vaste pagina's voor de sitemap. **Prijzen alleen hier wijzigen.** |
-| `niches/glazenwasser.json` | Niche-brede inhoud: systeemblok, FAQ-pool, FAQ van de SEO-pijler. |
+| `niches/glazenwasser.json` | Niche-brede inhoud, o.a. de FAQ van de SEO-pijler. |
 | `cities/{slug}.json` | Eén stadspagina (velden: zie hieronder). |
 | `scans/{slug}.csv` | Maps-scan, door Claude in de browser (zie SEO-PLAN.md §5). Formaat: `scans/_TEMPLATE.csv`. `scans/_voorbeeld.csv` is nep-data, alleen voor de preview. |
 | `articles/{slug}.md` | Kennisartikel (Markdown + frontmatter). |
 | `templates/city.html`, `seo-pijler.html`, `article.html` | Templates. `{{veld}}` = tekst (ge-escaped), `{{{veld}}}` = HTML. |
-| `scripts/` | `lib.mjs` (gedeeld), `build.mjs`, `check.mjs`, `sitemap.mjs`. Geen dependencies. |
+| `scripts/` | `lib.mjs` (gedeeld), `build.mjs`, `check.mjs`, `overlap.mjs`, `sitemap.mjs`. Geen dependencies. |
 | `QUEUE.md`, `LOG.md` | Wachtrij en publicatielog. |
 
 `/seo/*` geeft op Netlify een 404 en staat in `robots.txt` op Disallow.
@@ -33,7 +34,7 @@ npm run seo:aanmelden  # na elke deploy: sitemap opnieuw bij Google + seo:index 
 ## Tokens in teksten
 
 In de JSON- en Markdown-teksten mogen deze tokens staan; de build vult ze in uit `config.json`:
-`{website_eenmalig}` `{start_pm}` `{groei_pm}` `{top_pm}` `{groei_jaar_pm}` `{vanaf_pm}` `{start_looptijd}` `{groei_looptijd}` `{top_looptijd}` `{groei_paginas}` `{top_paginas}` `{btw}`, en in het systeemblok `{stad}`.
+`{website_eenmalig}` `{start_pm}` `{groei_pm}` `{top_pm}` `{groei_jaar_pm}` `{vanaf_pm}` `{start_looptijd}` `{groei_looptijd}` `{top_looptijd}` `{groei_paginas}` `{top_paginas}` `{btw}`.
 
 Prijsblokken op pagina's en in templates zijn partials uit `seo/scripts/pakketten.mjs`: `pakketkaarten`, `pakketcompact`, `pakketregel`, `pakketstats`, `prijzenfaq`, `prijzenschema`, `prijzenmeta`. Zet `<!-- partial:naam --><!-- /partial:naam -->` en draai `npm run seo:all`.
 Een token dat niet is ingevuld, laat de check falen.
@@ -48,15 +49,15 @@ Velden in `cities/{slug}.json` (allemaal verplicht):
 |---|---|---|
 | `stad`, `slug`, `niche` | | |
 | `status` | `concept` → `_preview/`, `live` → publiceren | |
-| `title`, `meta`, `h1` | head + hero | ja; ≤ 60 / 120–160 tekens |
+| `title`, `meta`, `h1` | head + hero | ja; ≤ 60 / 120–155 tekens |
 | `intro` | 1. hero (2–3 zinnen met een echt kenmerk) | ja |
 | scan (`scan` = pad naar CSV) | 2. Maps-scan: gemiddelden, tellingen, 2–3 automatische kansen | data |
 | `wijken`, `wijken_tekst` | 3. wijken en kernen (≥ 6, geverifieerd) + uitleg | ja |
 | `kenmerken` | 4. wat de stad anders maakt (150–250 woorden, alleen verifieerbare feiten) | ja |
-| — | 5. systeem, 6. case, 7. prijzen | gedeeld |
-| `faq_stad` (2) + `faq_pool` (sleutels uit de niche) | 8. FAQ + FAQPage-schema | deels |
-| `cta_tekst` | 9. CTA met WhatsApp-tekst incl. stadsnaam | ja |
-| `nabije_steden` | 10. andere steden (alleen live pagina's, nabij eerst) | auto |
+| `aanpak` (3 × `titel`, `tekst`), `kort` | 5. "Zo word je gevonden in {Stad}": werkwijze voor deze stad; `kort` verwijst voor aanbod en prijs naar `/prijzen` | ja |
+| `faq_stad` (3) | 6. FAQ + FAQPage-schema | ja |
+| `cta_tekst` | 7. CTA met WhatsApp-tekst incl. stadsnaam | ja |
+| `nabije_steden` | 8. andere steden (alleen live pagina's, nabij eerst) | auto |
 | `bronnen` | niet op de pagina; waar de feiten vandaan komen | |
 | `gepubliceerd`, `gewijzigd` | sitemap `lastmod`. `gepubliceerd` vult de build in bij de eerste live-build; `gewijzigd` zelf bijwerken bij een nieuwe scan of tekstwijziging. | |
 
@@ -83,7 +84,7 @@ Tegels op de pagina: gemiddeld aantal reviews, gemiddelde score, eigen website x
 ---
 status: concept
 title: Meer Google-reviews als glazenwasser
-meta: …120–160 tekens…
+meta: …120–155 tekens…
 h1: Zo krijg je als glazenwasser meer reviews
 zoekwoord: meer google reviews krijgen
 datePublished: 2026-11-02
@@ -128,3 +129,4 @@ Wat Jeannot bij reviews heeft besloten. Dit geldt voor alle volgende pagina's.
 - **2026-10-24:** Claude doet de Maps-scan zelf via de browser. Kolommen `posts_laatste_30d` en `fotos_eigen_werk` vervangen door `reageert_op_reviews` en `fotos`, omdat posts en eigen-vs-klantfoto's niet zichtbaar zijn zonder in te loggen. Gesponsorde resultaten tellen niet mee.
 - **2026-10-29:** Review golf 2: veld `regio` (`brabant` of `randstad-en-overig`) verplicht per stad; "Ook bekeken" kiest 4 steden uit dezelfde regio (`nabije_steden` op volgorde van afstand eerst), de pijler groepeert per regio. Veld `systeem_wijken` (2 wijken uit `wijken`) voor de stadszin onder "Het systeem"; de stappen zelf blijven gelijk. Optionele scankolom `type_bedrijf`: uitspraken over het soort bedrijf bovenaan alleen daaruit. `config.herhaalpatronen`: formuleringen die op hooguit één stadspagina mogen staan. Pauze nieuwe stadspagina's tot de indexering is geëvalueerd (SEO-PLAN.md §9).
 - **2026-10-30 (review golf 3):** geen negatieve typering van wijken (SEO-PLAN §1.13); rangorde- en "eerste van Nederland"-claims alleen met een primaire bron die precies dat zegt, anders weglaten (Arnhem groenste steden en Oisterwijk eerste VVV geschrapt; Uden Entente Florale herschreven naar "goud in de categorie steden" met de uitslag van Entente Florale Europe als bron); afsluitende zinnen niet bijna-letterlijk herhalen tussen steden; wijknamen met lidwoord (de Jordaan) niet als `systeem_wijken` gebruiken.
+- **2026-12-23 (overlap ≤ 25%):** de gedeelde blokken systeem, case en prijzen zijn van de stadspagina's af; `faq_pool` en `systeem_wijken` zijn vervallen, `aanpak`, `kort` en een derde `faq_stad` zijn verplicht. Lokale pagina's (`seo/lokaal/plaatsen`) hebben per dienst eigen `aanpak`, `voorbeelden`, `zoek`, `kort` en 4 eigen vragen. Vast aanbod en prijzen staan alleen op `/prijzen`. `/werk`, `/front-end` en `/privacy` hebben één vorm zonder `.html` (301 in `_redirects`).

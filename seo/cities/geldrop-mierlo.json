@@ -31,6 +31,21 @@
     "Met zo'n dertigduizend inwoners, hoogbouw en eigen voorzieningen als een ziekenhuis is Geldrop eerder een kleine stad dan een dorp. Flats en appartementencomplexen zijn voor een glazenwasser werk dat je met één afspraak per complex regelt. Laat op je site zien dat je met een vereniging van eigenaren werkt en dat je ook hogere verdiepingen veilig aankunt.",
     "Mierlo was tot 2004 een zelfstandige gemeente en is met ongeveer tienduizend inwoners de kleinste kern. Ten oosten van Geldrop loopt de Molenheide, een groot dennenbos, tot aan Mierlo door. Heb je in Mierlo vaste klanten, geef het dorp dan een eigen pagina met de wijken waar je rijdt, zoals Luchen of Neerakkers."
   ],
+  "aanpak": [
+    {
+      "titel": "Twee plaatsen, twee verhalen",
+      "tekst": "Op de pagina voor Geldrop gaat het over Braakhuizen, de Coevering en appartementen. Op die voor Mierlo over Luchen en Neerakkers. Zo lezen ze niet als kopieën van elkaar."
+    },
+    {
+      "titel": "Zelf glazenwasser heten",
+      "tekst": "De drie bedrijven bovenaan staan als schoonmaakbedrijf geregistreerd. Met de juiste hoofdcategorie zien Google en de klant meteen wat je doet."
+    },
+    {
+      "titel": "Reviews opbouwen in één ronde",
+      "tekst": "Niemand bovenaan heeft meer dan dertien reviews. Vraag elke klant van één volle ronde om een review, met een link in je appje, en je komt al een heel eind."
+    }
+  ],
+  "kort": "Je ziet vooraf wat het kost: de website één keer, daarna een vast bedrag per maand. Lees het na bij [de pakketten](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Moet ik Geldrop en Mierlo op één pagina zetten?",
@@ -39,12 +54,11 @@
     {
       "vraag": "In Geldrop staan ook flats. Hoe kom ik aan werk voor een VvE?",
       "antwoord": "Maak een korte pagina voor VvE's en beheerders: hoe vaak je komt, hoe je hoge ramen veilig doet, en hoe je factureert. Beheerders vergelijken offertes, dus een duidelijke werkwijze helpt."
+    },
+    {
+      "vraag": "Ik werk ook in Eindhoven en Helmond. Verwatert dat mijn site?",
+      "antwoord": "Niet als elke plaats een eigen pagina heeft. Geldrop-Mierlo ligt er precies tussenin, dus dat klanten je in drie gemeenten tegenkomen is logisch. Houd de homepage wel gericht op de plaats waar je de meeste adressen hebt."
     }
-  ],
-  "faq_pool": [
-    "afstand",
-    "glazenwasser",
-    "prijs"
   ],
   "cta_tekst": "Van Braakhuizen tot Mierlo: wie je vindt, wil meteen zien in welke wijken je rijdt en hoe hij je bereikt. Doe de gratis website-scan en zie wat Google op je homepage mist en wat een klant kan afschrikken.",
   "nabije_steden": [
@@ -80,12 +94,8 @@
     "Zesgehuchten": "https://www.wikidata.org/wiki/Q2052846",
     "Mierlo": "https://www.wikidata.org/wiki/Q1614337"
   },
-  "systeem_wijken": [
-    "Braakhuizen",
-    "Mierlo"
-  ],
   "gepubliceerd": "2026-10-30",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "reageert": 4,
     "reviewsLaag": 2,

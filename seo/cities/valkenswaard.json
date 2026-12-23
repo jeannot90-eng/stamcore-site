@@ -31,6 +31,21 @@
     "De naam herinnert aan de valkerij, die hier van 1650 tot 1855 floreerde. Met kapitaal uit die valkerij begon vanaf 1864 de sigarenindustrie, met merken als Willem II en Hofnar. Met carnaval heet het dorp nog altijd Striepersgat, naar het striepen van tabaksbladeren. Het Valkerij en Sigarenmakers Museum vertelt dat verhaal.",
     "Naast het wonen is toerisme een belangrijke bron van inkomsten, en op het bedrijventerrein Schaapsloop zit lichte industrie. Winkels en horeca in het centrum en bedrijven op Schaapsloop vormen samen een zakelijke ronde die je naast particulieren goed kunt plannen."
   ],
+  "aanpak": [
+    {
+      "titel": "Alles regelen zonder thuis te zijn",
+      "tekst": "Forenzen boeken 's avonds op de bank. Een formulier of appknop, een vaste dag en betalen achteraf: dat staat bovenaan de site, niet verstopt onderaan."
+    },
+    {
+      "titel": "Dommelen op één",
+      "tekst": "Daar wordt gebouwd, dus daar komen de nieuwe klanten vandaan. Een pagina voor Dommelen gaat vóór Turfberg of Hoge Akkers."
+    },
+    {
+      "titel": "Borkel en Schaft meenemen",
+      "tekst": "Twee kleine dorpen op één route. Eén gezamenlijke pagina met de dag waarop je er rijdt is genoeg; twee dunne pagina's helpen niemand."
+    }
+  ],
+  "kort": "De bedrijven bovenaan hebben geen van drieën meer dan twintig reviews. Wat meedoen kost, staat bij [prijzen](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Mijn klanten in Valkenswaard zijn overdag aan het werk. Wat zet ik op mijn site?",
@@ -39,12 +54,11 @@
     {
       "vraag": "Ik rijd ook in Waalre en Bergeijk. Kan dat op dezelfde site?",
       "antwoord": "Ja. Eén website met een pagina per plaats werkt het best. Zo vinden mensen je op hun eigen plaatsnaam, en kan elke pagina doorlinken naar je pagina's in Valkenswaard."
+    },
+    {
+      "vraag": "Kan ik winkels in het centrum en bedrijven op Schaapsloop op één dag doen?",
+      "antwoord": "Dat kan goed: winkels vóór openingstijd, bedrijven in de loop van de ochtend. Zet die dag op je zakelijke pagina. Een ondernemer hoeft dan alleen nog te vragen of er plek is."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "eigendom",
-    "teksten"
   ],
   "cta_tekst": "Van Geenhoven tot Borkel: een forens die 's avonds een glazenwasser zoekt, wil het in één keer kunnen regelen. Doe de gratis website-scan en zie meteen of je homepage dat mogelijk maakt.",
   "nabije_steden": [
@@ -74,12 +88,8 @@
     "Dommelen": "https://www.wikidata.org/wiki/Q747614",
     "Geenhoven": "https://www.wikidata.org/wiki/Q1902881"
   },
-  "systeem_wijken": [
-    "Dommelen",
-    "Turfberg"
-  ],
   "gepubliceerd": "2026-10-30",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 3,
     "reageert": 2,

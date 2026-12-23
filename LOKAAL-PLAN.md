@@ -111,7 +111,7 @@ Inhoud: wat Ads-beheer is, waarom het lokaal sneller aanvragen oplevert dan SEO,
 
 Hergebruik de bestaande generator en `seo:check`. Voeg toe:
 - `seo/lokaal/diensten.json`: per dienst de gedeelde blokken, FAQ-pool en paginapatronen.
-- `seo/lokaal/plaatsen/{plaats}.json`: `plaats`, `slug`, `ring`, `kernen`, `ondernemen` (tekst), `buurplaatsen`, `wikidata`, `wikipedia`, `bronnen`, en per dienst `title`, `meta`, `h1`, `intro`, `faq_plaats`, `status`.
+- `seo/lokaal/plaatsen/{plaats}.json`: `plaats`, `slug`, `ring`, `kernen`, `ondernemen` (tekst), `buurplaatsen`, `wikidata`, `wikipedia`, `bronnen`, en per dienst `title`, `meta`, `h1`, `intro`, `faq_plaats` (4), `aanpak_titel`, `aanpak`, `voorbeelden_titel`, `voorbeelden`, `zoek_titel`, `zoek`, `kort`, `status`.
 - Breid `seo:check` uit met de regels uit §1 (geen schoonmaak- of glazenwassersvoorbeelden op deze pagina's, geen `aggregateRating`, geen Lisette zolang de status `wacht-op-livegang` is, geen Ads-pagina zonder prijs) en de bestaande uniekheidscheck tussen alle dienst × plaats-pagina's.
 
 ---

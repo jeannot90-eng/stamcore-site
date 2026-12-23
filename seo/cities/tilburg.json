@@ -33,6 +33,21 @@
     "De tweede kant van Tilburg is zakelijk. Alleen al op Vossenberg en Kraaiven zitten zo'n 790 bedrijven, en daarnaast is er Loven, met kantoorgevels, showrooms en bedrijfshallen dicht bij elkaar. Dat laat zich goed bundelen tot een vaste zakelijke ronde, los van je particuliere klanten in de wijken. Bedrijven willen meestal vaste dagen en één factuur per maand; dat vraagt een andere planning dan een ronde langs voordeuren.",
     "Wil je in Tilburg groeien, zet dan naast je particuliere rondes een aparte pagina voor VvE's en bedrijven op je site. Een beheerder zoekt anders dan iemand met een rijtjeshuis in de Reeshof."
   ],
+  "aanpak": [
+    {
+      "titel": "De Reeshof als aparte stad",
+      "tekst": "Bijna 44.000 mensen en een eigen station. Een pagina voor de Reeshof is het logische begin, met Berkel-Enschot als tweede omdat bewoners daar hun dorpsnaam gebruiken."
+    },
+    {
+      "titel": "Oud-Noord en Oud-Zuid splitsen",
+      "tekst": "Samen zijn ze te groot voor één ronde. Op elke pagina staan de straten waar je al komt en de dag waarop je er bent."
+    },
+    {
+      "titel": "Zakelijk op Vossenberg en Kraaiven",
+      "tekst": "Voor bedrijven maak ik een pagina zonder woonwijkpraat: vaste dag, één factuur per maand en het nummer waarop jij overdag bereikbaar bent."
+    }
+  ],
+  "kort": "Welke pagina's in welke maand komen, spreken we samen af. Hoeveel het er zijn, hangt af van je [pakket](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Ik rijd ook in Berkel-Enschot en Udenhout. Kunnen die erbij?",
@@ -41,12 +56,11 @@
     {
       "vraag": "Heeft het zin in een stad waar al veel glazenwassers werken?",
       "antwoord": "In een grote stad zijn er meer bedrijven, maar ook meer zoekopdrachten, verdeeld over acht stadsdelen en drie dorpen. Je hoeft niet overal tegelijk zichtbaar te zijn. Begin bij de stadsdelen waar je al rijdt en bouw daar je pagina's en reviews op. De scan hierboven laat zien waar de ruimte zit."
+    },
+    {
+      "vraag": "Moet ik in Tilburg eerst particulieren of eerst bedrijven aanpakken?",
+      "antwoord": "Kijk naar je agenda. Zijn je doordeweekse ochtenden leeg, begin dan met de zakelijke pagina. Rijd je al door de wijken en wil je de route voller, dan komt de wijkpagina eerst."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "eigendom",
-    "afstand"
   ],
   "cta_tekst": "Na je Google-profiel is je website het eerste wat een klant uit de Reeshof of Oud-Zuid van je ziet. Met de gratis website-scan weet je binnen een minuut hoe snel die op een telefoon laadt, of Google hem goed leest en welke drie dingen je als eerste aanpakt.",
   "nabije_steden": [
@@ -95,7 +109,7 @@
     }
   ],
   "gepubliceerd": "2026-10-24",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 2,
     "reviewsLaag": 1,
@@ -110,9 +124,5 @@
     "Berkel-Enschot": "https://www.wikidata.org/wiki/Q2682795",
     "Udenhout": "https://www.wikidata.org/wiki/Q3030229",
     "Biezenmortel": "https://www.wikidata.org/wiki/Q2902052"
-  },
-  "systeem_wijken": [
-    "Reeshof",
-    "Berkel-Enschot"
-  ]
+  }
 }

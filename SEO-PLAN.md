@@ -129,11 +129,9 @@ Gebruik geen frameworks of zware dependencies. Node zonder of met minimale packa
 | 2 | **Zo staat {Stad} ervoor in Maps** | ✅ verplicht | Geanonimiseerde scan (§5): gemiddeld aantal reviews top 3, gemiddelde score, hoeveel een eigen website hebben, hoeveel plaatspagina's hebben, hoeveel actief posten. Met datum: "gemeten op {datum}". Afsluiten met 2–3 concrete kansen die uit déze data volgen. Geen beloftes. |
 | 3 | **Wijken en kernen** | ✅ verplicht | Geverifieerde wijken en kernen van {Stad} (minimaal 6). Plus uitleg: waarom pagina's per wijk of kern helpen om rondes te vullen in plaats van door de stad te zigzaggen. |
 | 4 | **Wat {Stad} anders maakt** | ✅ verplicht | 150–250 woorden over het type bebouwing en de klantkansen, alleen met verifieerbare feiten: bijvoorbeeld veel nieuwbouw met grote glaspartijen, een historische binnenstad met winkelpanden, een studentenstad met veel huurwoningen, bedrijventerreinen (zakelijke rondes), VvE's of hoogbouw. Vertaal dat naar diensten (ramen, zonnepanelen, dakgoten, kozijnen, zakelijk) en naar wat er op de website moet. |
-| 5 | Het systeem | ⚪ gedeeld, met stadsnaam ingevuld | Website → plaatspagina's → Bedrijfsprofiel → reviewmotor. Korte versie van de pijler. |
-| 6 | Case Clean up support | ⚪ gedeeld | Korte casus + Lighthouse-scores (uit config) + link `/werk#cleanup` |
-| 7 | Prijzen | ⚪ gedeeld (uit config) | Website + lokale SEO, link naar `/prijzen` |
-| 8 | FAQ | ✅ deels | 4–5 vragen: 2 stadspecifiek (bijv. "Werk je ook in {kern}?", "Heeft het zin in een stad met al veel glazenwassers?") + 2–3 uit de FAQ-pool. `FAQPage`-schema. |
-| 9 | CTA | ✅ | **Hoofdactie: gratis website-scan** (`/website-scan?bron=website-glazenwasser-{stad}`), met een eigen tekst per stad. Tweede optie: "Geen website? Vraag een Maps-scan" via WhatsApp met vooringevulde tekst inclusief de stadsnaam. *(gewijzigd 2026-10-24, besluit Jeannot)* |
+| 5 | Zo word je gevonden in {Stad} | ✅ verplicht | Drie stappen die over deze stad gaan, plus een korte alinea die voor aanbod en prijs naar `/prijzen` verwijst. *(vervangt sinds 2026-12-23 de gedeelde blokken systeem, case en prijzen; overlap maximaal 25%, zie `seo/README.md`)* |
+| 6 | FAQ | ✅ | 3 stadspecifieke vragen. `FAQPage`-schema. |
+| 7 | CTA | ✅ | **Hoofdactie: gratis website-scan** (`/website-scan?bron=website-glazenwasser-{stad}`), met een eigen tekst per stad. Tweede optie: "Geen website? Vraag een Maps-scan" via WhatsApp met vooringevulde tekst inclusief de stadsnaam. *(gewijzigd 2026-10-24, besluit Jeannot)* |
 | 10 | Andere steden | ⚪ automatisch | Links naar 3–4 andere stadspagina's (bij voorkeur nabijgelegen) + terug naar de pijler |
 
 **Minimaal 700 woorden, waarvan ≥ 350 woorden in de unieke blokken (1–4, 8-stad, 9).**
@@ -298,7 +296,8 @@ Hetzelfde proces, met `seo/articles/{slug}.md`. Gebruik de volgorde uit §3.4.
     { "vraag": "", "antwoord": "" },
     { "vraag": "", "antwoord": "" }
   ],
-  "faq_pool": ["prijs", "eigendom"],
+  "aanpak": [{ "titel": "", "tekst": "" }],
+  "kort": "",
   "cta_tekst": "",
   "nabije_steden": ["eindhoven", "waalwijk", "s-hertogenbosch"],
   "scan": "scans/tilburg.csv",

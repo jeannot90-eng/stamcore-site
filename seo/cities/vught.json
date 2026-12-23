@@ -30,6 +30,21 @@
     "Waar tot 2004 de Frederik Hendrikkazerne stond, ligt nu de wijk Stadhouderspark: de oude kazernegebouwen zijn omgebouwd tot appartementen. Zulke complexen zijn voor een glazenwasser interessant, omdat één afspraak met een vereniging van eigenaren veel ramen tegelijk oplevert. Een korte pagina voor VvE's en beheerders maakt duidelijk dat je dat werk aankunt.",
     "Sinds de opheffing van de gemeente Haaren in 2021 hoort Helvoirt bij Vught. Het dorp heeft zijn eigen naam gehouden, en daar zoeken de bewoners op. Wie er vaste klanten heeft, doet er goed aan Helvoirt apart te noemen in plaats van het onder Vught weg te stoppen."
   ],
+  "aanpak": [
+    {
+      "titel": "Zorg laten zien, niet alleen zeggen",
+      "tekst": "In het Villapark kiezen mensen op vertrouwen. Drie foto's van een serre, een dakkapel en een hoge erker vertellen meer dan een zin over kwaliteit."
+    },
+    {
+      "titel": "Helvoirt en Cromvoirt apart noemen",
+      "tekst": "Beide dorpen krijgen een pagina. Helvoirt eerst: dat hoort pas sinds 2021 bij Vught, en bewoners zoeken op hun eigen dorpsnaam."
+    },
+    {
+      "titel": "Eén pagina voor besturen",
+      "tekst": "Voor het Stadhouderspark en andere complexen maak ik een pagina waar een VvE-bestuur alles vindt: planning, bereikbaarheid en hoe je de kosten per appartement uitsplitst."
+    }
+  ],
+  "kort": "Twee van de drie bovenaan hebben geen eigen website. Dat maakt een goede site hier extra waardevol. De kosten staan [op een rij](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Is Vught niet te klein naast Den Bosch voor een eigen pagina?",
@@ -38,12 +53,11 @@
     {
       "vraag": "Ik heb veel klanten met grote vrijstaande huizen. Wat zet ik op mijn site?",
       "antwoord": "Foto's van vergelijkbaar werk, hoe je werkt en hoe vaak je langskomt. Klanten met veel glas willen vooral weten dat hun kozijnen, serre en dakkapel bij jou in goede handen zijn."
+    },
+    {
+      "vraag": "Moet ik prijzen noemen als mijn klanten grote huizen hebben?",
+      "antwoord": "Een vanafprijs of een voorbeeld is genoeg. Schrijf bijvoorbeeld wat een vrijstaand huis met serre ongeveer kost en waar de prijs van afhangt. Dan weten mensen waar ze aan toe zijn en blijft er ruimte voor een offerte."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "teksten",
-    "afstand"
   ],
   "cta_tekst": "Van het Villapark tot Helvoirt: een klant die je vindt, wil in een paar seconden zien wat je doet en hoe hij je bereikt. Doe de gratis website-scan en zie meteen waar je homepage punten laat liggen.",
   "nabije_steden": [
@@ -73,12 +87,8 @@
     "Helvoirt": "https://www.wikidata.org/wiki/Q2197808",
     "Cromvoirt": "https://www.wikidata.org/wiki/Q2981622"
   },
-  "systeem_wijken": [
-    "Villapark",
-    "Helvoirt"
-  ],
   "gepubliceerd": "2026-10-30",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 0,
     "reageert": 4,

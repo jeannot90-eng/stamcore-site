@@ -5,7 +5,7 @@
   "regio": "randstad-en-overig",
   "status": "live",
   "title": "Website glazenwasser Arnhem | Stam Core",
-  "meta": "Glazenwasser in Arnhem? Twee van de drie bovenaan in Google Maps hebben geen pagina's per wijk. Zo vind je klanten in Schuytgraaf, Klarendal en Arnhem-Zuid.",
+  "meta": "Glazenwasser in Arnhem? Twee van de drie bovenaan in Google Maps hebben geen pagina's per wijk. Zo vind je klanten van Klarendal tot Schuytgraaf.",
   "h1": "Glazenwasser in Arnhem: noord en zuid van de Rijn",
   "intro": [
     "Arnhem is de hoofdstad van Gelderland en telt ruim 172.000 inwoners. De stad ligt aan beide oevers van de Nederrijn; vooral het zuidelijke deel is na de Tweede Wereldoorlog flink gegroeid.",
@@ -32,6 +32,21 @@
     "In Klarendal is de afgelopen decennia veel vernieuwd, met onder andere het Modekwartier vol kleine winkels. Winkels met etalages zijn klanten die vaak en op vaste momenten schone ramen willen, en een straat vol daarvan is een zakelijke ronde op zich.",
     "Schuytgraaf groeit sinds 2002 ten westen van de spoorlijn naar Nijmegen. Nieuwe bewoners zoeken een glazenwasser zodra ze er wonen. Wie dan met een eigen pagina voor Schuytgraaf vindbaar is, heeft een voorsprong op wie alleen Arnhem noemt."
   ],
+  "aanpak": [
+    {
+      "titel": "Per oever een reeks pagina's",
+      "tekst": "Aan de noordkant beginnen we bij Klarendal of het Spijkerkwartier, aan de zuidkant bij Schuytgraaf. Welke eerst komt, hangt af van waar je nu de meeste adressen hebt."
+    },
+    {
+      "titel": "Winkels in het Modekwartier",
+      "tekst": "Kleine winkels met etalages willen een vaste dag, vroeg in de ochtend. Zet op een zakelijke pagina hoe laat je begint en wat een pui per beurt kost, dan weet een winkelier genoeg."
+    },
+    {
+      "titel": "Een profiel met meer dan tien reviews",
+      "tekst": "Twee van de drie bedrijven bovenaan zitten rond de tien reviews. Vraag elke klant na de beurt om er een, dan haal je dat in je eigen tempo in."
+    }
+  ],
+  "kort": "Eén bedrijf bovenaan heeft al pagina's per wijk, dus het kan in Arnhem. Hoeveel pagina's er bij jou per maand bij kunnen komen, staat bij [de prijzen](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Kan ik me beter op één kant van de Rijn richten?",
@@ -40,12 +55,11 @@
     {
       "vraag": "Ik rijd ook in Elst en Huissen. Moet dat een aparte site worden?",
       "antwoord": "Nee, één site met een pagina per plaats is beter. Zo bouw je één sterke site op, en linken je pagina's voor Arnhem, Elst en Huissen naar elkaar."
+    },
+    {
+      "vraag": "Wat zet ik op een pagina voor de Burgemeesterswijk?",
+      "antwoord": "Foto's van vergelijkbare huizen, hoe je hoge ramen doet zonder schade aan het schilderwerk, en hoe vaak je langskomt. In zo'n wijk telt vertrouwen zwaarder dan de laagste prijs."
     }
-  ],
-  "faq_pool": [
-    "teksten",
-    "prijs",
-    "glazenwasser"
   ],
   "cta_tekst": "Van Klarendal tot Schuytgraaf: een klant die je vindt, wil meteen zien of je in zijn wijk komt. Doe de gratis website-scan en zie direct hoe je homepage scoort op snelheid en vindbaarheid.",
   "nabije_steden": [
@@ -74,12 +88,8 @@
     "Presikhaaf": "https://www.wikidata.org/wiki/Q2233212",
     "Rijkerswoerd": "https://www.wikidata.org/wiki/Q2786816"
   },
-  "systeem_wijken": [
-    "Schuytgraaf",
-    "Klarendal"
-  ],
   "gepubliceerd": "2026-10-30",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 4,
     "reviewsHoog": 1,

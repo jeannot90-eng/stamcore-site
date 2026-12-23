@@ -9,7 +9,8 @@ import { ROOT, SITE, config, exists, today, loadNiches, loadCities, loadArticles
 
 const git = (...args) => { try { return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { return ''; } };
 function fileDate(file) {
-  if (git('status', '--porcelain', '--', file)) return today();
+  // Alleen echte wijzigingen tellen: regeleindes (CRLF/LF) zijn geen nieuwe versie.
+  if (git('diff', 'HEAD', '--ignore-cr-at-eol', '--stat', '--', file)) return today();
   return git('log', '-1', '--format=%cs', '--', file) || today();
 }
 

@@ -34,6 +34,21 @@
     "Daarnaast is Helmond een echte werkstad. Textiel bepaalde eeuwenlang het beeld, Vlisco drukt hier al sinds het midden van de negentiende eeuw katoen, en in 2021 kwam 26 procent van de werkgelegenheid uit de industrie. Fabriekshallen, kantoren en showrooms vragen om vaste afspraken in plaats van een losse beurt. Op een bedrijventerrein liggen zulke panden vaak dicht bij elkaar, dus één zakelijke klant kan de buren meebrengen.",
     "Twee doelgroepen dus, met elk een andere vraag. Geef bewoners en bedrijven op je site elk een eigen ingang, dan hoeft niemand te zoeken of je ook voor hen werkt."
   ],
+  "aanpak": [
+    {
+      "titel": "Brandevoort als eerste pagina",
+      "tekst": "Ramen met roeden kosten meer tijd. Leg op de pagina uit hoe je dat rekent en laat een gevel in De Veste zien. Dan komt je prijs niet als verrassing."
+    },
+    {
+      "titel": "Stiphout en Brouwhuis als dorp",
+      "tekst": "Bewoners gebruiken de oude namen nog. Een korte pagina per dorp, met je vaste dag, werkt beter dan een opsomming van alle wijken onderaan je homepage."
+    },
+    {
+      "titel": "Inhalen op het profiel",
+      "tekst": "Eén bedrijf bovenaan heeft bijna tachtig reviews, bij de andere twee begint het pas. Met een handvol echte reviews en een paar eigen foto's staat je profiel er dus al netjes bij."
+    }
+  ],
+  "kort": "De website is van jou en blijft van jou. Wat daarna per maand mogelijk is, van alleen bijhouden tot elke maand nieuwe pagina's, staat bij [prijzen](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Heeft het zin om een aparte pagina voor Brandevoort te maken?",
@@ -42,12 +57,11 @@
     {
       "vraag": "Kan mijn werkgebied buiten Helmond ook mee, zoals Mierlo, Nuenen of Deurne?",
       "antwoord": "Ja. Helmond grenst aan onder meer Mierlo, Deurne en Nuenen. Rijd je daar ook, dan krijgt elke plaats een eigen pagina, zodat je werkgebied stap voor stap meegroeit met je rondes."
+    },
+    {
+      "vraag": "Hoe spreek ik fabrieken en kantoren in Helmond aan?",
+      "antwoord": "Met een eigen pagina die niet over woonhuizen gaat. Schrijf hoe vaak je komt, of je tijdens werktijd kunt werken en hoe je je bij de receptie meldt. Een foto van een bedrijfspand dat je al doet, helpt meer dan een lange tekst."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "teksten",
-    "glazenwasser"
   ],
   "cta_tekst": "Of je nu in Brandevoort of Stiphout rijdt: een snelle, duidelijke website helpt een zoeker de stap naar contact te zetten. De gratis website-scan laat direct zien hoe jouw site scoort op mobiel en desktop, met de verbeterpunten in gewone taal.",
   "nabije_steden": [
@@ -80,7 +94,7 @@
     }
   ],
   "gepubliceerd": "2026-10-24",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 3,
     "reageert": 1,
@@ -98,9 +112,5 @@
     "Helmond-Oost": "https://www.wikidata.org/wiki/Q2454863",
     "Helmond-West": "https://www.wikidata.org/wiki/Q5018662",
     "Helmond Noord": "https://www.wikidata.org/wiki/Q4564221"
-  },
-  "systeem_wijken": [
-    "Brandevoort",
-    "Stiphout"
-  ]
+  }
 }

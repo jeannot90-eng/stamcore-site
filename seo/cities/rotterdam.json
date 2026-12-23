@@ -35,6 +35,21 @@
     "Interessanter voor jou zijn de wijken die het bombardement overleefden. Kralingen, Crooswijk, het Oude Noorden en Hillegersberg zijn grotendeels vooroorlogs, en het Scheepvaartkwartier en Kralingen-Midden zijn beschermd stadsgezicht. Grote panden met veel en hoge ramen, vaak met eigenaren die een vaste glazenwasser willen.",
     "Daarnaast kent Rotterdam veel appartementencomplexen met een VvE. Eén akkoord met een bestuur levert tientallen voordeuren in één keer op. Laat op je site zien dat je met VvE's werkt, met een aparte pagina voor bestuurders: zij zoeken anders dan bewoners."
   ],
+  "aanpak": [
+    {
+      "titel": "Vooroorlogs of VvE: kies je specialiteit",
+      "tekst": "Herenhuizen in Kralingen vragen ander werk dan complexen in IJsselmonde. We beginnen met de soort klant die je het liefst hebt en maken daar de eerste pagina's voor."
+    },
+    {
+      "titel": "Oude dorpsnamen gebruiken",
+      "tekst": "Hillegersberg, Overschie, Charlois: die namen staan in de titel en in de kop, want zo praten Rotterdammers over hun buurt."
+    },
+    {
+      "titel": "Boven de twaalf reviews uitkomen",
+      "tekst": "De bedrijven bovenaan blijven rond de twaalf hangen. Met een vaste reviewlink op je factuur en in je appje is dat een haalbare eerste mijlpaal."
+    }
+  ],
+  "kort": "Een VvE-pagina, wijkpagina's en een profiel dat klopt: dat bouw je in stappen op. Wat dat per maand kost, zie je bij [de pakketten](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Rotterdam is groot. Hoeveel wijkpagina's moet ik maken?",
@@ -43,12 +58,11 @@
     {
       "vraag": "Moet ik een aparte pagina hebben voor VvE's?",
       "antwoord": "In Rotterdam wel. Een VvE-bestuur wil weten hoe je planning, verzekering en communicatie met bewoners regelt. Dat past niet op een pagina voor particulieren, en het is precies wat een bestuurder zoekt voordat hij offertes opvraagt."
+    },
+    {
+      "vraag": "Doe ik er verstandig aan hoogbouw aan te bieden?",
+      "antwoord": "Alleen als je het materieel en de papieren hebt. Voor torens als die op de Kop van Zuid zijn specialisten nodig. Schrijf eerlijk tot welke hoogte je werkt; dat scheelt aanvragen die je toch moet afwijzen."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "teksten",
-    "eigendom"
   ],
   "cta_tekst": "Van Kralingen tot Charlois: wie je vindt, kijkt eerst naar je website, en meestal op een telefoon. Doe de gratis website-scan en zie meteen hoe snel je homepage laadt en wat Google er nog in mist.",
   "nabije_steden": [
@@ -77,7 +91,7 @@
     }
   ],
   "gepubliceerd": "2026-10-29",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 0,
     "reviewsLaag": 1,
@@ -96,9 +110,5 @@
     "Scheepvaartkwartier": "https://www.wikidata.org/wiki/Q2435152",
     "Delfshaven": "https://www.wikidata.org/wiki/Q2352207",
     "Blijdorp": "https://www.wikidata.org/wiki/Q2668761"
-  },
-  "systeem_wijken": [
-    "Kralingen",
-    "Hillegersberg"
-  ]
+  }
 }

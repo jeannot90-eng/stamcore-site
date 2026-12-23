@@ -1,7 +1,7 @@
 ---
 status: live
 title: Foto's Google Bedrijfsprofiel: wat werkt | Stam Core
-meta: Welke foto's op je Google Bedrijfsprofiel werken voor een vakman of servicebedrijf? Je bus, je team, voor en na, de technische eisen en wat je beter niet doet.
+meta: Welke foto's op je Google Bedrijfsprofiel werken voor een vakman of servicebedrijf? Je bus, je team, voor en na, de eisen en wat je beter niet doet.
 h1: Welke foto's werken op je Google Bedrijfsprofiel?
 zoekwoord: foto's google bedrijfsprofiel
 datePublished: 2026-12-03

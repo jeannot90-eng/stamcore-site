@@ -30,3 +30,8 @@
 /tools/*       /404   404!
 /netlify/*     /404   404!
 /WEBSITE-SCAN.md /404  404!
+
+# December 2026: één URL-vorm voor /werk, /front-end en /privacy, zonder .html. Het bestand bestaat, dus de 301 is geforceerd (!).
+/werk.html        /werk        301!
+/front-end.html   /front-end   301!
+/privacy.html     /privacy     301!

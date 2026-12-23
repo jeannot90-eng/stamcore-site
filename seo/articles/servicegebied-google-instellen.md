@@ -1,7 +1,7 @@
 ---
 status: live
 title: Servicegebied Google Bedrijfsprofiel instellen | Stam Core
-meta: Je servicegebied in je Google Bedrijfsprofiel goed instellen als je bij de klant werkt: adres verbergen, maximaal 20 gebieden kiezen en weten wat het oplevert.
+meta: Je servicegebied in je Google Bedrijfsprofiel goed instellen als je bij de klant werkt: adres verbergen, maximaal 20 gebieden kiezen en wat het oplevert.
 h1: Je servicegebied in je Google Bedrijfsprofiel instellen als je bij de klant werkt
 zoekwoord: servicegebied google bedrijfsprofiel
 datePublished: 2026-11-23

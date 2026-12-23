@@ -51,10 +51,10 @@
   },
   "case": {
     "naam": "Clean up support Nederland",
-    "url": "/werk.html#cleanup",
+    "url": "/werk#cleanup",
     "samenvatting": "Van der Zee Glasbewassing werd Clean up support Nederland. Ik maakte de huisstijl, een website met meerdere pagina's, lokale pagina's per dienst en plaats, een ingericht Bedrijfsprofiel en een reviewmotor. De site werd kort na livegang geïndexeerd, met sitelinks op de merknaam.",
     "review": {
-      "tekst": "Fijn is vooral dat hij zelf uit de schoonmaakbranche komt — hij snapt precies wat voor werk wij doen en denkt actief mee.",
+      "tekst": "Fijn is vooral dat hij zelf uit de schoonmaakbranche komt: hij snapt precies wat voor werk wij doen en denkt actief mee.",
       "naam": "Nick van der Zee",
       "rol": "eigenaar Clean up support Nederland"
     },
@@ -70,6 +70,7 @@
   "verboden": ["gegarandeerd", "garantie op", "top 3 garantie", "wij brengen je bovenaan", "nummer 1 in google", "reviewverzoeken naar je klanten", "stuur ik de reviewverzoeken", "vragen we je klanten om reviews"],
   "verboden_artikel": ["vorige week had ik een klant", "een klant van mij", "laatst belde er", "holistische", "next level", "in het huidige digitale landschap", "vergeet seo", "100% geo-proof", "geo-proof"],
   "_verboden_artikel": "Extra verboden frasen voor kennisartikelen (KENNISARTIKELEN.md §4 en §7). Mag wel als de passage letterlijk in seo/articles/input/{slug}.md staat.",
+  "overlap": { "max": 0.25, "_uitleg": "Plaatspagina's: hoogste aandeel gedeelde reeksen van 6 woorden met een andere pagina (seo/scripts/overlap.mjs). Daarboven faalt de build." },
   "herhaalpatronen": ["tien (vaste )?klanten om een review", "deze maand"],
   "_herhaalpatronen": "Formuleringen die op hooguit één stadspagina mogen staan (regex, hoofdletterongevoelig). Vult de 12-woorden-check aan: die vangt alleen letterlijk gelijke zinnen, niet hetzelfde sjabloon met een andere stadsnaam of ander getal.",
   "verboden_namen": [],
@@ -80,7 +81,7 @@
     { "url": "/website-scan", "bestand": "website-scan.html", "priority": "0.8" },
     { "url": "/website-glazenwasser", "bestand": "website-glazenwasser.html", "priority": "0.9" },
     { "url": "/seo-glazenwasser", "bestand": "seo-glazenwasser.html", "priority": "0.9" },
-    { "url": "/front-end.html", "bestand": "front-end.html", "priority": "0.8" },
-    { "url": "/werk.html", "bestand": "werk.html", "priority": "0.7" }
+    { "url": "/front-end", "bestand": "front-end.html", "priority": "0.8" },
+    { "url": "/werk", "bestand": "werk.html", "priority": "0.7" }
   ]
 }

@@ -96,7 +96,6 @@ for (const p of pages) {
   const meta = getMeta(html);
   if (!meta) fout.push('meta description ontbreekt');
   else {
-    if (meta.length < 120 || meta.length > 160) fout.push(`meta description is ${meta.length} tekens (120–160)`);
     if (index.meta.get(meta)?.length > 1) fout.push(`meta description niet uniek (ook: ${index.meta.get(meta).filter((f) => f !== p.file).join(', ')})`);
   }
   const h1s = getH1s(html);
@@ -350,6 +349,35 @@ for (let i = 0; i < artikelZinnen.length; i++) for (let j = i + 1; j < artikelZi
     const msg = 'bevat aggregateRating (niet toegestaan voor Stam Core zelf)';
     if (r) r.fout.push(msg); else results.push({ p: { file, url: `/${file}`, type: 'schema' }, fout: [msg], waarschuwing: [] });
   }
+}
+
+// ── Hele site: gedachtestreepjes, lengte van de meta-omschrijving en één URL-vorm zonder .html ─────────
+{
+  const META_MIN = 120, META_MAX = 155;
+  const lijst = (dir) => (exists(dir) ? fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`) : []);
+  const meld = (file, msgs) => {
+    if (!msgs.length) return;
+    const r = results.find((x) => x.p.file === file);
+    if (r) r.fout.push(...msgs);
+    else results.push({ p: { file, url: `/${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`, type: 'site' }, fout: msgs, waarschuwing: [] });
+  };
+  for (const file of [...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')), ...lijst('kennis'), ...lijst(PREVIEW_DIR), ...lijst(`${PREVIEW_DIR}/kennis`)]) {
+    const html = read(file), msgs = [];
+    // Zichtbaar = lopende tekst plus title, meta, alt en schema; niet: commentaar, CSS en gewone scripts.
+    const zicht = html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ')
+      .replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/g, ' ').replace(/&mdash;|&#8212;|&#x2014;/gi, '—');
+    const streepjes = [...zicht.matchAll(/[^<>]{0,40}—[^<>]{0,40}/g)].map((m) => m[0].replace(/\s+/g, ' ').trim());
+    if (streepjes.length) msgs.push(`${streepjes.length} gedachtestreepje(s) (gebruik een punt, komma of dubbele punt): "${streepjes[0]}"`);
+    if (!/<meta name="robots" content="[^"]*noindex/.test(html) || file.startsWith(PREVIEW_DIR)) {
+      const m = getMeta(html);
+      if (m.length < META_MIN || m.length > META_MAX) msgs.push(`meta description is ${m.length} tekens (${META_MIN}–${META_MAX})`);
+    }
+    const metHtml = [...new Set([...html.matchAll(/(?:href="|"url": ?"|"item": ?"|content=")((?:https:\/\/stam-core\.nl)?\/[^"]*?\.html(?:[#?][^"]*)?)"/g)].map((m) => m[1]))];
+    if (metHtml.length) msgs.push(`eigen URL met .html (gebruik de vorm zonder): ${metHtml.join(', ')}`);
+    meld(file, msgs);
+  }
+  const statisch = config.statischeSitemap.filter((s) => /\.html$/.test(s.url)).map((s) => s.url);
+  if (statisch.length) meld('sitemap.xml', [`sitemap-URL met .html: ${statisch.join(', ')}`]);
 }
 
 // ── Rapport ──────────────────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 ---
 title: Website laten maken voor je bedrijf | Stam Core
-meta: Website laten maken die klanten oplevert: snel op mobiel, klaar voor Google en van jou. Vaste prijs van {website_eenmalig} eenmalig, {btw}. Door een ondernemer gebouwd.
+meta: Website laten maken die klanten oplevert: snel op mobiel, klaar voor Google en van jou. Vaste prijs van {website_eenmalig} eenmalig, {btw}.
 h1: Een website laten maken die je klanten oplevert
 intro: ["Een website is voor de meeste ondernemers de plek waar een klant beslist: bellen of doorklikken naar de volgende. Ik bouw sites die die keuze makkelijk maken, voor een vaste prijs, en die daarna gewoon van jou zijn.", "Geen bureau met accountmanagers, maar één ondernemer die je website bouwt, onderhoudt en uitlegt."]
 faq: [{"vraag": "Hoe lang duurt het voordat mijn website live staat?", "antwoord": "Dat hangt vooral af van hoe snel we teksten en foto's rond hebben. Na het eerste gesprek krijg je een planning, zodat je weet waar je aan toe bent."}, {"vraag": "Kan ik later uitbreiden met lokale SEO?", "antwoord": "Ja. Je kunt met pakket Start beginnen en later overstappen naar Groei of Top. De website blijft hetzelfde; er komen dan pagina's per dienst en plaats bij."}]
@@ -27,7 +27,7 @@ Een goede website is daarom geen visitekaartje, maar een verkoper die dag en nac
 - **Je diensten, elk met een eigen stuk tekst.** Een klant die een specifieke klus zoekt, wil daar meer over lezen dan één regel in een opsomming.
 - **Je werkgebied.** Noem de plaatsen en wijken waar je komt. Voor een klant is dat de eerste vraag, en voor Google ook.
 - **Bewijs van je werk.** Foto's van echte klussen, je zaak of je team. Liever een eerlijke foto met de telefoon dan een stockfoto die bij elk bedrijf had gekund.
-- **Een duidelijke manier om contact op te nemen.** Bellen, appen of een kort formulier. Hoe minder velden, hoe meer mensen het invullen.
+- **Een duidelijke manier om contact op te nemen.** Bellen, appen of een kort formulier. Hoe minder velden, hoe meer mensen het invullen. Werk je op afspraak, bekijk dan [een website met boekingssysteem](/front-end).
 - **Wat het kost of hoe je prijs tot stand komt.** Niet elke ondernemer kan vaste prijzen noemen, maar een indicatie of uitleg haalt veel twijfel weg.
 
 ## Voor wie ik bouw

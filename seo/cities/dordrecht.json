@@ -34,6 +34,21 @@
     "Die binnenstad zit vol laatmiddeleeuwse panden, met winkelstraten als de Voorstraat en de Sarisgang. Oude gevels, kleine ruiten en etalages die elke week schoon moeten: een combinatie van particulier en zakelijk werk op loopafstand van elkaar.",
     "Buiten het centrum is Dordrecht een werkstad met een zeehaven en industrie langs het water; op bedrijventerrein Staart-Oost heeft DuPont negen fabrieken. Tussen het centrum en De Staart wordt bovendien de nieuwe wijk Stadswerven gebouwd, op een voormalig industrieterrein. Nieuwe bewoners zoeken een glazenwasser, en wie dan al een pagina voor die wijk heeft, staat vooraan."
   ],
+  "aanpak": [
+    {
+      "titel": "De Voorstraat als vertrekpunt",
+      "tekst": "Winkels en oude panden op loopafstand van elkaar: daar past een pagina bij waarop je uitlegt hoe je in een autoluw centrum werkt zonder dat iemand er last van heeft."
+    },
+    {
+      "titel": "Sterrenburg en Dubbeldam erbij",
+      "tekst": "Woonwijken met een eigen naam vullen je week. Dubbeldam was tot 1970 zelfstandig en krijgt dus een pagina die ook echt over Dubbeldam gaat."
+    },
+    {
+      "titel": "Voorsprong met foto's",
+      "tekst": "De drie bedrijven bovenaan ontlopen elkaar weinig in reviews. Eén daarvan heeft geen foto's, een ander drie. Een gevuld profiel is hier de makkelijkste winst."
+    }
+  ],
+  "kort": "Werk je ook in West-Brabant, bekijk dan hoe het zit met [glazenwassers in Roosendaal](/website-glazenwasser-roosendaal) en [in Bergen op Zoom](/website-glazenwasser-bergen-op-zoom). De kosten vind je bij [prijzen](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Hoe ga ik op mijn site om met de autoluwe binnenstad?",
@@ -42,12 +57,11 @@
     {
       "vraag": "Ik rijd ook in Zwijndrecht en Papendrecht. Kan dat op dezelfde site?",
       "antwoord": "Ja, met een eigen pagina per plaats. Mensen zoeken op hun eigen woonplaats, en een pagina voor Zwijndrecht doet het beter dan een zin 'ook actief in de Drechtsteden' onderaan je Dordrecht-pagina."
+    },
+    {
+      "vraag": "Kan ik nu al een pagina maken voor Stadswerven?",
+      "antwoord": "Ja, als je er wilt werken. De wijk is in aanbouw tussen het centrum en De Staart. Een korte pagina met je diensten en je vaste dag is genoeg om mee te beginnen; vul hem aan zodra je er klanten hebt."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "afstand",
-    "glazenwasser"
   ],
   "cta_tekst": "Van de Voorstraat tot Sterrenburg: een klant die je vindt, wil snel zien wat je doet en wat het kost. De gratis website-scan laat direct zien hoe je homepage scoort op mobiel en wat je als eerste verbetert.",
   "nabije_steden": [
@@ -80,7 +94,7 @@
     }
   ],
   "gepubliceerd": "2026-10-29",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 3,
     "reageert": 0,
@@ -99,9 +113,5 @@
     "Zuidhoven": "https://www.wikidata.org/wiki/Q15884256",
     "Noordflank": "https://www.wikidata.org/wiki/Q2011698",
     "Crabbehof": "https://www.wikidata.org/wiki/Q2284294"
-  },
-  "systeem_wijken": [
-    "Sterrenburg",
-    "Dubbeldam"
-  ]
+  }
 }

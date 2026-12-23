@@ -29,6 +29,21 @@
     "Het centrum trekt winkelend publiek uit de wijde omgeving, en sinds 2013 staat het regionale ziekenhuis Bernhoven in Uden. Etalages en entrees die er elke week schoon bij moeten staan, vragen om een vaste ronde op een vaste dag.",
     "En Uden is groen: in 2008 won de plaats goud in de categorie steden van de Europese groencompetitie Entente Florale, samen met vijf andere Europese steden. Waar veel bomen en tuinen zijn, komen blad en stuifmeel ook op de ruiten. Een glazenwasser die dat uitlegt en er zijn ritme op afstemt, laat zien dat hij de plek kent."
   ],
+  "aanpak": [
+    {
+      "titel": "Zes kernen op volgorde van je route",
+      "tekst": "Volkel, Schaijk en Reek liggen niet allemaal op dezelfde route. We volgen je rijrichting, niet het alfabet, en maken de pagina's in die volgorde."
+    },
+    {
+      "titel": "Bedrijventerreinen als blok",
+      "tekst": "Vluchtoord, Loopkant en Goorkens krijgen samen één zakelijke pagina. Komt er op Hoogveld een klant bij, dan breiden we die uit."
+    },
+    {
+      "titel": "Van een handvol naar een stapel reviews",
+      "tekst": "Twee van de drie bedrijven bovenaan hebben er vier of vijf. Met een QR-code op je bus en je factuur haal je dat zonder opdringerig te worden."
+    }
+  ],
+  "kort": "Uden is overzichtelijk genoeg om klein te beginnen en later op te schalen. De bedragen per maand vind je [bij de pakketten](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Moet ik op mijn site Maashorst noemen of Uden?",
@@ -37,12 +52,11 @@
     {
       "vraag": "Ik heb vooral klanten in Schaijk en Reek. Is een eigen pagina voor zulke kleine dorpen de moeite waard?",
       "antwoord": "Ja. Er wordt minder op gezocht, maar er is ook bijna geen concurrentie. Een pagina die laat zien dat je er al rijdt, is vaak het eerste resultaat dat iemand uit het dorp ziet."
+    },
+    {
+      "vraag": "Hoe bepaal ik samen met een klant hoe vaak de ramen gewassen moeten worden?",
+      "antwoord": "Houd het praktisch. Staan er veel bomen in de straat, dan zie je in het voorjaar stuifmeel en in de herfst blad en vuil op het glas. Stel een ritme voor dat daarbij past en zet dat voorbeeld op je site."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "afstand",
-    "glazenwasser"
   ],
   "cta_tekst": "Of je nu in Uden-Zuid of in Zeeland rijdt: je website is vaak het eerste wat een nieuwe klant van je ziet. De gratis website-scan laat meteen zien hoe die scoort op mobiel en desktop, en wat je het eerst verbetert.",
   "nabije_steden": [
@@ -79,7 +93,7 @@
     }
   ],
   "gepubliceerd": "2026-10-29",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 0,
     "reageert": 2,
@@ -90,9 +104,5 @@
   "wijken_wikidata": {
     "Volkel": "https://www.wikidata.org/wiki/Q2239883",
     "Odiliapeel": "https://www.wikidata.org/wiki/Q2176041"
-  },
-  "systeem_wijken": [
-    "Uden-Zuid",
-    "Volkel"
-  ]
+  }
 }

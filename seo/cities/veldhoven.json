@@ -36,6 +36,21 @@
     "Toch is dat werk interessant voor jou. Rond zo'n terrein zitten toeleveranciers, kleinere kantoren, praktijken en showrooms die wel een vaste glazenwasser zoeken. Die zoeken niet op 'glasbewassing ASML', maar op een glazenwasser in Veldhoven die zakelijk werkt.",
     "Veldhoven sluit bovendien naadloos aan op Meerhoven, dat sinds 1994 bij Eindhoven hoort maar praktisch aansluit op het woongebied van Veldhoven; de bewoners zijn ook op Veldhoven gericht. Rijd je daar ook, zet het dan gewoon in je werkgebied: wie op de grens woont, kijkt niet naar gemeentegrenzen."
   ],
+  "aanpak": [
+    {
+      "titel": "Zeelst en Oerle bij de dorpsnaam",
+      "tekst": "De gemeente is een eeuw geleden samengevoegd, maar de namen leven nog. Je krijgt pagina's voor de dorpen, en pas daarna voor wijken als Cobbeek of De Polders."
+    },
+    {
+      "titel": "Klaarstaan voor de Zilverackers",
+      "tekst": "Bij zo'n 2.700 nieuwe woningen komen er jarenlang bewoners bij. De pagina gaat over de eerste schoonmaak na de bouw en over hoe je daarna in een vaste ronde komt."
+    },
+    {
+      "titel": "Kleine bedrijven rond De Run",
+      "tekst": "Praktijken en kleinere kantoren zijn jouw klanten, niet de toren zelf. De zakelijke pagina spreekt die groep aan, met een vaste dag en een nette factuur."
+    }
+  ],
+  "kort": "Een pagina voor [Eindhoven](/website-glazenwasser-eindhoven) of Meerhoven kan er later bij. Per [pakket](/prijzen) zie je hoeveel ruimte daarvoor is.",
   "faq_stad": [
     {
       "vraag": "Ik rijd ook in Meerhoven. Moet ik dat onder Veldhoven of onder Eindhoven zetten?",
@@ -44,12 +59,11 @@
     {
       "vraag": "Heeft een pagina voor de Zilverackers al zin nu er nog volop gebouwd wordt?",
       "antwoord": "Juist nu. Google heeft tijd nodig om een nieuwe pagina op te pikken. Staat hij er al voordat de wijk vol is, dan ben je vindbaar op het moment dat nieuwe bewoners hun eerste glazenwasser zoeken."
+    },
+    {
+      "vraag": "Een bedrijf bovenaan heeft bijna tweehonderd reviews. Hoe kan een ander daar met twee reviews boven staan?",
+      "antwoord": "Google weegt ook hoe dichtbij een bedrijf zit en hoe goed het profiel bij de zoekopdracht past. Reviews zijn belangrijk, maar niet het enige. Daarom heeft een volledig profiel met het juiste werkgebied zin, ook als je net begint."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "teksten",
-    "eigendom"
   ],
   "cta_tekst": "Van Zeelst tot de Zilverackers: wie je vindt, kijkt eerst op je website. Doe de gratis website-scan en zie binnen een minuut hoe snel je homepage is op een telefoon en wat Google nog mist.",
   "nabije_steden": [
@@ -78,7 +92,7 @@
     }
   ],
   "gepubliceerd": "2026-10-29",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 1,
     "reageert": 3,
@@ -90,9 +104,5 @@
     "Zeelst": "https://www.wikidata.org/wiki/Q2376179",
     "Meerveldhoven": "https://www.wikidata.org/wiki/Q2127213",
     "Zonderwijk": "https://www.wikidata.org/wiki/Q2455098"
-  },
-  "systeem_wijken": [
-    "Zeelst",
-    "Zilverackers"
-  ]
+  }
 }

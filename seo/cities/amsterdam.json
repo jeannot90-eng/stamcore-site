@@ -31,6 +31,21 @@
     "In de jaren twintig werden Plan Zuid en Plan West gebouwd in de stijl van de Amsterdamse School, en later volgden met het Algemeen Uitbreidingsplan grote wijken in het westen en zuiden. Bouwblokken met portieken betekenen veel woningen per straat. Een tevreden bewoner levert in zo'n blok vaak de buren op.",
     "Amsterdam-Noord ligt aan de andere kant van het IJ en is met de rest van de stad verbonden via de IJ-veren, de Noord/Zuidlijn, drie tunnels en een brug. Voor je planning maakt dat water veel uit: een ronde aan één kant van het IJ kost minder reistijd dan heen en weer. Laat op je site zien in welke stadsdelen je vaste dagen hebt."
   ],
+  "aanpak": [
+    {
+      "titel": "Kies je kant van het IJ",
+      "tekst": "Begin op de oever waar je bus nu al staat. Een pagina over Amsterdam-Noord vertelt iets anders dan een pagina over De Pijp: andere woningen, andere straten en andere vragen over parkeren."
+    },
+    {
+      "titel": "Portieken apart aanspreken",
+      "tekst": "In bouwblokken met portieken beslist vaak een vereniging van eigenaren over de ramen. Die krijgt een eigen pagina: je planning, je verzekering en hoe je bewoners vooraf inlicht."
+    },
+    {
+      "titel": "Reviews en foto's uit je eigen wijk",
+      "tekst": "Eén van de drie bedrijven bovenaan heeft geen enkele foto in zijn profiel. Reviews en foto's van klussen in de Jordaan of op IJburg maken dan snel verschil."
+    }
+  ],
+  "kort": "Wat de website en het maandelijkse werk kosten, lees je bij [de pakketten](/prijzen). Benieuwd hoe pagina's per plaats er in het echt uitzien? Kijk bij [Clean up support Nederland](/werk#cleanup).",
   "faq_stad": [
     {
       "vraag": "Moet ik voor elke buurt in Amsterdam een eigen pagina maken?",
@@ -39,12 +54,11 @@
     {
       "vraag": "Ik werk vooral in Amsterdam-Noord. Moet mijn site dan over heel Amsterdam gaan?",
       "antwoord": "Nee. Je homepage mag Amsterdam noemen, maar je pagina's gaan over de buurten in Noord waar je echt rijdt. Een klant in Noord ziet liever een glazenwasser die daar vast komt dan een die de hele stad belooft."
+    },
+    {
+      "vraag": "Hoe laat ik zien dat ik met grachtenpanden overweg kan?",
+      "antwoord": "Met een paar foto's van je eigen werk aan de gracht en twee zinnen over je aanpak: hoe je oude kozijnen spaart en waar je je bus laat. Een eigenaar van zo'n pand leest dat eerder dan een lijst met diensten."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "afstand",
-    "teksten"
   ],
   "cta_tekst": "Van de Jordaan tot IJburg: een Amsterdammer die je vindt, vergelijkt snel en klikt weg als je site traag laadt. Doe de gratis website-scan en zie meteen hoe je homepage scoort op een telefoon.",
   "nabije_steden": [
@@ -81,12 +95,8 @@
     "Zuidoost": "https://www.wikidata.org/wiki/Q478670",
     "IJburg": "https://www.wikidata.org/wiki/Q1653952"
   },
-  "systeem_wijken": [
-    "De Pijp",
-    "Amsterdam-Noord"
-  ],
   "gepubliceerd": "2026-10-30",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 2,
     "reageert": 2,

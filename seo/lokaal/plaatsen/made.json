@@ -37,6 +37,14 @@
     {
       "feit": "Lokale resultaten in Google: relevantie, afstand en bekendheid",
       "bron": "https://support.google.com/business/answer/7091"
+    },
+    {
+      "feit": "Google Maps, \"schilder made\", eigen meting op 2026-12-23 (zonder advertenties): bovenste drie hebben 13, 33 en 6 reviews, alle drie een website; de bovenste zit volgens zijn naam en adres in Oosterhout",
+      "bron": "https://www.google.com/maps/search/schilder+made"
+    },
+    {
+      "feit": "Google Maps, \"kapper made\", eigen meting op 2026-12-23 (zonder advertenties): bovenste zeven hebben 97, 35, 221, 152, 65, 84 en 51 reviews; alle zeven een score van 4,7 of hoger",
+      "bron": "https://www.google.com/maps/search/kapper+made"
     }
   ],
   "diensten": {
@@ -49,7 +57,7 @@
         "Heb je een bedrijf in Made of in een van de andere dorpen van Drimmelen, en wil je een website die werk oplevert? Ik bouw een site die snel is, duidelijk laat zien wat je doet en het klanten makkelijk maakt om contact op te nemen.",
         "Eén aanspreekpunt, een vaste prijs, en een site die van jou is."
       ],
-      "lokaal_titel": "Eén afrit verderop",
+      "lokaal_titel": "We delen een afrit",
       "lokaal": [
         "Stam Core zit in Oosterhout. Made en Oosterhout delen zelfs een afrit van de A59: aansluiting 32, Made/Oosterhout-West. Kennismaken doen we dus gewoon in het echt, bij jou of bij mij aan de Rietbeemd.",
         "Tijdens de bouw kun je altijd even bellen. Na de livegang blijf ik je aanspreekpunt voor vragen en aanpassingen."
@@ -62,6 +70,41 @@
         "Rond het dorp zijn landbouw en glastuinbouw belangrijk; veel kassen gebruiken restwarmte van de nabije Amercentrale. Made ligt enkele minuten ten noorden van Breda en dicht bij de Biesbosch, met restaurants en hotels voor bezoekers.",
         "Wat betekent dat voor je website? Een winkel of horecazaak in het centrum heeft vooral een goede indruk van de zaak, openingstijden en een route nodig. Een vakbedrijf dat in heel Drimmelen werkt, doet er goed aan de dorpen te noemen, want klanten in Terheijden of Wagenberg zoeken op hun eigen plaats."
       ],
+      "aanpak_titel": "Zo gaat het in Made",
+      "aanpak": [
+        {
+          "titel": "Een uur aan tafel",
+          "tekst": "Bij jou in de zaak, of bij mij in Oosterhout. Je vertelt wat je doet en welke klanten je graag vaker ziet. Daar rolt de indeling van je site uit."
+        },
+        {
+          "titel": "De dorpen op een rij",
+          "tekst": "Kom je ook in Terheijden, Wagenberg of de beide Zwaluwes? Dan staan die namen op de plek waar je klant ze zoekt: bij je werkgebied en bij je foto's."
+        },
+        {
+          "titel": "Een proefversie op je telefoon",
+          "tekst": "Je bekijkt de site zoals je klant dat doet, op een klein scherm. Laat hem gerust ook aan een vaste klant zien. Wat die niet snapt, maak ik duidelijker."
+        }
+      ],
+      "voorbeelden_titel": "Van Marktstraat tot kas",
+      "voorbeelden": [
+        {
+          "titel": "Winkel in de Marktstraat of Nieuwstraat",
+          "tekst": "Laat zien wat je op voorraad hebt en wanneer je open bent, ook op woensdag als het markt is."
+        },
+        {
+          "titel": "Verblijf of restaurant bij de Biesbosch",
+          "tekst": "Gasten komen van ver en kennen Made niet. Een kaartje, de afstand tot het water en een reserveerknop nemen hun twijfel weg."
+        },
+        {
+          "titel": "Loonwerker of teler",
+          "tekst": "Een zakelijke site met je machines, je seizoen en een mobiel nummer. Geen webwinkel, geen franje."
+        }
+      ],
+      "zoek_titel": "Oosterhout zit in je zoekresultaten",
+      "zoek": [
+        "Toen ik op 23 december 2026 in Google Maps een schilder in Made zocht, stond er een bedrijf uit Oosterhout bovenaan. De drie bedrijven op de bovenste plekken hadden allemaal een website. Wil je als Mades bedrijf opvallen, dan moet je site laten zien dat jij er echt vandaan komt."
+      ],
+      "kort": "Een nieuwe site heeft een vaste prijs, na te lezen bij [prijzen](/prijzen). Wil je eerst iets zien, kijk dan rond bij [recent gebouwde sites](/werk).",
       "faq_plaats": [
         {
           "vraag": "Kom je ook langs in Made of Terheijden?",
@@ -70,6 +113,14 @@
         {
           "vraag": "Werk je ook voor bedrijven in Lage en Hooge Zwaluwe?",
           "antwoord": "Ja. Die dorpen horen ook bij de gemeente Drimmelen. Afspreken kan daar ook, en anders bellen we of spreken we in Made of Oosterhout af."
+        },
+        {
+          "vraag": "Moet er Made of Drimmelen op mijn website staan?",
+          "antwoord": "Allebei, maar op een andere plek. Made hoort in je titel als je daar zit, want zo zoeken mensen. Drimmelen is ook de naam van de gemeente en van een dorp, dus leg in je werkgebied kort uit wat je bedoelt."
+        },
+        {
+          "vraag": "Kan mijn site klaar zijn voordat het seizoen begint?",
+          "antwoord": "Dat hangt af van hoe snel teksten en foto's er zijn. Zeg bij de kennismaking wanneer jouw drukke tijd start, dan plannen we terug. Lukt het niet, dan hoor je dat meteen."
         }
       ],
       "cta_titel": "Eerst kijken hoe je site het nu doet?",
@@ -86,7 +137,7 @@
       ],
       "lokaal_titel": "Lokale SEO uit Oosterhout",
       "lokaal": [
-        "Ik zit in Oosterhout, één afrit van Made vandaan. Afspreken kan bij jou in Made of bij mij aan de Rietbeemd.",
+        "Ik zit in Oosterhout, meteen naast Made. Afspreken kan bij jou in Made of bij mij aan de Rietbeemd.",
         "Eén vast aanspreekpunt, elke maand een overzicht, en bellen kan altijd."
       ],
       "lokaal_eigen": "In Oosterhout run ik ook mijn eigen bedrijf, Kustermans Glas & Gevelreiniging. Wat lokaal werkt, probeer ik daar zelf uit.",
@@ -97,6 +148,42 @@
         "In een dorp van bijna 13.000 inwoners is de concurrentie op 'dienst + Made' vaak kleiner dan in Breda, dat enkele minuten verderop ligt. Met een compleet Bedrijfsprofiel, goede foto's en reviews van echte klanten kun je hier veel winnen.",
         "Een bedrijf in de glastuinbouw of een toeleverancier daarvan werkt vaak voor andere bedrijven. Die heeft meer aan goede dienstpagina's dan aan het kaartje. Een winkel in de Marktstraat juist aan een sterk Bedrijfsprofiel."
       ],
+      "aanpak_titel": "Lokale SEO in zes dorpen, stap voor stap",
+      "aanpak": [
+        {
+          "titel": "Made eerst, de rest op volgorde",
+          "tekst": "Waar kwamen je laatste twintig klanten vandaan? Dat lijstje bepaalt of Terheijden, Wagenberg of een van de Zwaluwes als tweede komt."
+        },
+        {
+          "titel": "Een profiel dat bij je zaak past",
+          "tekst": "Een winkel toont zijn adres. Een vakman die naar klanten toe rijdt, stelt een servicegebied in met de dorpen van Drimmelen erin. Dat richt ik voor je in."
+        },
+        {
+          "titel": "Reviews op een vast moment",
+          "tekst": "We kiezen samen wanneer je erom vraagt, bijvoorbeeld bij het afrekenen. Iedereen krijgt dezelfde vraag en dezelfde link."
+        }
+      ],
+      "voorbeelden_titel": "Hoe dat er per bedrijf uitziet",
+      "voorbeelden": [
+        {
+          "titel": "Hovenier met klanten in heel Drimmelen",
+          "tekst": "Een pagina voor tuinonderhoud, een voor aanleg, en per dorp een paar foto's van tuinen waar je geweest bent."
+        },
+        {
+          "titel": "Fysiotherapeut of pedicure in Made",
+          "tekst": "Mensen willen weten of er plek is en waar ze kunnen parkeren. Dat staat op het profiel én op de site, met dezelfde tijden."
+        },
+        {
+          "titel": "Zaak die van bezoekers leeft",
+          "tekst": "Wie de Biesbosch bezoekt, zoekt op zijn telefoon en ter plekke. Goede foto's en kloppende openingstijden wegen dan zwaarder dan lange teksten."
+        }
+      ],
+      "zoek_titel": "Een klein dorp met sterke profielen",
+      "zoek": [
+        "Denk niet dat het in Made vanzelf gaat. Op 23 december 2026 bekeek ik de kappers in Google Maps: zeven zaken op rij, allemaal met een score van 4,7 of hoger en met 35 tot 221 reviews. Een goede score alleen is daar dus niet bijzonder.",
+        "Het verschil zit dan in wat eromheen staat: recente foto's, antwoorden op reviews en een site die vertelt wat je anders doet. In andere vakken ligt de lat soms lager. Dat zoek ik vooraf voor je uit."
+      ],
+      "kort": "De uitleg over [lokale SEO](/lokale-seo) lees je in een paar minuten. Bedragen en looptijden staan bij [de pakketten](/prijzen).",
       "faq_plaats": [
         {
           "vraag": "Heb ik pagina's nodig voor Terheijden en Wagenberg?",
@@ -105,6 +192,14 @@
         {
           "vraag": "Kan ik vanuit Made ook in Breda gevonden worden?",
           "antwoord": "In de gewone zoekresultaten wel, met een goede pagina over je werk in Breda. In Google Maps telt de afstand tot je adres mee, dus daar ben je in en rond Made het sterkst."
+        },
+        {
+          "vraag": "Made is ook een Engels woord. Maakt dat het lastiger?",
+          "antwoord": "Dat kan. Daarom noemen we op je pagina's ook Noord-Brabant, Drimmelen en straatnamen. Dan is voor Google duidelijk dat het om het dorp gaat."
+        },
+        {
+          "vraag": "Telt een bedrijf uit Oosterhout mee als concurrent in Made?",
+          "antwoord": "Ja, die kom je in Google Maps gewoon tegen, zeker bij vakmensen. Andersom kun jij ook in Oosterhout opduiken. Je eigen dorp blijft wel je sterkste plek, omdat je daar het dichtst bij de zoeker zit."
         }
       ],
       "cta_titel": "Hoe goed ben je nu te vinden in Made?",

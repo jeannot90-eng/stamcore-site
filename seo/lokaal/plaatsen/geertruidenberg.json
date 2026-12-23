@@ -38,6 +38,14 @@
     {
       "feit": "Lokale resultaten in Google: relevantie, afstand en bekendheid",
       "bron": "https://support.google.com/business/answer/7091"
+    },
+    {
+      "feit": "Google Maps, \"schilder raamsdonksveer\", eigen meting op 2026-12-23 (zonder advertenties): bovenste drie hebben 29, 6 en 15 reviews; twee van de drie hebben een website; daarboven twee advertenties",
+      "bron": "https://www.google.com/maps/search/schilder+raamsdonksveer"
+    },
+    {
+      "feit": "Google Maps, \"kapper geertruidenberg\", eigen meting op 2026-12-23 (zonder advertenties): bovenste drie hebben 100, 80 en 78 reviews; twee van de drie zitten aan de Markt; plek vijf is een zaak uit Raamsdonksveer met 139 reviews",
+      "bron": "https://www.google.com/maps/search/kapper+geertruidenberg"
     }
   ],
   "diensten": {
@@ -63,6 +71,41 @@
         "Qua bereikbaarheid zit je hier goed: de A27 en de A59 komen samen bij knooppunt Hooipolder, dat in de gemeente ligt.",
         "Wat betekent dat voor je website? Klanten zoeken op de plaats waar ze wonen, dus op Geertruidenberg of op Raamsdonksveer. Noem ze allebei, en Raamsdonk erbij als je daar werkt. Een zaak aan de Markt heeft baat bij sfeerbeelden en een route, een bedrijf op De Dombosch bij duidelijke dienstpagina's en een werkgebied dat ook Oosterhout en Made omvat."
       ],
+      "aanpak_titel": "Hoe we het aanpakken aan beide kanten van de Donge",
+      "aanpak": [
+        {
+          "titel": "Beginnen met je naam en je plek",
+          "tekst": "Zit je in de vesting of in Raamsdonksveer? Dat verschil hoort meteen op de homepage. Een bezoeker moet in één oogopslag zien aan welke kant hij moet zijn."
+        },
+        {
+          "titel": "Beeld maken dat past",
+          "tekst": "Een pand aan de Markt vraagt om sfeer, een loods op De Dombosch om overzicht. Heb je zelf geen goede foto's, dan zoeken we samen een oplossing."
+        },
+        {
+          "titel": "Bouwen, testen, aanzetten",
+          "tekst": "De site moet het goed doen op een telefoon met gewoon mobiel internet. Na je akkoord zet ik hem live en controleer ik of je mail en je formulier goed aankomen."
+        }
+      ],
+      "voorbeelden_titel": "Voorbeelden uit de drie kernen",
+      "voorbeelden": [
+        {
+          "titel": "Eetcafé of winkel in de vesting",
+          "tekst": "Een kaart of assortiment dat snel is bij te werken, de openingstijden en een route vanaf de parkeerplaats."
+        },
+        {
+          "titel": "Groothandel op De Dombosch",
+          "tekst": "Een pagina per productgroep, met laad- en lostijden en een vast contactpersoon. Vlak bij Hooipolder zitten is een pluspunt, dus dat mag erop."
+        },
+        {
+          "titel": "Klusbedrijf uit Raamsdonk",
+          "tekst": "Drie of vier diensten, eerlijke foto's en een appknop. Meer heeft een klant niet nodig om je een klus te sturen."
+        }
+      ],
+      "zoek_titel": "Niet iedereen heeft hier al een site",
+      "zoek": [
+        "Op 23 december 2026 zocht ik in Google Maps naar een schilder in Raamsdonksveer. Van de drie bedrijven bovenaan had er één geen website. Een eigen site is hier dus nog niet vanzelfsprekend. Met een duidelijke site geef je een klant die wil doorklikken meteen antwoord."
+      ],
+      "kort": "Je kent het bedrag vooraf: zie [de prijzen](/prijzen). Wat ik voor andere ondernemers maakte, zie je bij [de projecten](/werk).",
       "faq_plaats": [
         {
           "vraag": "Kom je ook langs in Raamsdonksveer of Raamsdonk?",
@@ -71,6 +114,14 @@
         {
           "vraag": "Moet ik Geertruidenberg en Raamsdonksveer allebei op mijn site zetten?",
           "antwoord": "Als je in allebei werkt wel. Het zijn twee kernen met elk een eigen naam, en klanten zoeken op de plaats waar ze wonen. Noem ze dus allebei, en Raamsdonk erbij als je daar ook komt."
+        },
+        {
+          "vraag": "Mijn klanten komen van twee kanten van de Donge. Heb ik dan twee websites nodig?",
+          "antwoord": "Nee, één is genoeg. Je krijgt één site met een duidelijk stuk over Geertruidenberg en een over Raamsdonksveer. Zo blijven je foto's, je diensten en je reviews bij elkaar."
+        },
+        {
+          "vraag": "Kun je rekening houden met de oude uitstraling van mijn pand?",
+          "antwoord": "Ja. Kleuren en letters kiezen we bij de zaak. Een monumentaal pand mag er op je site ook zo uitzien, zolang de tekst goed leesbaar blijft en de pagina snel laadt."
         }
       ],
       "cta_titel": "Hoe staat je site er nu voor?",
@@ -98,6 +149,42 @@
         "Een bedrijf op De Dombosch dat vooral voor andere bedrijven werkt, heeft meer aan duidelijke dienstpagina's en een werkgebied tot in Oosterhout en Made. Een winkel of horecazaak aan de Markt in Geertruidenberg heeft het meest aan een sterk Bedrijfsprofiel, met foto's, openingstijden en reviews.",
         "In een gemeente van deze omvang is er op de meeste zoekwoorden minder concurrentie dan in Breda. Met een goed profiel en een paar sterke pagina's is daar veel te winnen."
       ],
+      "aanpak_titel": "Per kern werken aan je vindbaarheid",
+      "aanpak": [
+        {
+          "titel": "Eén kern goed neerzetten",
+          "tekst": "We kiezen de kern waar je bedrijf staat. Daar is je kans in Google Maps het grootst, omdat de afstand in je voordeel werkt."
+        },
+        {
+          "titel": "De overkant erbij",
+          "tekst": "Daarna komt een pagina voor de andere kant van de Donge. Met klussen die je daar deed, zodat het geen kopie wordt met een andere naam erboven."
+        },
+        {
+          "titel": "Bijhouden en bijsturen",
+          "tekst": "Verandert er iets aan je openingstijden of diensten, dan pas ik je profiel aan. In je maandoverzicht zie je hoe het loopt, en daarna kies ik welke kern nog aandacht vraagt."
+        }
+      ],
+      "voorbeelden_titel": "Wat dit betekent voor jouw soort zaak",
+      "voorbeelden": [
+        {
+          "titel": "Kapper of schoonheidssalon",
+          "tekst": "De kaart beslist. Nieuwe foto's, een boekknop en een vaste gewoonte om na elke behandeling een review te vragen."
+        },
+        {
+          "titel": "Autobedrijf in Raamsdonksveer",
+          "tekst": "Klanten zoeken op APK, banden of een merk. Elk daarvan verdient een eigen pagina, met de prijs of een vanafprijs erbij."
+        },
+        {
+          "titel": "Tuinder of toeleverancier bij de kassen",
+          "tekst": "Weinig zoekopdrachten, maar wel precies de goede. Een paar vakpagina's zijn dan nuttiger dan tientallen plaatspagina's."
+        }
+      ],
+      "zoek_titel": "Wat ik zag in Google Maps",
+      "zoek": [
+        "Ik bekeek op 23 december 2026 de kappers in Geertruidenberg. De bovenste drie hadden 78 tot 100 reviews, en twee daarvan zitten aan de Markt. Op plek vijf stond al een zaak uit Raamsdonksveer.",
+        "De Donge is voor Google dus geen harde grens. Wie dichtbij zit en een goed profiel heeft, kan ook aan de overkant in beeld komen. Dat geldt voor je concurrent, en net zo goed voor jou."
+      ],
+      "kort": "Bekijk eerst [wat lokale SEO inhoudt](/lokale-seo) en kies daarna een [pakket](/prijzen). Twijfel je welk pakket past, dan zeg ik het eerlijk als een kleiner pakket genoeg is.",
       "faq_plaats": [
         {
           "vraag": "Heb ik pagina's nodig voor Geertruidenberg, Raamsdonksveer én Raamsdonk?",
@@ -106,6 +193,14 @@
         {
           "vraag": "Telt het mee dat ik vlak bij de A27 en de A59 zit?",
           "antwoord": "Voor Google Maps telt vooral de afstand tussen de zoeker en je bedrijfsadres, niet de snelweg. Werk je in een groot gebied, dan helpen pagina's per plaats om in de gewone zoekresultaten gevonden te worden."
+        },
+        {
+          "vraag": "Ik zit in Raamsdonk, een klein dorp. Heeft het dan zin?",
+          "antwoord": "Ja, maar richt je niet alleen op Raamsdonk. In een klein dorp wordt nu eenmaal minder gezocht. Neem Raamsdonksveer en Geertruidenberg mee als je daar ook klanten hebt."
+        },
+        {
+          "vraag": "Hoe weet ik of iemand mij via Google gevonden heeft?",
+          "antwoord": "In je maandoverzicht zie je hoe vaak je gevonden, aangeklikt en vanuit Google gebeld wordt. En vraag nieuwe klanten gewoon hoe ze bij je kwamen; dat is vaak de beste meting."
         }
       ],
       "cta_titel": "Hoe vindbaar ben je nu in je eigen kern?",

@@ -5,7 +5,7 @@
   "regio": "brabant",
   "status": "live",
   "title": "Website glazenwasser Boxtel | Stam Core",
-  "meta": "Glazenwasser in Boxtel? Google Maps toont maar twee bedrijven, geen van beide als glazenwasser. Zo vind je klanten in Boxtel, Liempde, Esch en Lennisheuvel.",
+  "meta": "Glazenwasser in Boxtel? Google Maps toont maar twee bedrijven, geen van beide als glazenwasser. Zo vind je klanten in Boxtel, Liempde en Esch.",
   "h1": "Glazenwasser in Boxtel: een markt die online nog openligt",
   "intro": [
     "De gemeente Boxtel telt ruim 34.000 inwoners en ligt aan de Dommel, midden in de driehoek Tilburg, Eindhoven en Den Bosch. Naast Boxtel zelf horen Liempde, Lennisheuvel en sinds 2021 ook Esch erbij.",
@@ -27,6 +27,21 @@
     "Ladonk, het bedrijventerrein langs het spoor, groeide na de oorlog uit tot de zakelijke motor van Boxtel. Er zitten productiebedrijven als Bosch Rexroth, en Waterschap De Dommel heeft zijn hoofdkantoor in Boxtel. Kantoren en hallen dicht bij elkaar maken een zakelijke ochtendronde haalbaar.",
     "Boxtel ligt bovendien op een knooppunt: de A2 en een intercitystation, met directe treinen naar Den Bosch, Tilburg en Eindhoven. Rij je daar ook, laat dan op je site zien dat Boxtel bij je vaste werkgebied hoort, en niet een uitstapje is."
   ],
+  "aanpak": [
+    {
+      "titel": "Zeggen dat je glazenwasser bent",
+      "tekst": "Dat klinkt te simpel, maar in Boxtel doet niemand het in Maps. Met Glazenwasser als hoofdcategorie en je diensten ingevuld, heeft Google eindelijk iets om te laten zien."
+    },
+    {
+      "titel": "Vier plaatsnamen, vier pagina's",
+      "tekst": "Boxtel, Liempde, Lennisheuvel en Esch. Kleine pagina's mogen best, zolang erop staat wat je daar doet en wanneer je er langskomt."
+    },
+    {
+      "titel": "Ladonk op een vaste ochtend",
+      "tekst": "Bedrijven op Ladonk liggen dicht bij elkaar langs het spoor. Eén zakelijke pagina met je vaste ochtend maakt het makkelijk om na de eerste klant ook de buren te vragen."
+    }
+  ],
+  "kort": "Ook [bovenaan in Bergen op Zoom](/website-glazenwasser-bergen-op-zoom) deden de bedrijven nog weinig met hun profiel. Wat een website en het vervolg kosten, lees je [hier](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Wat betekent het dat er in Boxtel maar twee bedrijven in Google Maps staan?",
@@ -35,12 +50,11 @@
     {
       "vraag": "Esch hoorde vroeger bij Haaren. Noem ik het onder Boxtel of apart?",
       "antwoord": "Apart, met een eigen pagina. Bewoners zoeken op Esch, niet op Boxtel. In de tekst kun je vermelden dat Esch tegenwoordig bij de gemeente Boxtel hoort."
+    },
+    {
+      "vraag": "Is Boxtel groot genoeg om van te leven als glazenwasser?",
+      "antwoord": "Dat hangt af van je ronde. Met ruim 34.000 inwoners en een bedrijventerrein is er werk, en Den Bosch, Tilburg en Eindhoven liggen eromheen. Begin in Boxtel, waar online weinig gebeurt, en breid daarna uit."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "eigendom",
-    "teksten"
   ],
   "cta_tekst": "In een markt waar online nog weinig gebeurt, maakt een goede website meteen verschil. Doe de gratis website-scan en zie hoe jouw homepage scoort op snelheid, vindbaarheid en mobiel gebruik.",
   "nabije_steden": [
@@ -65,7 +79,7 @@
     }
   ],
   "gepubliceerd": "2026-10-29",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 4,
     "reageert": 1,
@@ -78,9 +92,5 @@
     "Lennisheuvel": "https://www.wikidata.org/wiki/Q2542116",
     "Esch": "https://www.wikidata.org/wiki/Q2450863",
     "Selissen": "https://www.wikidata.org/wiki/Q2058215"
-  },
-  "systeem_wijken": [
-    "Liempde",
-    "Esch"
-  ]
+  }
 }

@@ -47,6 +47,14 @@
     {
       "feit": "Lokale resultaten in Google: relevantie, afstand en bekendheid",
       "bron": "https://support.google.com/business/answer/7091"
+    },
+    {
+      "feit": "Google Maps, \"schilder breda\", eigen meting op 2026-12-23 (zonder advertenties): bovenste zeven hebben allemaal een website en een score van 4,8 of hoger; de bovenste twee hebben 97 en 112 reviews",
+      "bron": "https://www.google.com/maps/search/schilder+breda"
+    },
+    {
+      "feit": "Google Maps, \"kapper breda\", eigen meting op 2026-12-23 (zonder advertenties): bovenste vijf hebben 527, 164, 365, 303 en 210 reviews; daarboven twee advertenties",
+      "bron": "https://www.google.com/maps/search/kapper+breda"
     }
   ],
   "diensten": {
@@ -72,6 +80,41 @@
         "Daarnaast telt Breda zo'n 30 bedrijventerreinen, zoals De Krogten, Steenakker, Hoogeind en Emerlaken. De stad ligt op een knooppunt van de A16, A27, A58 en A59 en heeft twee treinstations.",
         "Wat betekent dat voor je website? Een zaak in de binnenstad heeft vooral een duidelijke route, openingstijden en uitleg over parkeren of de fiets nodig, juist omdat het centrum grotendeels autovrij is. Een installateur of aannemer op een bedrijventerrein heeft meer aan heldere dienstpagina's en een werkgebied met de wijken en dorpen waar hij komt. In een stad met zoveel aanbod moet je site in een paar seconden laten zien waarom jij het bent."
       ],
+      "aanpak_titel": "Zo bouwen we een site die in Breda overeind blijft",
+      "aanpak": [
+        {
+          "titel": "Bepalen waarom iemand jou kiest",
+          "tekst": "Je klant heeft in de stad keus genoeg. Voordat ik iets ontwerp, zoeken we één of twee redenen die alleen voor jou gelden. Die komen bovenaan."
+        },
+        {
+          "titel": "Wijk of hele stad?",
+          "tekst": "Een zaak in Princenhage hoeft niet heel Breda aan te spreken. Een aannemer op Steenakker wel, met Bavel en Prinsenbeek erbij. Dat besluit stuurt de indeling."
+        },
+        {
+          "titel": "Bouwen in korte rondes",
+          "tekst": "Je ziet de site groeien en geeft tussendoor antwoord op een paar vragen. Geen vergaderingen met vijf mensen; gewoon jij en ik."
+        }
+      ],
+      "voorbeelden_titel": "Bredase voorbeelden",
+      "voorbeelden": [
+        {
+          "titel": "Speciaalzaak aan de Haagdijk of Ginnekenweg",
+          "tekst": "Net buiten het kernwinkelgebied kom je er minder toevallig langs. Je site geeft mensen een reden om die paar minuten door te lopen."
+        },
+        {
+          "titel": "Zakelijke dienstverlener",
+          "tekst": "Breda is een dienstenstad, dus je klant vergelijkt meerdere kantoren. Laat zien wie hij aan tafel krijgt en hoe een eerste gesprek verloopt."
+        },
+        {
+          "titel": "Bouw of techniek op Hoogeind",
+          "tekst": "Projectfoto's, het type opdracht dat je wilt en de regio waarin je werkt. Filter de rest er meteen uit."
+        }
+      ],
+      "zoek_titel": "De lat ligt hoog, en dat kun je zien",
+      "zoek": [
+        "Op 23 december 2026 bekeek ik welke schilders Google Maps voor Breda laat zien. De eerste zeven hadden allemaal een website en een score van 4,8 of meer. Een nette site is hier het minimum. Je wint pas als een bezoeker na tien seconden weet waarin jij anders bent."
+      ],
+      "kort": "Je betaalt geen stadstoeslag: [de prijzen](/prijzen) zijn overal hetzelfde. Bekijk ook gerust [wat ik eerder maakte](/werk) voordat je belt.",
       "faq_plaats": [
         {
           "vraag": "Kom je ook langs in Breda?",
@@ -80,6 +123,14 @@
         {
           "vraag": "Werk je ook voor ondernemers in Prinsenbeek, Teteringen of Ulvenhout?",
           "antwoord": "Ja. Die dorpen horen bij de gemeente Breda. Werk je vooral in één dorp of wijk, dan zetten we dat duidelijk op je site, zodat klanten daar zien dat je bij hen in de buurt zit."
+        },
+        {
+          "vraag": "Waarom zou ik een webbouwer uit Oosterhout kiezen en niet een Bredaas bureau?",
+          "antwoord": "Kies wie het best bij je past. Bij mij krijg je geen team, maar één persoon die alles zelf doet en zelf ook ondernemer is. Wil je een groot traject met meerdere specialisten, dan zit je bij een bureau beter."
+        },
+        {
+          "vraag": "Is mijn zaak in het Ginneken te klein voor een eigen website?",
+          "antwoord": "Nee. Juist een kleine zaak heeft er baat bij als het verhaal klopt: wie je bent, wat je verkoopt en wanneer je open bent. Drie goede pagina's zijn dan al genoeg."
         }
       ],
       "cta_titel": "Hoe staat je site in Breda ervoor?",
@@ -88,7 +139,7 @@
     "lokale-seo": {
       "status": "live",
       "title": "Lokale SEO in Breda | Stam Core",
-      "meta": "Lokale SEO in Breda: beter gevonden worden in Google en Maps in je eigen wijk of dorp, met pagina's per dienst en plaats. Vanuit Oosterhout, vanaf {groei_pm} p/m.",
+      "meta": "Lokale SEO in Breda: beter gevonden worden in Google en Maps in je eigen wijk of dorp, met pagina's per dienst en plaats. Vanaf {groei_pm} p/m.",
       "h1": "Lokale SEO in Breda: gevonden worden in je eigen wijk",
       "intro": [
         "In een stad als Breda zoeken klanten vaak op wat ze nodig hebben, met de stad of hun wijk erbij. Dan wil je dat ze jou vinden, in Google en in Google Maps. Daar werk ik maandelijks aan: met pagina's per dienst en plaats, een Bedrijfsprofiel dat ik bijhoud en een vaste routine voor reviews.",
@@ -107,6 +158,42 @@
         "Daarom werk ik met pagina's per dienst en per wijk of dorp waar je echt werkt. Een kapper in de binnenstad heeft vooral een sterk Bedrijfsprofiel nodig, met foto's, openingstijden en reviews. Een bedrijf op een terrein als De Krogten of Hoogeind dat vooral voor andere bedrijven werkt, heeft meer aan goede dienstpagina's en een werkgebied dat verder reikt dan de stad.",
         "Reken er wel op dat het in Breda drukker is dan in een dorp: op veel zoekwoorden willen meer bedrijven gevonden worden. Dat vraagt geduld."
       ],
+      "aanpak_titel": "Een grote stad in stukken verdelen",
+      "aanpak": [
+        {
+          "titel": "Je sterkste wijk zoeken",
+          "tekst": "Ik bekijk waar je klanten wonen en waar je adres ligt. Zit je in Teteringen, dan is dat je startpunt, en niet de binnenstad."
+        },
+        {
+          "titel": "Zoekwoorden met minder drukte",
+          "tekst": "Op je beroep plus Breda is het druk. Op een specifieke dienst, of op Bavel of Ulvenhout, is het vaak rustiger. Daar beginnen we."
+        },
+        {
+          "titel": "Volhouden en vergelijken",
+          "tekst": "In je maandoverzicht zie je welke pagina's gevonden worden. Wat loopt krijgt een vervolg, en wat stilstaat bekijken we opnieuw."
+        }
+      ],
+      "voorbeelden_titel": "Zo verschilt het per vak",
+      "voorbeelden": [
+        {
+          "titel": "Tandarts of fysio in de Haagse Beemden",
+          "tekst": "Klanten kiezen dichtbij huis. De wijknaam op de site en op het profiel doet meer dan de naam van de stad."
+        },
+        {
+          "titel": "Loodgieter die overal komt",
+          "tekst": "Een pagina voor spoed, een voor badkamers en daarna de dorpen rond de stad. Bij spoed telt vooral dat je nummer meteen in beeld staat."
+        },
+        {
+          "titel": "Advocaat of adviseur",
+          "tekst": "Mensen zoeken op hun probleem, bijvoorbeeld ontslag of scheiding. Schrijf daarover, met Breda als plek waar je afspreekt."
+        }
+      ],
+      "zoek_titel": "Honderden reviews zijn hier normaal",
+      "zoek": [
+        "Ik zocht op 23 december 2026 een kapper in Breda. De vijf zaken bovenaan hadden 164 tot 527 reviews, en daarboven stonden nog twee advertenties. Met tien reviews kom je daar niet zomaar tussen.",
+        "Dat betekent niet dat het geen zin heeft. Het betekent dat je kiest waar je meedoet. In een dorp als Prinsenbeek of bij een dienst die weinig anderen uitleggen, kan zo'n lijstje er heel anders uitzien."
+      ],
+      "kort": "Reken in Breda op een lange adem, niet op een snelle klapper. De [pakketten](/prijzen) en de uitleg bij [lokale SEO](/lokale-seo) helpen je een tempo te kiezen.",
       "faq_plaats": [
         {
           "vraag": "Heb ik voor elke wijk in Breda een aparte pagina nodig?",
@@ -115,6 +202,14 @@
         {
           "vraag": "Kan ik vanuit Breda ook gevonden worden in Oosterhout of Etten-Leur?",
           "antwoord": "In de gewone zoekresultaten wel, met goede pagina's per plaats. In Google Maps is het lastiger, omdat de afstand tot je bedrijfsadres daar meetelt. We kijken dus per plaats wat haalbaar is."
+        },
+        {
+          "vraag": "Hoeveel reviews heb ik in Breda nodig?",
+          "antwoord": "Dat verschilt per vak. Bij de kappers bovenaan zijn het er honderden, bij de bovenste twee schilders rond de honderd. Ik zoek het voor jouw beroep op, zodat je weet waar je tegenaan loopt."
+        },
+        {
+          "vraag": "Is het slim om me op één dorp te richten, zoals Bavel of Teteringen?",
+          "antwoord": "Als je er zit of veel werkt wel. Je bent er dichtbij, en dat telt mee in Google Maps. Houd er rekening mee dat er minder gezocht wordt; combineer het dus met een dienst waar mensen in de hele stad naar zoeken."
         }
       ],
       "cta_titel": "Hoe vindbaar ben je nu in Breda?",

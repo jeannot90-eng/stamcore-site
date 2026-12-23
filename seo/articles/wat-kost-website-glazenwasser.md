@@ -1,7 +1,7 @@
 ---
 status: live
 title: Wat kost een website voor een glazenwasser? | Stam Core
-meta: Wat kost een website voor een glazenwasser? Zelf bouwen, freelancer of bureau: waar je voor betaalt, welke jaarkosten erbij komen en hoe je offertes vergelijkt.
+meta: Wat kost een website voor een glazenwasser? Zelf bouwen, freelancer of bureau: waar je voor betaalt, wat het per jaar kost en hoe je offertes vergelijkt.
 h1: Wat kost een website voor een glazenwasser in 2026?
 zoekwoord: wat kost een website glazenwasser
 datePublished: 2026-11-10

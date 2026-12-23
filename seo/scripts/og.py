@@ -3,7 +3,7 @@
   python seo/scripts/og.py                  -> img/og-default.jpg + een afbeelding per stad in seo/cities/
   python seo/scripts/og.py tilburg eindhoven -> alleen deze steden
 
-Per stad: img/og/{niche}-{slug}.jpg met "Glazenwasser in {Stad} — Maps-scan".
+Per stad: img/og/{niche}-{slug}.jpg met "Glazenwasser in {Stad}" en daaronder "Maps-scan".
 build.mjs roept dit script zelf aan als de afbeelding van een stad ontbreekt.
 Lettertype: Segoe UI (Windows), net als de eerdere og-default.jpg.
 """
@@ -87,7 +87,7 @@ def main(slugs):
             continue
         niche = json.loads((ROOT / "seo" / "niches" / f"{c['niche']}.json").read_text(encoding="utf-8"))
         word = niche["enkelvoud"].capitalize()
-        render(f"{word} in {c['stad']}", "— Maps-scan",
+        render(f"{word} in {c['stad']}", "Maps-scan",
                [f"Zo staan de {niche['meervoud']} bovenaan in Google Maps ervoor,", "en waar de ruimte zit voor jouw bedrijf."],
                ROOT / "img" / "og" / f"{c['niche']}-{c['slug']}.jpg")
     # Kennisartikelen: regels uit de frontmatter "og: [regel1, regel2, sub1, sub2]" -> img/og/kennis-{slug}.jpg

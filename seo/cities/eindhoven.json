@@ -33,6 +33,21 @@
     "Zakelijk heeft Eindhoven De Hurk: het grootste bedrijventerrein van de stad, 212 hectare met ruim 300 bedrijven, tussen de A2 en de Ring. Daar kun je een vaste ronde langs kantoren en bedrijfspanden opbouwen.",
     "Op je site hoort dan een eigen pagina voor bedrijven en beheerders, los van de pagina's voor Woensel, Strijp en Meerhoven, zodat elke doelgroep meteen ziet dat je er voor hen bent."
   ],
+  "aanpak": [
+    {
+      "titel": "Niet beginnen bij de hele stad",
+      "tekst": "Twee van de drie bedrijven bovenaan hebben meer dan 170 reviews. Daar ga je niet meteen de strijd mee aan. We starten met Meerhoven of Woensel-Noord en bouwen van daaruit verder."
+    },
+    {
+      "titel": "Torens en complexen apart",
+      "tekst": "Op Strijp-S beslist een beheerder of een VvE. Die wil weten welk materieel je gebruikt en hoe je bewoners informeert. Dat past op een eigen pagina, niet tussen de rijtjeshuizen."
+    },
+    {
+      "titel": "De Hurk als doordeweekse ronde",
+      "tekst": "Met ruim 300 bedrijven op één terrein loont het om er een vaste dag voor te plannen. Op de zakelijke pagina staat welke dag dat is en hoe je factureert."
+    }
+  ],
+  "kort": "Hoeveel stadsdelen je per maand kunt toevoegen, hangt af van het pakket. Dat staat uitgelegd bij [de prijzen](/prijzen), net als wat er gebeurt als je stopt.",
   "faq_stad": [
     {
       "vraag": "Kunnen Meerhoven en de dorpen Acht en Riel ook op mijn website?",
@@ -41,12 +56,11 @@
     {
       "vraag": "De bedrijven bovenaan hebben veel reviews. Kan ik daar nog tussenkomen?",
       "antwoord": "Met reviews alleen gaat dat niet snel. Maar de scan laat zien dat niemand bovenaan pagina's per wijk heeft. Daar zit de ruimte: met pagina's voor de stadsdelen waar je rijdt, sluit je aan op zoekopdrachten per wijk, terwijl je reviews intussen groeien."
+    },
+    {
+      "vraag": "Werkt een pagina voor Acht, terwijl dat dorp zo klein is?",
+      "antwoord": "Ja, juist omdat het klein is. Weinig bedrijven nemen de moeite, terwijl bewoners wel hun eigen dorpsnaam gebruiken. Zet erop welke straten je al doet en op welke dag."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "teksten",
-    "eigendom"
   ],
   "cta_tekst": "Klanten in Woensel of Stratum vergelijken snel, vaak op hun telefoon. Vul je webadres in bij de gratis website-scan en zie in een minuut waar je site traag is, wat Google mist en wat het meeste oplevert om te verbeteren.",
   "nabije_steden": [
@@ -91,7 +105,7 @@
     }
   ],
   "gepubliceerd": "2026-10-24",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 0,
     "reviewsHoog": 0
@@ -105,9 +119,5 @@
     "Stratum": "https://www.wikidata.org/wiki/Q2193091",
     "Tongelre": "https://www.wikidata.org/wiki/Q2322681",
     "Riel": "https://www.wikidata.org/wiki/Q5120826"
-  },
-  "systeem_wijken": [
-    "Woensel-Noord",
-    "Meerhoven"
-  ]
+  }
 }

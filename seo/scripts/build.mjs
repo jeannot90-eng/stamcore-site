@@ -83,7 +83,7 @@ const pillCls = 'inline-block rounded-full border border-white/10 bg-white/5 px-
 const TYPE_BEDRIJF = ['glazenwasser', 'schoonmaakbedrijf', 'anders'];
 const SCAN_COLS = ['datum', 'stad', 'zoekterm', 'positie', 'reviews', 'score', 'eigen_website', 'plaatspaginas', 'reageert_op_reviews', 'fotos'];
 const REGIO = { brabant: 'Noord-Brabant', 'randstad-en-overig': 'Randstad en de rest van Nederland' };
-const REQUIRED = ['stad', 'slug', 'niche', 'regio', 'status', 'title', 'meta', 'h1', 'intro', 'wijken', 'wijken_tekst', 'kenmerken', 'faq_stad', 'faq_pool', 'cta_tekst', 'nabije_steden', 'scan', 'bronnen'];
+const REQUIRED = ['stad', 'slug', 'niche', 'regio', 'status', 'title', 'meta', 'h1', 'intro', 'wijken', 'wijken_tekst', 'kenmerken', 'aanpak', 'kort', 'faq_stad', 'cta_tekst', 'nabije_steden', 'scan', 'bronnen'];
 const live = [];
 const concept = [];
 for (const c of cities) {
@@ -95,8 +95,6 @@ for (const c of cities) {
   if (isExcluded(c.stad)) { errors.push(`${label}: ${c.stad} staat in de uitsluitlijst (config.json → uitgesloten)`); continue; }
   if (!['live', 'concept'].includes(c.status)) { errors.push(`${label}: status moet "live" of "concept" zijn`); continue; }
   if (!REGIO[c.regio]) { errors.push(`${label}: regio moet ${Object.keys(REGIO).join(' of ')} zijn`); continue; }
-  const vreemd = (c.systeem_wijken || []).filter((w) => !c.wijken.includes(w));
-  if (vreemd.length) { errors.push(`${label}: systeem_wijken staan niet in wijken: ${vreemd.join(', ')}`); continue; }
   const scanPath = `seo/${c.scan}`;
   const hasScan = exists(scanPath);
   if (c.status === 'live' && !hasScan) { errors.push(`${label}: staat op live maar ${scanPath} ontbreekt. Zet hem in QUEUE.md op wacht-op-scan.`); continue; }
@@ -127,8 +125,6 @@ for (const { c } of live) {
 // Steden zonder vastgelegde keuze: bestaande pagina's eerst, dan op publicatiedatum en slug.
 const bestond = (r) => (exists(r.info.file) ? 0 : 1);
 live.sort((a, b) => bestond(a) - bestond(b) || String(a.c.gepubliceerd).localeCompare(String(b.c.gepubliceerd)) || a.c.slug.localeCompare(b.c.slug));
-// Variant van de stadszin onder "Het systeem": op dezelfde volgorde, dus een nieuwe stad verandert niets aan bestaande pagina's.
-[...live, ...concept].forEach((r, i) => { r.systeemIdx = i; });
 for (const r of kiesKansen([...live, ...concept])) {
   if (r.c.status !== 'live') continue; // concepten leggen nog niets vast
   const { _file, ...data } = r.c;
@@ -175,6 +171,8 @@ const inlineCss = (src) => src
 const finish = (html) => inlineCss(fillPartials(html));
 
 const cityTpl = read('seo/templates/city.html');
+/** Alinea's met inline opmaak en links ([tekst](/url)). */
+const psMd = (arr) => asParagraphs(arr).map((t) => `<p>${mdInline(fillTokens(t))}</p>`).join('\n        ');
 const ps = (arr, cls = '') => asParagraphs(arr).map((t) => `<p${cls ? ` class="${cls}"` : ''}>${esc(fillTokens(t))}</p>`).join('\n        ');
 
 // OG-afbeelding per kennisartikel (img/og/kennis-{slug}.jpg, regels uit frontmatter "og"); zonder "og" de standaard.
@@ -205,27 +203,8 @@ const ANKERS = [
 ];
 const anker = (niche, stad, i) => ANKERS[i % ANKERS.length](niche, stad);
 
-// Eén stadspecifieke zin onder de vier stappen van "Het systeem", met twee wijken/kernen uit de stads-JSON
-// (systeem_wijken, anders de eerste twee niet-generieke wijken). De stappen zelf zijn voor elke stad gelijk.
-const SYSTEEM_ZINNEN = [
-  (stad, a, b) => `In ${stad} begin je met pagina's voor ${a} en ${b}.`,
-  (stad, a, b) => `Voor ${stad} zijn ${a} en ${b} een logische eerste stap; de andere wijken volgen als daar klanten bij komen.`,
-  (stad, a, b) => `Rijd je al in ${a} of ${b}? Dan zijn dat in ${stad} je eerste twee pagina's.`,
-  (stad, a, b) => `Eerst ${a} en ${b}, daarna de rest van ${stad}: zo bouw je je pagina's per wijk op.`,
-  (stad, a, b) => `Een goed begin in ${stad}: één pagina voor ${a} en één voor ${b}.`,
-  (stad, a, b) => `Begin in ${stad} klein, met ${a} en ${b}, en voeg plaatsen toe waar je ronde groeit.`,
-  (stad, a, b) => `In ${stad} liggen ${a} en ${b} voor de hand als eerste pagina's.`,
-  (stad, a, b) => `Wie in ${stad} start, kiest eerst ${a} en ${b} en breidt daarna wijk voor wijk uit.`,
-];
-const GENERIEKE_WIJK = /^(centrum|binnenstad|stadscentrum|city centrum|noord|oost|zuid|west|noordoost|noordwest|zuidoost|zuidwest)$/i;
-function systeemZin(c, idx) {
-  const [a, b] = c.systeem_wijken?.length >= 2 ? c.systeem_wijken : c.wijken.filter((w) => !GENERIEKE_WIJK.test(w));
-  return a && b ? SYSTEEM_ZINNEN[idx % SYSTEEM_ZINNEN.length](c.stad, a, b) : '';
-}
-
-function buildCity({ c, niche, info, scan, voorbeeld, kansen, systeemIdx = 0 }, isPreview) {
+function buildCity({ c, niche, info, scan, voorbeeld, kansen }, isPreview) {
   const faqStad = c.faq_stad.map((f) => ({ vraag: f.vraag, antwoord: fillTokens(f.antwoord) }));
-  const faqPool = resolvePool(niche, c.faq_pool);
   const liveSlugs = new Map(live.filter((r) => r.c.niche === c.niche && r.c.slug !== c.slug).map((r) => [slugify(r.c.slug), r]));
   // "Ook bekeken": alleen steden uit dezelfde regio, nabije_steden eerst (op volgorde van afstand), daarna de rest van de regio.
   const regioSlugs = [...liveSlugs.keys()].filter((s) => liveSlugs.get(s).c.regio === c.regio).sort();
@@ -243,7 +222,7 @@ function buildCity({ c, niche, info, scan, voorbeeld, kansen, systeemIdx = 0 }, 
       mentions: c.wijken.map((w) => ({ '@type': 'Place', name: w, ...(c.wijken_wikidata?.[w] ? { sameAs: c.wijken_wikidata[w] } : {}) })),
       audience: { '@type': 'BusinessAudience', name: niche.meervoud }, offers },
     breadcrumb([['Home', `${SITE}/`], [niche.pijlerTitel, `${SITE}${niche.pijlerUrl}`], [c.stad, info.canonical]]),
-    faqPage([...faqStad, ...faqPool]),
+    faqPage(faqStad),
   ] };
   return finish(render(cityTpl, {
     ...sharedVars,
@@ -258,11 +237,9 @@ function buildCity({ c, niche, info, scan, voorbeeld, kansen, systeemIdx = 0 }, 
     introHtml: ps(c.intro),
     scanSamenvatting: scan.samenvatting,
     scanDatum: datumLeesbaar(scan.datum),
-    scanZoekterm: scan.zoekterm,
-    scanAantalWoord: scan.n === 3 ? 'drie' : scan.n === 2 ? 'twee' : String(scan.n),
     scanTegelsHtml: [
       tegel(scan.gemReviews, `gemiddeld aantal reviews top ${scan.n}`),
-      tegel(scan.gemScore ?? '—', 'gemiddelde score'),
+      tegel(scan.gemScore ?? 'geen', 'gemiddelde score'),
       tegel(`${t.website}/${scan.n}`, 'met eigen website'),
       tegel(`${t.plaats}/${scan.n}`, "met pagina's per plaats of wijk"),
       tegel(`${t.reageert}/${scan.n}`, 'reageert op reviews'),
@@ -270,16 +247,15 @@ function buildCity({ c, niche, info, scan, voorbeeld, kansen, systeemIdx = 0 }, 
     ].join('\n          '),
     kansenHtml: kansen.map((k) => `<li class="flex gap-3"><span class="text-emerald-400">+</span><span>${esc(k)}</span></li>`).join('\n            '),
     wijkenHtml: c.wijken.map((w) => `<li class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">${esc(w)}</li>`).join('\n      '),
-    wijkenTekstHtml: ps(c.wijken_tekst),
-    kenmerkenHtml: ps(c.kenmerken),
-    systeemHtml: niche.systeem.map((s, i) => `<li class="reveal rounded-3xl border ${i === niche.systeem.length - 1 ? 'border-emerald-400/20' : 'border-white/5'} card-sheen p-8">
-        <span class="font-display text-4xl font-bold ${i === niche.systeem.length - 1 ? 'text-emerald-400/40' : 'text-electric-500/40'}">0${i + 1}</span>
-        <h3 class="mt-4 font-display text-xl font-bold text-white">${esc(s.titel)}</h3>
-        <p class="mt-3 text-slate-400">${esc(fillTokens(s.tekst, { stad: c.stad }))}</p>
+    wijkenTekstHtml: psMd(c.wijken_tekst),
+    kenmerkenHtml: psMd(c.kenmerken),
+    aanpakHtml: c.aanpak.map((x, i) => `<li class="reveal rounded-3xl border ${i === c.aanpak.length - 1 ? 'border-emerald-400/20' : 'border-white/5'} card-sheen p-8">
+        <span class="font-display text-4xl font-bold ${i === c.aanpak.length - 1 ? 'text-emerald-400/40' : 'text-electric-500/40'}">0${i + 1}</span>
+        <h3 class="mt-4 font-display text-xl font-bold text-white">${esc(x.titel)}</h3>
+        <p class="mt-3 text-slate-400">${mdInline(fillTokens(x.tekst))}</p>
       </li>`).join('\n      '),
-    systeemZin: systeemZin(c, systeemIdx),
+    kortHtml: mdInline(fillTokens(c.kort)),
     faqStadHtml: faqStad.map(faqItemHtml).join('\n      '),
-    faqPoolHtml: faqPool.map(faqItemHtml).join('\n      '),
     ctaTekst: fillTokens(c.cta_tekst),
     andereStedenHtml: andere.length
       ? `<p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Ook bekeken</p>
@@ -495,7 +471,7 @@ for (const niche of Object.values(niches)) {
   const canonical = `${SITE}${niche.seoPijlerUrl}`;
   const faq = niche.seo_pijler_faq.map((f) => (f.ref ? resolvePool(niche, [f.ref])[0] : { vraag: f.vraag, antwoord: fillTokens(f.antwoord) })).filter(Boolean);
   const title = `${niche.seoPijlerTitel} | Stam Core`;
-  const meta = `Gevonden worden per plaats en in Google Maps, uitgelegd door een glazenwasser. Reviews, Bedrijfsprofiel en pagina's per wijk. Pakketten vanaf ${TOKENS.vanaf_pm} per maand.`;
+  const meta = `Gevonden worden per plaats en in Google Maps, uitgelegd door een glazenwasser. Reviews, Bedrijfsprofiel en pagina's per wijk. Vanaf ${TOKENS.vanaf_pm} per maand.`;
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Service', '@id': `${canonical}#service`, name: niche.seoPijlerTitel, serviceType: niche.serviceType, url: canonical,
       provider: { '@id': `${SITE}/#organization` }, areaServed: { '@type': 'Country', name: 'Nederland' },
@@ -588,6 +564,26 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
       <!-- /uniek -->
       ${pool.map(faqItemHtml).join('\n      ')}
     </div>`);
+  // Plaatsspecifiek: werkwijze, voorbeelden per soort bedrijf en de concurrentie in Google (eigen meting, zie bronnen).
+  const aanpakHtml = (p, d) => sectie(`${kop('Werkwijze', d.aanpak_titel)}
+    <ol class="mt-10 grid gap-5">
+      ${d.aanpak.map((k, i) => `<li class="reveal rounded-3xl border border-white/5 card-sheen p-7">
+        <h3 class="font-display text-lg font-bold text-white">${i + 1}. ${esc(k.titel)}</h3>
+        <p class="mt-3 text-slate-400">${mdInline(fillTokens(k.tekst))}</p>
+      </li>`).join('\n      ')}
+    </ol>`, { uniek: true });
+  const voorbeeldenHtml = (d) => sectie(`${kop('Voorbeelden', d.voorbeelden_titel)}
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2">
+      ${d.voorbeelden.map((k) => `<li class="reveal rounded-3xl border border-white/5 bg-slate-900/40 p-7">
+        <h3 class="font-display text-lg font-bold text-white">${esc(k.titel)}</h3>
+        <p class="mt-3 text-slate-400">${mdInline(fillTokens(k.tekst))}</p>
+      </li>`).join('\n      ')}
+    </ul>`, { uniek: true });
+  const zoekHtml = (d) => sectie(`${kop('Concurrentie', d.zoek_titel)}
+    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+        ${paras(d.zoek)}
+        <p>${mdInline(fillTokens(d.kort))}</p>
+    </div>`, { uniek: true });
   const faqFill = (arr) => (arr || []).map((f) => ({ vraag: fillTokens(f.vraag), antwoord: fillTokens(f.antwoord) }));
   const ctaHtml = (titel, tekst, scanUrl, wa) => `<section class="relative py-20">
   <div class="absolute inset-x-0 top-0 h-px hairline"></div>
@@ -615,7 +611,8 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
     const preview = pg.status !== 'live';
     const scanUrl = `/website-scan?bron=${pg.slug}`;
     const wa = waUrl(`Hoi Jeannot, ik heb een bedrijf in ${p.plaats} en heb een vraag over ${x.wa_onderwerp}.`);
-    const faqPlaats = faqFill(d.faq_plaats), pool = faqFill(x.faq_pool);
+    // Alleen eigen vragen: het vaste aanbod en de prijzen staan op /prijzen en de pijler, niet op elke plaatspagina.
+    const faqPlaats = faqFill(d.faq_plaats);
     const andereDiensten = L.paginas.filter((o) => o.plaats === p && o !== pg && o.status === 'live');
     const buren = (p.buurplaatsen || []).map((s) => L.paginas.find((o) => o.plaats.slug === s && o.dienst === x && o.status === 'live')).filter(Boolean);
     const jsonld = { '@context': 'https://schema.org', '@graph': [
@@ -623,7 +620,7 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
         provider: { '@id': `${SITE}/#organization` }, areaServed: plaatsCity(p),
         ...(x.vereist_prijs && config.prijzen[x.vereist_prijs] == null ? {} : { offers }) },
       breadcrumb([['Home', `${SITE}/`], [x.pijlerTitel, `${SITE}${x.pijlerUrl}`], [p.plaats, pg.canonical]]),
-      faqPage([...faqPlaats, ...pool]),
+      faqPage(faqPlaats),
     ] };
     const main = [
       hero({ crumbs: [['Home', '/'], [x.pijlerTitel, x.pijlerUrl], [p.plaats]], h1: d.h1, intro: d.intro, scanUrl, wa }),
@@ -637,10 +634,9 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
     <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
         ${paras(d.ondernemen)}
     </div>`, { uniek: true }),
-      krijgHtml(x),
-      casesHtml,
-      prijzenHtml(x),
-      faqHtml(faqPlaats, pool),
+      // Pagina's met eigen aanpak/voorbeelden (seo/lokaal/plaatsen); zonder die velden (concepten) de gedeelde blokken.
+      ...(d.aanpak ? [aanpakHtml(p, d), voorbeeldenHtml(d), zoekHtml(d)] : [krijgHtml(x), casesHtml, prijzenHtml(x)]),
+      faqHtml(faqPlaats, []),
       ctaHtml(d.cta_titel, d.cta, scanUrl, wa),
       `<section class="relative pb-20">
   <div class="mx-auto max-w-4xl px-6 text-center">
@@ -734,7 +730,7 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
     </div>`),
       ctaHtml('Ondernemer in de regio?', 'Doe de gratis website-scan en zie direct hoe je site ervoor staat, of bel of app me voor een kennismaking.', '/website-scan?bron=werkgebied', waUrl('Hoi Jeannot, ik wil graag kennismaken.')),
     ].join('\n\n');
-    write(wg.file, lokaalPage({ title: 'Werkgebied: Oosterhout en omgeving | Stam Core', meta: 'Stam Core werkt vanuit Oosterhout voor ondernemers in de stad, de kerkdorpen en de regio eromheen. Bekijk per plaats wat ik doe voor je website en vindbaarheid.', canonical: wg.canonical, jsonld, mainHtml: main }));
+    write(wg.file, lokaalPage({ title: 'Werkgebied: Oosterhout en omgeving | Stam Core', meta: 'Stam Core werkt vanuit Oosterhout voor ondernemers in de stad, de kerkdorpen en de regio. Bekijk per plaats wat ik doe voor je website en vindbaarheid.', canonical: wg.canonical, jsonld, mainHtml: main }));
     console.log(`✓ ${wg.url}`);
   }
 

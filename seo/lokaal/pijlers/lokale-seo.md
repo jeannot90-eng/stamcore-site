@@ -1,6 +1,6 @@
 ---
 title: Lokale SEO voor ondernemers | Stam Core
-meta: Lokale SEO: gevonden worden in Google en Google Maps in de plaatsen waar je werkt. Pagina's per dienst en plaats, je Bedrijfsprofiel en reviews. Vanaf {groei_pm} p/m.
+meta: Lokale SEO: gevonden worden in Google en Google Maps in de plaatsen waar je werkt. Pagina's per plaats, je Bedrijfsprofiel en reviews. Vanaf {groei_pm} p/m.
 h1: Lokale SEO: gevonden worden in de plaatsen waar je werkt
 intro: ["Lokale SEO zorgt ervoor dat mensen in jouw regio je vinden als ze zoeken naar wat jij doet. In de gewone zoekresultaten en in Google Maps.", "Het is geen trucje en geen advertentie die stopt als je stopt met betalen. Het is werk dat zich opbouwt: elke maand een stap verder."]
 faq: [{"vraag": "Wat is het verschil tussen lokale SEO en gewone SEO?", "antwoord": "Gewone SEO richt zich op zoekopdrachten in heel Nederland. Lokale SEO richt zich op zoekopdrachten met een plaats erin, of van mensen die in de buurt zoeken, en op Google Maps. Voor een bedrijf dat in een vaste regio werkt, is dat waar de klanten vandaan komen."}, {"vraag": "Kan ik lokale SEO ook zelf doen?", "antwoord": "Een deel zeker. Je Bedrijfsprofiel invullen, om reviews vragen en reageren op reviews kun je zelf. Waar het meeste tijd in zit, zijn goede pagina's per dienst en plaats en het bijhouden ervan. Dat neem ik je uit handen."}]

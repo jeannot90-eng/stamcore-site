@@ -6,7 +6,7 @@
   "status": "live",
   "title": "Website glazenwasser Oisterwijk | Stam Core",
   "meta": "Glazenwasser in Oisterwijk? Geen van de drie bovenaan in Google Maps reageert op reviews. Zo vind je klanten in Oisterwijk, Moergestel en Haaren.",
-  "h1": "Glazenwasser in Oisterwijk: van De Plaatse tot Moergestel en Haaren",
+  "h1": "Glazenwasser in Oisterwijk: van De Lind tot Moergestel en Haaren",
   "intro": [
     "Oisterwijk ligt tussen Tilburg en Boxtel en staat bekend om zijn bossen en vennen. De gemeente telt ruim 33.000 inwoners, verdeeld over Oisterwijk, Moergestel, Haaren en het gehucht Heukelom.",
     "In Google Maps reageert geen van de drie bedrijven bovenaan op zijn reviews. Hieronder zie je waar jouw kansen liggen."
@@ -26,10 +26,25 @@
     "Wie in Moergestel of Haaren woont, zoekt op zijn eigen dorp. Rijd je daar vaste dagen, geef die dorpen dan een eigen pagina."
   ],
   "kenmerken": [
-    "Het hart van Oisterwijk is De Plaatse: een brede, pleinachtige straat van bijna een kilometer, ontstaan uit de oude marktplaats. Die structuur lag er eind 14e eeuw al. Langs zo'n lange as zitten winkels en horeca die hun ramen vaak willen laten doen. Dat is een vaste zakelijke ronde die je in één ochtend afwerkt.",
+    "Het hart van Oisterwijk is De Lind: een brede, pleinachtige straat van bijna een kilometer, ontstaan uit de oude marktplaats. Die structuur lag er eind 14e eeuw al. Langs zo'n lange as zitten winkels en horeca die hun ramen vaak willen laten doen. Dat is een vaste zakelijke ronde die je in één ochtend afwerkt.",
     "Toerisme is in Oisterwijk van oudsher een belangrijke bron van werk. De bossen en vennen, zoals de Oisterwijkse Bossen en Vennen en De Kampina, trekken bezoekers, en ten zuiden van het dorp liggen horecagelegenheden en andere toeristische voorzieningen. Hotels en restaurants in een toeristische plaats willen er verzorgd uitzien, ook aan de ramen. Een pagina voor horeca en verblijfsrecreatie spreekt die klanten direct aan.",
     "Sinds de gemeente Haaren in 2021 werd opgeheven, hoort het dorp Haaren bij Oisterwijk. Daarmee kwamen er in één keer zo'n zesduizend inwoners bij. Die inwoners zoeken nog altijd op Haaren, dus daar win je met een eigen pagina meer dan met een vermelding onder Oisterwijk."
   ],
+  "aanpak": [
+    {
+      "titel": "De Lind als zakelijke ronde",
+      "tekst": "Eén straat van bijna een kilometer, met winkels en horeca erlangs. Op de zakelijke pagina zet je hoe vroeg je begint en dat je weg bent voor de terrassen opengaan."
+    },
+    {
+      "titel": "Moergestel en Haaren op eigen naam",
+      "tekst": "Haaren hoort pas sinds 2021 bij de gemeente. Voor bewoners is het gewoon Haaren, en dat staat dan ook in de titel van die pagina."
+    },
+    {
+      "titel": "Foto's en reacties als verschil",
+      "tekst": "Twee van de drie bovenaan hebben maar twee foto's, en geen van de drie reageert op reviews. Met een uurtje per maand val je daar al op."
+    }
+  ],
+  "kort": "Voor hotels en restaurants bij de vennen kan er een aparte horecapagina bij. Kijk bij [de pakketten](/prijzen) hoeveel pagina's er per maand in zitten.",
   "faq_stad": [
     {
       "vraag": "Ik rijd ook in Haaren en Moergestel. Hoe zet ik dat op mijn site?",
@@ -38,14 +53,13 @@
     {
       "vraag": "Hoe krijg ik meer zakelijke klanten in het centrum van Oisterwijk?",
       "antwoord": "Maak een aparte pagina voor bedrijven, met hoe vaak je langskomt, of je vroeg begint zodat je klaar bent voor de winkels opengaan, en hoe je factureert. Ondernemers willen snel zien dat het geregeld is."
+    },
+    {
+      "vraag": "Hoe vaak willen horecazaken hun ramen laten doen?",
+      "antwoord": "Dat verschilt per zaak, dus vraag het en leg het vast. Op je site kun je een paar ritmes noemen, zoals elke week of elke twee weken, met wat je dan doet. Dan weet een ondernemer meteen dat je met horeca bekend bent."
     }
   ],
-  "faq_pool": [
-    "eigendom",
-    "glazenwasser",
-    "prijs"
-  ],
-  "cta_tekst": "Van De Plaatse tot Moergestel: wie je zoekt, opent je site op zijn telefoon en beslist binnen een paar seconden. Doe de gratis website-scan en zie meteen of je homepage snel en duidelijk genoeg is.",
+  "cta_tekst": "Van De Lind tot Moergestel: wie je zoekt, opent je site op zijn telefoon en beslist binnen een paar seconden. Doe de gratis website-scan en zie meteen of je homepage snel en duidelijk genoeg is.",
   "nabije_steden": [
     "tilburg",
     "boxtel",
@@ -59,7 +73,7 @@
       "bron": "https://nl.wikipedia.org/wiki/Oisterwijk_(gemeente)"
     },
     {
-      "feit": "Oisterwijk ligt tussen Tilburg en Boxtel; De Plaatse: brede pleinachtige straat van bijna een kilometer uit de oude marktplaats, hoofdstructuur eind 14e eeuw; toerisme vanouds belangrijke tak van bedrijvigheid; gebied ten zuiden van Oisterwijk met horecagelegenheden, een zwembad en andere toeristische voorzieningen",
+      "feit": "Oisterwijk ligt tussen Tilburg en Boxtel; De Lind (historisch: de Plaatse): brede pleinachtige straat van bijna een kilometer uit de oude marktplaats, hoofdstructuur eind 14e eeuw; toerisme vanouds belangrijke tak van bedrijvigheid; gebied ten zuiden van Oisterwijk met horecagelegenheden, een zwembad en andere toeristische voorzieningen",
       "bron": "https://nl.wikipedia.org/wiki/Oisterwijk_(plaats)"
     },
     {
@@ -78,12 +92,8 @@
     "Haaren": "https://www.wikidata.org/wiki/Q2309125",
     "Heukelom": "https://www.wikidata.org/wiki/Q2235397"
   },
-  "systeem_wijken": [
-    "Moergestel",
-    "Haaren"
-  ],
   "gepubliceerd": "2026-10-30",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 2,
     "reageert": 1,

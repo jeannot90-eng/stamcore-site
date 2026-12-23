@@ -5,7 +5,7 @@
   "regio": "randstad-en-overig",
   "status": "live",
   "title": "Website glazenwasser Nijmegen | Stam Core",
-  "meta": "Glazenwasser in Nijmegen? Geen van de drie bovenaan in Google Maps heeft pagina's per wijk. Zo vind je klanten in Lent, Dukenburg, Lindenholt en de Waalsprong.",
+  "meta": "Glazenwasser in Nijmegen? Geen van de drie bovenaan in Google Maps heeft pagina's per wijk. Zo vind je klanten in Lent, Dukenburg en Lindenholt.",
   "h1": "Glazenwasser in Nijmegen: van de Waalsprong tot Dukenburg",
   "intro": [
     "Nijmegen telt bijna 190.000 inwoners en is de grootste gemeente van Gelderland. De stad ligt grotendeels op de zuidoever van de Waal, maar groeit sinds eind jaren negentig ook aan de overkant, in de Waalsprong.",
@@ -35,6 +35,21 @@
     "Dukenburg en Lindenholt zijn het tegenovergestelde: wijken uit de jaren zestig en zeventig, met samen zo'n 16.000 woningen. Daar draait het om een strakke route en een eerlijke prijs per straat, en om klanten die elkaar doorvertellen dat je betrouwbaar bent.",
     "Nijmegen is sinds 1923 een universiteitsstad, en in de wijk Heijendaal ligt het Radboudumc. Rond zulke grote werkgevers zitten praktijken, kantoren en studentenhuizen. Ook dat is een doelgroep met een eigen vraag, die je beter apart aanspreekt."
   ],
+  "aanpak": [
+    {
+      "titel": "Noord en west niet op één dag",
+      "tekst": "Tussen Lent en Lindenholt liggen de Waal en een flink stuk stad. We kiezen daarom eerst één kant: de Waalsprong, of juist Dukenburg en Lindenholt. De andere kant volgt later."
+    },
+    {
+      "titel": "Een volle straat als bewijs",
+      "tekst": "Dukenburg telt duizenden woningen dicht bij elkaar. Op de pagina staat dat je straat voor straat rijdt, zodat een nieuwe klant weet dat aanhaken bij de buren kan."
+    },
+    {
+      "titel": "Meer foto's dan de rest",
+      "tekst": "De drie bovenaan hebben elk maar twee of drie foto's. Zet er elke maand een paar bij van je eigen werk, met de wijk in het bijschrift."
+    }
+  ],
+  "kort": "Ook praktijken en kantoren rond Heijendaal kunnen een eigen pagina krijgen. Welk [pakket](/prijzen) daarbij hoort, hangt af van hoe snel je wilt groeien.",
   "faq_stad": [
     {
       "vraag": "Heeft een pagina voor de Waalsprong zin, of kan ik beter Lent apart noemen?",
@@ -43,12 +58,11 @@
     {
       "vraag": "Ik heb vooral klanten in Dukenburg. Is één wijk genoeg om mee te beginnen?",
       "antwoord": "Ja. Een wijk met 10.000 woningen is groot genoeg voor een volle ronde. Laat op die pagina zien dat je er vaste dagen rijdt, en breid uit naar Lindenholt of Hatert als je ruimte hebt."
+    },
+    {
+      "vraag": "Zijn studentenhuizen interessante klanten voor een glazenwasser?",
+      "antwoord": "De bewoners zelf minder, de verhuurder of beheerder wel. Die heeft vaak meerdere panden en wil één vast aanspreekpunt. Noem beheerders dus op je zakelijke pagina, los van de pagina's voor de woonwijken."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "afstand",
-    "eigendom"
   ],
   "cta_tekst": "Van de Waalsprong tot Dukenburg: je website is vaak het eerste wat een nieuwe klant van je ziet. Doe de gratis website-scan en zie binnen een minuut hoe die scoort op mobiel en desktop.",
   "nabije_steden": [
@@ -77,7 +91,7 @@
     }
   ],
   "gepubliceerd": "2026-10-29",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 4,
     "reageert": 1,
@@ -98,9 +112,5 @@
     "Altrade": "https://www.wikidata.org/wiki/Q2752587",
     "Brakkenstein": "https://www.wikidata.org/wiki/Q7476126",
     "Heijendaal": "https://www.wikidata.org/wiki/Q2646418"
-  },
-  "systeem_wijken": [
-    "Lent",
-    "Dukenburg"
-  ]
+  }
 }

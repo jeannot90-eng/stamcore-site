@@ -5,7 +5,7 @@
   "regio": "randstad-en-overig",
   "status": "live",
   "title": "Website glazenwasser Den Haag | Stam Core",
-  "meta": "Glazenwasser in Den Haag? De drie bovenaan in Google Maps scoren een 5,0, maar niemand reageert op reviews. Zo vind je klanten van Scheveningen tot Ypenburg.",
+  "meta": "Glazenwasser in Den Haag? De drie bovenaan in Google Maps scoren een 5,0, maar reageren niet op reviews. Zo vind je klanten van Scheveningen tot Ypenburg.",
   "h1": "Glazenwasser in Den Haag: van Scheveningen tot Ypenburg",
   "intro": [
     "Den Haag telt ruim 569.000 inwoners en is de derde gemeente van het land. Het is ook de grootste Nederlandse stad aan zee, met elf kilometer kust en de badplaatsen Scheveningen en Kijkduin binnen de gemeentegrens.",
@@ -31,6 +31,21 @@
     "Den Haag is ook een stad van overheid en organisaties: in 2006 kwam een kwart van de banen uit die hoek, met ministeries, de gemeente en internationale instellingen. Kantoren en instellingen zoeken een betrouwbare vaste partner, liefst één die laat zien dat hij discreet en op afspraak werkt.",
     "Aan de oostkant liggen Ypenburg en Leidschenveen, die pas sinds het eind van de vorige eeuw bij de stad horen en waar sindsdien veel is gebouwd. In zulke wijken zoeken bewoners vaak nog een vaste glazenwasser. Daar telt vindbaarheid op wijkniveau het meest."
   ],
+  "aanpak": [
+    {
+      "titel": "Kust en stad uit elkaar houden",
+      "tekst": "Scheveningen en Loosduinen waren ooit dorpen en dragen die naam nog steeds. Die twee namen krijgen elk een pagina voordat we aan Escamp of Laak beginnen."
+    },
+    {
+      "titel": "Antwoord geven op elke review",
+      "tekst": "Drie bedrijven met een perfecte score en geen enkele reactie. Een kort bedankje met een detail over de klus laat zien wie er achter jouw bedrijf zit."
+    },
+    {
+      "titel": "Instellingen en kantoren",
+      "tekst": "Voor organisaties schrijf ik een zakelijke pagina zonder verkooppraat: hoe je je meldt, hoe je discreet werkt en hoe je op vaste data plant."
+    }
+  ],
+  "kort": "Liever eerst weten waar je aan toe bent? [Alle bedragen](/prijzen) staan openbaar, en bij [ons eerdere werk](/werk#cleanup) zie je hoe pagina's per plaats worden opgebouwd.",
   "faq_stad": [
     {
       "vraag": "Mijn reviews zijn net zo goed als die van de bedrijven bovenaan. Hoe val ik dan op?",
@@ -39,12 +54,11 @@
     {
       "vraag": "Maak ik een pagina voor Scheveningen of voor het hele stadsdeel?",
       "antwoord": "Begin met Scheveningen als geheel; daar zoeken mensen op. Heb je veel klanten in een specifieke buurt, zoals Duinoord of het havengebied, dan kun je die later een eigen pagina geven."
+    },
+    {
+      "vraag": "Moet ik in Ypenburg en Leidschenveen anders adverteren dan in Benoordenhout?",
+      "antwoord": "Je hoeft er niet voor te adverteren, maar je tekst mag wel verschillen. In de nieuwe wijken zoeken mensen hun eerste glazenwasser en willen ze weten hoe het werkt. In Benoordenhout gaat het eerder om zorg voor het huis."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "teksten",
-    "afstand"
   ],
   "cta_tekst": "Van Scheveningen tot Ypenburg: een klant die je vindt, beslist binnen een paar seconden of hij belt. Doe de gratis website-scan en zie meteen of je homepage snel genoeg is en wat Google mist.",
   "nabije_steden": [
@@ -73,7 +87,7 @@
     }
   ],
   "gepubliceerd": "2026-10-29",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 2,
     "reageert": 4,
@@ -90,9 +104,5 @@
     "Leidschenveen-Ypenburg": "https://www.wikidata.org/wiki/Q1614939",
     "Benoordenhout": "https://www.wikidata.org/wiki/Q4890135",
     "Laak": "https://www.wikidata.org/wiki/Q1614099"
-  },
-  "systeem_wijken": [
-    "Scheveningen",
-    "Loosduinen"
-  ]
+  }
 }

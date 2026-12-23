@@ -31,6 +31,21 @@
     "Ook Borchwerf hoort in dat rijtje, een van de grootste bedrijventerreinen van Noord-Brabant, met een tweede deel, Borchwerf II, dat samen met de gemeente Halderberge is ontwikkeld. Bedrijfspanden op één terrein laten zich bundelen tot een vaste zakelijke ronde. Zo'n ronde plan je doordeweeks, terwijl je particuliere klanten in de wijken en dorpen op hun eigen vaste dag blijven.",
     "Zakelijk en particulier liggen in Roosendaal dicht bij elkaar. Maak dat zichtbaar met een pagina voor winkels en bedrijven, naast je pagina's voor de wijken en dorpen."
   ],
+  "aanpak": [
+    {
+      "titel": "Wouw als proefpagina",
+      "tekst": "Bijna 5.000 inwoners en een eigen naam: ideaal om te zien hoe een dorpspagina werkt. Bevalt het, dan volgen Nispen, Heerle en Wouwse Plantage."
+    },
+    {
+      "titel": "Kroeven en Tolberg per blok",
+      "tekst": "In de stad delen we de wijken in zoals jij ze rijdt. Elke pagina noemt je vaste dag, zodat een nieuwe klant weet wanneer hij kan aanhaken."
+    },
+    {
+      "titel": "Winkels en Borchwerf samen",
+      "tekst": "Winkelpuien vroeg in de ochtend, bedrijfspanden daarna. Die twee passen op één zakelijke pagina, want beide klanten willen een vaste afspraak en één factuur."
+    }
+  ],
+  "kort": "In [Bergen op Zoom](/website-glazenwasser-bergen-op-zoom) is de markt net iets anders; werk je in beide steden, vergelijk ze dan even. Kosten en looptijd staan bij [prijzen](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Ik rijd vooral in de dorpen rond Roosendaal. Werkt dit daar ook?",
@@ -39,12 +54,11 @@
     {
       "vraag": "Roosendaal ligt tegen België aan. Kan ik daar ook klanten werven?",
       "antwoord": "Je website kan prima vermelden dat je ook over de grens werkt, maar je Bedrijfsprofiel draait om het werkgebied dat je instelt. Ik leg de nadruk op de Nederlandse kant waar je je rondes rijdt, en neem België mee als je daar echt klanten hebt."
+    },
+    {
+      "vraag": "Eén van de bedrijven bovenaan heeft geen website. Zegt dat iets?",
+      "antwoord": "Dat je zonder site in Maps kunt staan, maar ook dat er ruimte is. Een klant die twijfelt tussen drie namen kan bij twee doorklikken. Laat jouw site dan degene zijn waar Wouw of Kroeven gewoon bij naam staat."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "afstand",
-    "teksten"
   ],
   "cta_tekst": "Ook in Wouw en Nispen kijken klanten eerst online. Laat de gratis website-scan in een minuut doorlichten hoe jouw homepage presteert: snelheid, leesbaarheid voor Google en de belangrijkste verbeterpunten, zonder op een mail te hoeven wachten.",
   "nabije_steden": [
@@ -81,7 +95,7 @@
     }
   ],
   "gepubliceerd": "2026-10-24",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 4,
     "reageert": 2,
@@ -93,9 +107,5 @@
     "Nispen": "https://www.wikidata.org/wiki/Q670577",
     "Heerle": "https://www.wikidata.org/wiki/Q2868110",
     "Moerstraten": "https://www.wikidata.org/wiki/Q2044968"
-  },
-  "systeem_wijken": [
-    "Kroeven",
-    "Wouw"
-  ]
+  }
 }

@@ -24,7 +24,7 @@ Het SEO-plan staat in [`SEO-PLAN.md`](SEO-PLAN.md) en is leidend voor alle SEO-p
 | Kennisartikel | `/kennis/{slug}` | `/kennis/meer-reviews-glazenwasser` | **gegenereerd** uit `seo/articles/{slug}.md` |
 
 - Nieuwe pagina's zijn **zonder `.html`** (Netlify serveert `/prijzen` uit `prijzen.html`). Canonical, sitemap en interne links gebruiken ook de versie zonder `.html`.
-- Bestaande pagina's (`/front-end.html`, `/werk.html`, `/privacy.html`) houden hun huidige URL. De verwijderde AI-pagina's, `core.html` en de oude kennisartikelen hebben een redirect in `_redirects`; `/kennis` en `/kennis/` tijdelijk (302) naar de home.
+- `/front-end`, `/werk` en `/privacy` hebben sinds december 2026 ook één vorm zonder `.html`; de oude `.html`-URL's hebben een 301 in `_redirects`. De verwijderde AI-pagina's, `core.html` en de oude kennisartikelen hebben een redirect in `_redirects`; `/kennis` en `/kennis/` tijdelijk (302) naar de home.
 - Plaatsnamen worden automatisch een slug: kleine letters, geen accenten of apostrofs, spaties worden `-` (`'s-Hertogenbosch` → `s-hertogenbosch`).
 - Moet een URL ooit veranderen: zet een 301 in `_redirects`.
 

@@ -34,6 +34,21 @@
     "Aan de andere kant van het spectrum staat de Theodorushaven, aangelegd tussen 1959 en 1964, die de stad een eigen industriehaven gaf. Bedrijfspanden in dat gebied zijn zakelijk werk met vaste afspraken, een heel andere klant dan een bewoner in Noordgeest. Plan zulke klanten op vaste doordeweekse momenten, zodat ze je particuliere rondes niet in de weg zitten.",
     "Een binnenstad vol monumenten en een havengebied vol bedrijfspanden: zet ze op je site naast elkaar, elk met een eigen aanpak."
   ],
+  "aanpak": [
+    {
+      "titel": "Eerst je profiel vullen",
+      "tekst": "Geen van de bedrijven bovenaan heeft foto's in het profiel staan. Tien foto's van je bus, je materiaal en je werk rond de Grote Markt zijn dus het snelste begin."
+    },
+    {
+      "titel": "Daarna drie plekken kiezen",
+      "tekst": "Bijvoorbeeld de binnenstad, De Markiezaten en Halsteren. Drie heel verschillende soorten klanten, dus ook drie verschillende pagina's."
+    },
+    {
+      "titel": "Bedrijven bij de haven",
+      "tekst": "Voor panden rond de Theodorushaven maak ik een aparte pagina, met vaste momenten en een maandfactuur. Zo lopen zakelijk en particulier niet door elkaar."
+    }
+  ],
+  "kort": "Rijd je ook de kant van [Roosendaal](/website-glazenwasser-roosendaal) op, dan past dat op dezelfde site. Wat het kost, staat op [de prijzenpagina](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Kan Halsteren een eigen pagina krijgen, los van Bergen op Zoom?",
@@ -42,12 +57,11 @@
     {
       "vraag": "Ik werk veel in de binnenstad. Moet dat apart op mijn site?",
       "antwoord": "Dat is slim. Eigenaren van monumentale panden willen zien dat je zorgvuldig werkt voordat ze bellen. Een pagina over de binnenstad, met foto's van je eigen werk daar, geeft dat vertrouwen."
+    },
+    {
+      "vraag": "Hoeveel reviews heb ik nodig om in Bergen op Zoom op te vallen?",
+      "antwoord": "Een vast getal bestaat niet, want Google kijkt ook naar afstand en naar je profiel. Wel zie je in de meting dat de aantallen hier laag liggen: geen van de drie bovenaan komt boven de twaalf uit. Elke nieuwe review telt dus zichtbaar mee."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "eigendom",
-    "teksten"
   ],
   "cta_tekst": "Een eigenaar van een monumentaal pand in de binnenstad wil eerst zien wie er komt. Zorg dat je site dat goed laat zien: de gratis website-scan meet snelheid en vindbaarheid van je homepage en geeft je meteen de punten die het meest opleveren.",
   "nabije_steden": [
@@ -76,7 +90,7 @@
     }
   ],
   "gepubliceerd": "2026-10-24",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 0,
     "reageert": 3,
@@ -91,9 +105,5 @@
     "Meilust": "https://www.wikidata.org/wiki/Q123997523",
     "Tuinwijk": "https://www.wikidata.org/wiki/Q1882674",
     "Halsteren": "https://www.wikidata.org/wiki/Q2213267"
-  },
-  "systeem_wijken": [
-    "Halsteren",
-    "De Markiezaten"
-  ]
+  }
 }

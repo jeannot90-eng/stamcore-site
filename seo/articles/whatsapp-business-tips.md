@@ -1,7 +1,7 @@
 ---
 status: live
 title: WhatsApp Business tips voor vakmensen | Stam Core
-meta: WhatsApp Business tips voor vakmensen en servicebedrijven: snelle antwoorden, afwezigheidsbericht, je korte link op je site en appjes die klanten waarderen.
+meta: WhatsApp Business tips voor vakmensen en servicebedrijven: snelle antwoorden, afwezigheidsbericht, je korte link en appjes die klanten waarderen.
 h1: WhatsApp Business voor vakmensen: tips die tijd schelen
 zoekwoord: whatsapp business tips
 datePublished: 2026-12-07

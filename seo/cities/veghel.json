@@ -31,6 +31,21 @@
     "In het centrum zit de horeca vooral aan de Markt en in de Molenstraat. Restaurants, cafés en winkels met grote ruiten zijn klanten die elke week of twee weken schone ramen willen. Wie daar een vaste ochtendronde opbouwt, heeft een stabiele basis naast het werk bij particulieren.",
     "Sinds 2017 vormt Veghel samen met Schijndel en Sint-Oedenrode de gemeente Meierijstad, met ruim 85.000 inwoners de zevende gemeente van Noord-Brabant. Het werkgebied is dus groot, maar bewoners zoeken nog steeds op Veghel, Schijndel of Erp. Dat is goed nieuws voor een glazenwasser met een pagina per plaats."
   ],
+  "aanpak": [
+    {
+      "titel": "Wel een website hebben",
+      "tekst": "Geen van de drie bedrijven bovenaan heeft er een. Eén goede pagina over Veghel, met je prijsindicatie en je werkgebied, geeft een klant al meer houvast dan de drie profielen bovenaan."
+    },
+    {
+      "titel": "Zijtaart, Eerde en Mariaheide",
+      "tekst": "Drie dorpen met elk een eigen naam. Ze krijgen korte pagina's, met links terug naar je pagina voor Veghel zelf."
+    },
+    {
+      "titel": "De Markt en de Molenstraat",
+      "tekst": "Horeca en winkels bij elkaar zijn goed voor een vroege ronde. Op de zakelijke pagina staat hoe laat je begint en dat je achteraf factureert."
+    }
+  ],
+  "kort": "Rijd je heel Meierijstad door, dan is een plan met Schijndel en Sint-Oedenrode erbij slim. Hoeveel pagina's dat per maand worden, zie je bij [de pakketten](/prijzen).",
   "faq_stad": [
     {
       "vraag": "Bovenaan in Maps heeft niemand een website. Heb ik er dan wel een nodig?",
@@ -39,12 +54,11 @@
     {
       "vraag": "Ik werk in heel Meierijstad. Maak ik één pagina voor de gemeente?",
       "antwoord": "Liever een pagina per plaats: Veghel, Schijndel, Sint-Oedenrode, Erp en de dorpen waar je echt rijdt. Mensen zoeken veel vaker op hun eigen plaats dan op de gemeentenaam."
+    },
+    {
+      "vraag": "Waarom zou ik niet wachten tot de concurrentie ook een site heeft?",
+      "antwoord": "Omdat Google tijd nodig heeft om nieuwe pagina's op te nemen. Wie later begint, moet die tijd dan nog doorlopen. Nu bouw je rustig op, terwijl de drie bovenaan in Maps nog geen eigen site hebben."
     }
-  ],
-  "faq_pool": [
-    "prijs",
-    "teksten",
-    "eigendom"
   ],
   "cta_tekst": "Van de Markt tot Zijtaart: als je in Veghel de enige bent met een goede website, moet die ook echt werken. Doe de gratis website-scan en zie meteen hoe je homepage scoort op snelheid en vindbaarheid.",
   "nabije_steden": [
@@ -74,12 +88,8 @@
     "Zijtaart": "https://www.wikidata.org/wiki/Q2628057",
     "Mariaheide": "https://www.wikidata.org/wiki/Q1905002"
   },
-  "systeem_wijken": [
-    "Zijtaart",
-    "Eerde"
-  ],
   "gepubliceerd": "2026-10-30",
-  "gewijzigd": "2026-12-21",
+  "gewijzigd": "2026-12-23",
   "kansvarianten": {
     "plaats": 4,
     "reageert": 3,
