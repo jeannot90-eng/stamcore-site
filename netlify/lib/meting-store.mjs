@@ -1,7 +1,8 @@
 /* ===========================================================================
    Eigen bezoekmeting in Netlify Blobs, zonder cookies en zonder persoonsgegevens.
    Elke telling is een lege blob; alles staat in de sleutel:
-     dag / soort / pagina / binnenkomstpagina / bron / willekeurige code
+     dag/soort~pagina~binnenkomstpagina~bron~willekeurige code
+   Geen %-codering in sleutels: Netlify zet die zelf terug. Een % in een adres wordt daarom een !.
    Zo kunnen tellingen elkaar niet overschrijven. Geen IP-adres, geen tijdstip, geen bezoekerscode.
    Bekijken: npm run meting. Bewaartermijn: 12 maanden (wordt af en toe vanzelf opgeruimd).
 =========================================================================== */
@@ -24,7 +25,8 @@ export function maakTelling(input, userAgent = '') {
 }
 
 export function sleutel(t, nu = new Date()) {
-  return [dagNL(nu), t.soort, t.pagina, t.binnenkomst, t.bron].map(encodeURIComponent).join('/') + '/' + crypto.randomBytes(5).toString('hex');
+  const delen = [t.soort, t.pagina, t.binnenkomst, t.bron, crypto.randomBytes(5).toString('hex')];
+  return `${dagNL(nu)}/${delen.join('~').replaceAll('%', '!')}`;
 }
 
 export async function bewaar(t, { productie }) {

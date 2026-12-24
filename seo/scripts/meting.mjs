@@ -23,7 +23,8 @@ try {
   console.error('Ophalen bij Netlify lukte niet:', String(e.stderr || e.message).trim().split('\n').pop());
   process.exit(1);
 }
-const rijen = blobs.map((b) => b.key.split('/').map(decodeURIComponent))
+// Sleutel: dag/soort~pagina~binnenkomstpagina~bron~code (zie netlify/lib/meting-store.mjs)
+const rijen = blobs.map((b) => [b.key.slice(0, 10), ...b.key.slice(11).split('~')])
   .filter((k) => k.length === 6 && k[0] >= vanaf)
   .map(([dag, soort, pagina, binnenkomst, bron]) => ({ dag, soort, pagina, binnenkomst, bron }));
 
