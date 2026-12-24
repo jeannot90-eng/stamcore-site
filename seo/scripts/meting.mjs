@@ -45,4 +45,4 @@ toon('Meest bekeken pagina\'s', tel(bezoek, 'pagina'));
 toon('Waar kwamen ze vandaan (per paginaweergave)', tel(bezoek, 'bron'));
 toon('Contactmomenten', tel(contact.map((r) => ({ s: CONTACT[r.soort] })), 's'));
 toon('Contactmomenten per binnenkomstpagina', tel(contact, 'binnenkomst'));
-toon('Niet-bestaande adressen die zijn geopend', tel(rijen.filter((r) => r.soort === 'foutpagina'), 'pagina'));
+toon('Niet-bestaande adressen die zijn geopend', tel(rijen.filter((r) => r.soort === 'foutpagina').map((r) => ({ p: r.pagina.replaceAll('!', '%') })), 'p'));
