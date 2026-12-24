@@ -10,6 +10,7 @@
     "seo:overlap": "node seo/scripts/overlap.mjs",
     "seo:sitemap": "node seo/scripts/sitemap.mjs",
     "seo:index": "node seo/scripts/index-check.mjs",
+    "meting": "node seo/scripts/meting.mjs",
     "seo:aanmelden": "node seo/scripts/aanmelden.mjs",
     "seo:all": "npm run seo:build && npm run seo:check && npm run seo:sitemap",
     "generate": "npm run seo:all",

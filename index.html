@@ -962,6 +962,7 @@
       try {
         const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
         if (!res.ok) throw new Error('http ' + res.status);
+        if (window.stamcoreMeet) window.stamcoreMeet('aanvraag');
         const wrap = document.querySelector('[data-form-wrap]');
         wrap.innerHTML =
           '<div class="flex flex-col items-center justify-center py-12 text-center">' +

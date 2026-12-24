@@ -5,13 +5,13 @@ meta: SEO en Google Ads: wat doet je vindbaarheid voor je advertenties, en ander
 h1: Wat doet SEO voor je Google Ads, en andersom?
 zoekwoord: seo en google ads
 datePublished: 2026-10-29
-dateModified: 2026-10-29
+dateModified: 2026-12-24
 og: ["SEO en Google Ads", "helpt het een het ander?", "Wat je website doet voor je advertenties,", "en wat Ads je leert over je SEO."]
 gerelateerd: ["google-bedrijfsprofiel-glazenwasser", "meer-reviews-glazenwasser"]
 faq: [{"vraag": "Kom ik hoger in de gewone zoekresultaten als ik ga adverteren?", "antwoord": "Nee. Google houdt betaalde en organische resultaten strikt gescheiden. Geld uitgeven aan Google Ads heeft geen invloed op je positie in de gratis resultaten of in Maps."}, {"vraag": "Kan ik met Google Ads stoppen als mijn SEO op orde is?", "antwoord": "Dat hangt af van hoe goed je organisch al gevonden wordt op de zoektermen die klanten opleveren. Koppel Search Console aan Google Ads en bekijk het rapport betaalde en organische zoekresultaten: daar zie je per zoekterm of je al zonder advertentie verschijnt. Bouw het dan stap voor stap af in plaats van alles in één keer stil te zetten."}, {"vraag": "Waar zie ik mijn kwaliteitsscore?", "antwoord": "In Google Ads, in het overzicht van je zoekwoorden. Voeg de kolommen voor de kwaliteitsscore en de drie onderdelen toe: verwachte klikfrequentie, advertentierelevantie en ervaring op de landingspagina."}, {"vraag": "Moet ik voor elke advertentie een aparte pagina maken?", "antwoord": "Niet voor elke advertentie, wel per dienst en eventueel per plaats. Een advertentie voor zonnepanelen reinigen hoort uit te komen op een pagina over zonnepanelen reinigen, niet op je homepage. Die pagina's helpen tegelijk je SEO."}]
 bronnen: ["https://support.google.com/google-ads/answer/6167118?hl=nl (kwaliteitsscore: schaal 1 tot 10, drie onderdelen, vergelijking met adverteerders over 90 dagen, geen factor in de veiling, diagnostisch hulpmiddel)", "https://support.google.com/google-ads/answer/2404197?hl=nl (ervaring op de landingspagina: hoe relevant en nuttig de pagina is voor wie klikt; crawlers kunnen gegevens verzamelen)", "https://support.google.com/google-ads/answer/1752122?hl=nl (advertentierangschikking: bod, kwaliteit van advertenties en landingspagina, drempels, context; hogere positie tegen lagere prijs mogelijk met relevante zoekwoorden en advertenties)", "https://support.google.com/google-ads/answer/6167130?hl=nl (kwaliteit verbeteren: wat de advertentie belooft moet op de pagina staan, exacte zoekterm hoeft niet letterlijk, mobiel, laadtijd, score niet zelf optimaliseren)", "https://support.google.com/google-ads/answer/3097241?hl=nl (rapport betaalde en organische zoekresultaten: Search Console koppelen, organische data pas vanaf koppeling, alleen tekstadvertenties, betaald zoeken heeft geen invloed op organische positie)", "https://support.google.com/google-ads/answer/2404182 (locatie-items: adres, kaart en afstand in advertenties via een gekoppeld Bedrijfsprofiel)", "https://support.google.com/google-ads/answer/13450314 (Bedrijfsprofiel koppelen aan Google Ads)"]
 ---
-SEO en Google Ads beïnvloeden elkaar niet rechtstreeks: adverteren brengt je niet hoger in de gratis resultaten, en een goede positie in Google maakt je advertenties niet vanzelf goedkoper. Toch zitten ze elkaar niet los. Het werk dat je voor SEO doet, vooral snelle, duidelijke pagina's per dienst, is precies wat Google Ads beloont. En Google Ads laat je zien op welke zoektermen klanten echt klikken, zodat je weet welke pagina's je moet maken.
+SEO en Google Ads beïnvloeden elkaar niet rechtstreeks: adverteren brengt je niet hoger in de gratis resultaten, en een goede positie in Google maakt je advertenties niet vanzelf goedkoper. Toch staan ze niet los van elkaar. Het werk dat je voor SEO doet, vooral snelle, duidelijke pagina's per dienst, is precies wat Google Ads beloont. En Google Ads laat je zien op welke zoektermen klanten echt klikken, zodat je weet welke pagina's je moet maken.
 
 In dit artikel lees je waar de twee elkaar raken, wat Google er zelf over zegt en hoe je ze als glazenwasser of ander klein servicebedrijf laat samenwerken in plaats van dubbel te betalen. Onderaan staat een stappenplan.
 
@@ -20,6 +20,12 @@ In dit artikel lees je waar de twee elkaar raken, wat Google er zelf over zegt e
 Eerst het misverstand. Veel ondernemers denken dat Google wie adverteert ook organisch een duwtje geeft, of andersom. Dat klopt niet. In de helppagina's van Google Ads staat zwart op wit dat investeringen in betaald zoeken geen impact hebben op je positie in de organische zoekresultaten. De twee systemen zijn gescheiden.
 
 Wat wel klopt: Google Ads kijkt naar dezelfde pagina's die je voor SEO bouwt. Als iemand op je advertentie klikt, komt die ergens op je website terecht. Google beoordeelt die pagina, en dat oordeel weegt mee in hoe vaak en hoe hoog je advertentie verschijnt. Daar zit de verbinding.
+
+## Kunnen Google Ads en SEO elkaar tegenwerken?
+
+Nee, niet in je positie: adverteren maakt je plek in de gratis resultaten niet beter en niet slechter. Ze kunnen elkaar wel klikken afsnoepen. Sta je met een advertentie én een gratis resultaat op dezelfde zoekterm, dan klikt een deel van de mensen op de advertentie. Je betaalt dan soms voor een bezoeker die je ook gratis had gekregen.
+
+Merk je dat bij een zoekterm, bied daar dan een tijdje minder op en kijk of je totale aantal aanvragen gelijk blijft. Blijft het gelijk, dan had je die advertentie daar niet nodig. Zakt het, dan leverde hij wel iets extra's op. Hoe je ziet op welke zoektermen je dubbel staat, lees je verderop onder "Betaald en organisch naast elkaar".
 
 ## Hoe Google je advertenties beoordeelt
 

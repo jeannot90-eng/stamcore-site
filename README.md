@@ -60,3 +60,13 @@ Deploy niet zolang er nog `[[INVULLEN]]` op een pagina staat.
 - De CSS staat inline in elke pagina (tussen `<!-- css:app -->` en `<!-- /css:app -->`), zodat er geen render-blokkerend CSS-verzoek is. `assets/app.css` blijft de bron. Tailwind slaat het inline blok over bij het scannen.
 - `/templates/*`, `/data/*`, `/seo/*` en `/scripts/*` geven via `_redirects` een 404.
 - Fonts (Inter en Space Grotesk, SIL Open Font License) staan zelf-gehost in `assets/fonts/` en worden voorgeladen; geen verbinding met Google Fonts meer.
+
+## Bezoek en aanvragen meten
+
+`capture.js` telt paginaweergaven, klikken op bellen/mailen/WhatsApp en verstuurde formulieren, zonder cookies en zonder bezoekerscode. De tellingen gaan naar `/api/meting` (`netlify/functions/meting.mjs`) en staan in Netlify Blobs (store `meting`, 12 maanden). Voorbeeldversies tellen apart in `meting-test`.
+
+- Overzicht: `npm run meting` (laatste 30 dagen) of `npm run meting -- --dagen 7`.
+- Eigen bezoek niet meetellen: open één keer `https://stam-core.nl/?meten=uit` op elk eigen apparaat. Weer aan: `/?meten=aan`.
+- Verandert er iets aan wat we tellen, werk dan ook `privacy.html` bij.
+
+`404.html` is de foutpagina. Netlify toont die vanzelf bij elk adres dat niet bestaat; die bezoeken tellen als `foutpagina`.

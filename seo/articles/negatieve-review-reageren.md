@@ -1,11 +1,11 @@
 ---
 status: live
-title: Reageren op een negatieve review als vakman | Stam Core
-meta: Reageren op een negatieve review zonder het erger te maken: een vaste opbouw, wat je nooit schrijft en wanneer je een review bij Google kunt melden.
+title: Reageren op een negatieve review: voorbeelden | Stam Core
+meta: Reageren op een negatieve review? Een vaste opbouw, voorbeelden die je kunt aanpassen, wat je nooit schrijft en wanneer je een review bij Google meldt.
 h1: Reageren op een negatieve review: zo doe je dat als vakman
 zoekwoord: reageren op negatieve review
 datePublished: 2026-11-16
-dateModified: 2026-11-16
+dateModified: 2026-12-24
 og: ["Reageren op een", "negatieve review", "Rustig, kort en met een oplossing,", "zonder het erger te maken."]
 gerelateerd: ["meer-reviews-glazenwasser", "google-bedrijfsprofiel-glazenwasser"]
 faq: [{"vraag": "Moet ik op elke negatieve review reageren?", "antwoord": "Op een echte klacht wel. Nieuwe klanten lezen je reactie mee en zien hoe je met problemen omgaat. Een review zonder tekst of met alleen een lage score kun je kort beantwoorden met een uitnodiging om contact op te nemen."}, {"vraag": "Kan ik een negatieve review laten verwijderen?", "antwoord": "Alleen als hij tegen het beleid van Google ingaat, bijvoorbeeld omdat het geen echte ervaring is, het spam is of er grof taalgebruik in staat. Dan meld je hem via je Bedrijfsprofiel. Een eerlijke maar negatieve review blijft staan, ook als je het er niet mee eens bent."}, {"vraag": "Mag ik de klant vragen de review aan te passen?", "antwoord": "Je mag het probleem oplossen en de klant laten weten dat het is opgelost. Een aangepaste review mag nooit een voorwaarde zijn voor een oplossing of een vergoeding. Belonen voor het aanpassen of verwijderen van een review verbiedt Google."}, {"vraag": "Wat als de review van iemand is die nooit klant was?", "antwoord": "Zoek eerst in je planning en administratie of je de naam of het adres kunt vinden. Vind je niets, schrijf dan kort en rustig dat je de klus niet kunt terugvinden en vraag om contact. Meld de review daarna bij Google als je denkt dat hij niet over een echte ervaring gaat."}]
@@ -56,6 +56,22 @@ Leg het dan rustig uit, zonder de klant ongelijk te geven op een toon die schuur
 "Vervelend dat de ramen er na de bui weer minder mooi uitzagen. Regen vlak na een beurt kan helaas strepen geven, daar kunnen we op de dag zelf weinig aan doen. Wil je dat ik er bij de volgende ronde extra naar kijk? Laat het me weten. Groet, Mark"
 
 Je laat zien wat er gebeurde, je biedt iets aan en je blijft vriendelijk. Een lezer begrijpt het verhaal meestal prima.
+
+## Voorbeelden van reacties op een negatieve review
+
+Hierboven staan al twee voorbeelden: een over vergeten ramen en een over regen na een beurt. Hier zijn er nog drie. Pas de woorden aan, zodat het klinkt zoals jij praat.
+
+**Je kwam te laat:**
+
+"Bedankt voor je bericht. Je hebt gelijk, we waren later dan afgesproken en dat hadden we moeten laten weten. Bel of app me even, dan maak ik het graag in orde. Groet, [naam]"
+
+**Een lage score zonder tekst:**
+
+"Jammer om te zien dat je niet tevreden bent. Ik hoor graag wat er beter kon. Wil je me bellen of appen? Groet, [naam]"
+
+**Je kunt de klus niet terugvinden:**
+
+"Bedankt voor je bericht. Ik kan deze klus niet terugvinden in mijn planning. Neem je even contact met me op, dan zoek ik het uit. Groet, [naam]"
 
 ## Wat je nooit schrijft
 

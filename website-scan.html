@@ -844,6 +844,7 @@
     try {
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
       if (!res.ok) throw new Error();
+      if (window.stamcoreMeet) window.stamcoreMeet('scan-aanvraag');
       cForm.classList.add('hidden');
       $('[data-contact-done]').classList.remove('hidden');
     } catch {
