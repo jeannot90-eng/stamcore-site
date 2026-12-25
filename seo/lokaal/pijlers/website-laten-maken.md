@@ -2,7 +2,7 @@
 title: Website laten maken voor je bedrijf | Stam Core
 meta: Website laten maken die klanten oplevert: snel op mobiel, klaar voor Google en van jou. Vaste prijs van {website_eenmalig} eenmalig, {btw}.
 h1: Een website laten maken die je klanten oplevert
-intro: ["Een website is voor de meeste ondernemers de plek waar een klant beslist: bellen of doorklikken naar de volgende. Ik bouw sites die die keuze makkelijk maken, voor een vaste prijs, en die daarna gewoon van jou zijn.", "Geen bureau met accountmanagers, maar één ondernemer die je website bouwt, onderhoudt en uitlegt."]
+intro: ["Een website is voor de meeste ondernemers de plek waar een klant beslist: bellen of doorklikken naar de volgende. Ik bouw sites die die keuze makkelijk maken, voor een vaste prijs, en die daarna gewoon van jou zijn.", "Je hebt te maken met één ondernemer, die je website bouwt, onderhoudt en uitlegt."]
 faq: [{"vraag": "Hoe lang duurt het voordat mijn website live staat?", "antwoord": "Dat hangt vooral af van hoe snel we teksten en foto's rond hebben. Na het eerste gesprek krijg je een planning, zodat je weet waar je aan toe bent."}, {"vraag": "Kan ik later uitbreiden met lokale SEO?", "antwoord": "Ja. Je kunt met pakket Start beginnen en later overstappen naar Groei of Top. De website blijft hetzelfde; er komen dan pagina's per dienst en plaats bij."}]
 ---
 ## Wat een goede website voor een ondernemer doet
@@ -11,12 +11,12 @@ Een bezoeker op je site heeft één vraag: kan dit bedrijf mij helpen, en hoe be
 
 Dat klinkt vanzelfsprekend, maar veel sites doen het anders. Ze openen met een slider vol algemene foto's, verstoppen het telefoonnummer onderaan en noemen nergens in welke plaatsen het bedrijf werkt. Een bezoeker die op zijn telefoon kijkt, haakt dan af en klikt terug naar Google.
 
-Een goede website is daarom geen visitekaartje, maar een verkoper die dag en nacht werkt. Hij laat je werk zien, beantwoordt de vragen die je anders aan de telefoon krijgt en maakt het makkelijk om de volgende stap te zetten.
+Een goede website werkt daarom dag en nacht voor je. Hij laat je werk zien, beantwoordt de vragen die je anders aan de telefoon krijgt en maakt het makkelijk om de volgende stap te zetten.
 
 ## Zo bouw ik je website
 
 1. **Een gesprek over je bedrijf.** Wat doe je, wie zijn je beste klanten, waar werk je en wat vragen mensen je steeds? Daar begint de site.
-2. **Teksten in jouw taal.** Ik schrijf de teksten op basis van dat gesprek. Jij leest ze na en past aan wat niet klopt. Geen bureautaal, maar zinnen die je klant begrijpt.
+2. **Teksten in jouw taal.** Ik schrijf de teksten op basis van dat gesprek. Jij leest ze na en past aan wat niet klopt. In gewone zinnen die je klant begrijpt.
 3. **Ontwerp rond je klant.** De opbouw volgt de vragen van een bezoeker. De knop om te bellen, te appen of een aanvraag te doen staat op elke pagina.
 4. **Snel en licht gebouwd.** Geen zware pagebuilder of stapels plugins. De site laadt vlot, ook op een telefoon met matig bereik.
 5. **Klaar voor Google.** Titels, beschrijvingen, koppen en structuur kloppen vanaf de start. Je Google Bedrijfsprofiel wordt ingericht en aan de site gekoppeld.

@@ -17,13 +17,13 @@ Een website is traag op mobiel door een handvol vaste oorzaken: foto's die veel 
 
 Wie een glazenwasser zoekt, pakt bijna altijd zijn telefoon. Even zoeken op de bank of in de pauze, twee of drie bedrijven openen, en kijken wie er betrouwbaar uitziet. Laadt jouw pagina dan langzaam, of springt de tekst heen en weer terwijl iemand op je telefoonnummer wil tikken, dan is de kans groot dat hij terug gaat naar de zoekresultaten en de volgende probeert.
 
-Ook voor Google telt de mobiele versie. Google gebruikt de mobiele versie van je site om je pagina's op te nemen en te rangschikken. De snelheid en stabiliteit van een pagina, samengevat in de zogenoemde Core Web Vitals, worden volgens Google gebruikt in de rankingsystemen. Google zegt er wel duidelijk bij dat relevantie voorgaat: een trage pagina die precies antwoord geeft, kan nog steeds bovenaan staan. Snelheid is dus geen wondermiddel, maar wel iets wat je bezoekers vasthoudt die je al vinden.
+Ook voor Google telt de mobiele versie. Google gebruikt de mobiele versie van je site om je pagina's op te nemen en te rangschikken. De snelheid en stabiliteit van een pagina, samengevat in de zogenoemde Core Web Vitals, worden volgens Google gebruikt in de rankingsystemen. Google zegt er wel duidelijk bij dat relevantie voorgaat: een trage pagina die precies antwoord geeft, kan nog steeds bovenaan staan. Van snelheid alleen kom je dus niet bovenaan. Het houdt wel de bezoekers vast die je al vinden.
 
 ## Waarom is mijn website traag op mobiel en op de laptop niet?
 
 Dat verschil is normaal. Een laptop heeft een snellere processor en hangt meestal aan wifi of een kabel. Een telefoon moet dezelfde pagina verwerken met minder rekenkracht, vaak via 4G of 5G met wisselend bereik. Zware onderdelen die op de laptop niet opvallen, gaan op de telefoon ineens seconden kosten.
 
-Google PageSpeed Insights, de bekendste snelheidsmeter, rekent daar ook mee. De mobiele meting simuleert een middenklasse telefoon op een mobiel netwerk, de desktopmeting een computer met een vaste verbinding. Daarom valt de mobiele score bijna altijd lager uit. Dat is geen fout in de meting, maar precies de situatie waarin je klant je site bekijkt.
+Google PageSpeed Insights, de bekendste snelheidsmeter, rekent daar ook mee. De mobiele meting simuleert een middenklasse telefoon op een mobiel netwerk, de desktopmeting een computer met een vaste verbinding. Daarom valt de mobiele score bijna altijd lager uit. Die meting klopt gewoon: zo bekijkt je klant je site ook.
 
 ## De zes meest voorkomende oorzaken
 

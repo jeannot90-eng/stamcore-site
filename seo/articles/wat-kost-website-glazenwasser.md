@@ -33,7 +33,7 @@ Ontwerp, opbouw van de pagina's, teksten, foto's en het instellen van je formuli
 
 ### Je eigen tijd
 
-Dit staat op geen enkele offerte, maar het telt wel. Teksten schrijven, foto's uitzoeken, een websitebouwer leren kennen, later dingen aanpassen. Een avond aan je site is een avond die niet naar je ronde, je administratie of je gezin gaat.
+Dit zie je nooit op een offerte terug. Toch telt het mee. Teksten schrijven, foto's uitzoeken, een websitebouwer leren kennen, later dingen aanpassen. Een avond aan je site is een avond die niet naar je ronde, je administratie of je gezin gaat.
 
 ## Wat kost een website voor een glazenwasser per route?
 

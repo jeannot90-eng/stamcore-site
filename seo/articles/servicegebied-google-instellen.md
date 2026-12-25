@@ -20,7 +20,7 @@ Een servicegebied is het gebied waar je bij klanten langsgaat. Dat geldt voor ee
 Google maakt daarom onderscheid tussen twee soorten bedrijven:
 
 - **Bedrijven met een vestiging waar klanten langskomen**, zoals een kapper, een bakker of een garage. Die tonen hun adres.
-- **Servicegebiedbedrijven**, die naar de klant toe gaan. Die tonen geen adres, maar een gebied.
+- **Servicegebiedbedrijven**, die naar de klant toe gaan. Bij hen staat er een gebied in plaats van een adres.
 
 Er is ook een mengvorm. Heb je een werkplaats of showroom waar klanten terechtkunnen, dan laat je je adres staan en stel je daarnaast een servicegebied in. Werk je vanuit huis en komt er nooit een klant over de vloer, dan ben je een servicegebiedbedrijf en hoeft je huisadres niet op internet.
 

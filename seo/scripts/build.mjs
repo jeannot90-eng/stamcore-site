@@ -66,10 +66,10 @@ const breadcrumb = (items) => ({
   itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
 });
 const faqPage = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.vraag, acceptedAnswer: { '@type': 'Answer', text: f.antwoord } })) });
-const faqItemHtml = (f) => `<div class="reveal rounded-2xl border border-white/5 bg-slate-900/40 p-6">
-        <h3 class="font-display text-lg font-semibold text-white">${esc(f.vraag)}</h3>
-        <p class="mt-2 text-slate-400">${esc(f.antwoord)}</p>
-      </div>`;
+const faqItemHtml = (f) => `<details>
+        <summary><h3>${esc(f.vraag)}</h3></summary>
+        <p>${esc(f.antwoord)}</p>
+      </details>`;
 const resolvePool = (niche, refs) => refs.map((r) => {
   const key = typeof r === 'string' ? r : r.ref;
   const f = niche.faq_pool[key];
@@ -168,7 +168,9 @@ const appCss = read('assets/app.css').trim();
 const inlineCss = (src) => src
   .replace(CSS_LINK, '<!-- css:app --><!-- /css:app -->')
   .replace(/<!-- css:app -->[\s\S]*?<!-- \/css:app -->/, () => `<!-- css:app --><style>${appCss}</style><!-- /css:app -->`);
-const finish = (html) => inlineCss(fillPartials(html));
+/** Lichte secties wisselen vanzelf af: wit, lichtgrijs, wit. De donkere .hero en secties met data-vast tellen niet mee. */
+const wissel = (src) => { let n = 0; return src.replace(/(<(?:section|div)\b[^>]*\bclass="deel)( grijs)?(?=[" ])([^>]*>)/g, (m, a, g, c) => (/\sdata-vast\b/.test(m) ? m : `${a}${n++ % 2 ? ' grijs' : ''}${c}`)); };
+const finish = (html) => wissel(inlineCss(fillPartials(html)));
 
 const cityTpl = read('seo/templates/city.html');
 /** Alinea's met inline opmaak en links ([tekst](/url)). */
@@ -260,9 +262,9 @@ function buildCity({ c, niche, info, scan, voorbeeld, kansen }, isPreview) {
     andereStedenHtml: andere.length
       ? `<p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Ook bekeken</p>
     <ul class="mt-5 flex flex-wrap justify-center gap-3">
-      ${andere.map((r, i) => `<li><a href="${r.info.url}" class="${pillCls}">${esc(anker(niche, r.c.stad, ankerBasis + i))}</a></li>`).join('\n      ')}
+      ${andere.map((r, i) => `<li><a href="${r.info.url}" class="link">${esc(anker(niche, r.c.stad, ankerBasis + i))}</a></li>`).join('\n      ')}
     </ul>`
-      : `<p class="text-slate-400">Meer steden volgen. Intussen staat de hele aanpak op <a href="${niche.pijlerUrl}" class="font-semibold text-electric-400 transition hover:text-white">${esc(niche.pijlerTitel.toLowerCase())}</a>.</p>`,
+      : `<p class="text-slate-400">Meer steden volgen. Intussen staat de hele aanpak op <a href="${niche.pijlerUrl}" class="link">${esc(niche.pijlerTitel.toLowerCase())}</a>.</p>`,
   }));
 }
 
@@ -296,12 +298,12 @@ function mdInline(s) {
   const stukken = [];
   const bewaar = (html) => `\u0000${stukken.push(html) - 1}\u0000`;
   const opmaak = (t) => esc(t)
-    .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white">$1</strong>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*\w])\*(?=\S)([^*]*?\S)\*(?![*\w])/g, '$1<em>$2</em>')
     .replace(/(^|[^\w])_(?=\S)([^_]*?\S)_(?!\w)/g, '$1<em>$2</em>');
   const tekst = String(s)
-    .replace(/`([^`]+)`/g, (_, c) => bewaar(`<code class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.9em] text-slate-100">${esc(c)}</code>`))
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, url) => bewaar(`<a href="${esc(url)}" class="font-semibold text-electric-400 underline-offset-4 hover:underline">${opmaak(t)}</a>`));
+    .replace(/`([^`]+)`/g, (_, c) => bewaar(`<code>${esc(c)}</code>`))
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, url) => bewaar(`<a href="${esc(url)}" class="link">${opmaak(t)}</a>`));
   const herstel = (h) => h.replace(/\u0000(\d+)\u0000/g, (_, i) => herstel(stukken[i]));
   return herstel(opmaak(tekst));
 }
@@ -317,18 +319,18 @@ function tabelCellen(rij) {
 }
 const tabelStart = (kop, scheiding) => kop.includes('|') && scheiding.includes('|') && TABEL_SCHEIDING.test(scheiding)
   && tabelCellen(kop).length === tabelCellen(scheiding).length;
-const UITLIJNING = { links: 'text-left', midden: 'text-center', rechts: 'text-right' };
+const UITLIJNING = { links: '', midden: ' class="midden"', rechts: ' class="rechts"' };
 function tabel(rijen) {
   const kop = tabelCellen(rijen[0]);
   const lijn = tabelCellen(rijen[1]).map((c) => UITLIJNING[c.startsWith(':') && c.endsWith(':') ? 'midden' : c.endsWith(':') ? 'rechts' : 'links']);
-  const cel = (tag, c, i, kleur) => `<${tag}${tag === 'th' ? ' scope="col"' : ''} class="px-4 py-3 ${lijn[i]} ${kleur}">${mdInline(c)}</${tag}>`;
+  const cel = (tag, c, i) => `<${tag}${tag === 'th' ? ' scope="col"' : ''}${lijn[i]}>${mdInline(c)}</${tag}>`;
   const rows = rijen.slice(2).map((r) => {
     const c = tabelCellen(r);
-    return `<tr class="border-t border-white/5">${kop.map((_, i) => cel('td', c[i] ?? '', i, 'text-slate-200')).join('')}</tr>`;
+    return `<tr>${kop.map((_, i) => cel('td', c[i] ?? '', i)).join('')}</tr>`;
   });
-  return `<div class="overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/60" tabindex="0" role="region" aria-label="Tabel">
-        <table class="w-full ${kop.length >= 3 ? 'min-w-[560px] ' : ''}text-base">
-          <thead class="bg-white/5"><tr>${kop.map((c, i) => cel('th', c, i, 'font-display font-semibold text-white')).join('')}</tr></thead>
+  return `<div class="tabel${kop.length >= 3 ? ' breed' : ''}" tabindex="0" role="region" aria-label="Tabel">
+        <table>
+          <thead><tr>${kop.map((c, i) => cel('th', c, i)).join('')}</tr></thead>
           <tbody>${rows.join('')}</tbody>
         </table>
       </div>`;
@@ -350,18 +352,18 @@ function markdown(md) {
     const h = lines[0].match(/^(#{2,3})\s+(.*)$/);
     if (h && lines.length === 1) {
       out.push(h[1] === '##'
-        ? `<h2 class="pt-6 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">${mdInline(h[2])}</h2>`
-        : `<h3 class="pt-2 font-display text-xl font-semibold text-white">${mdInline(h[2])}</h3>`);
+        ? `<h2>${mdInline(h[2])}</h2>`
+        : `<h3>${mdInline(h[2])}</h3>`);
       return;
     }
     if (lines.every((l) => /^\s*([-*]|\d+\.)\s+/.test(l))) {
       const tag = /^\s*\d+\./.test(lines[0]) ? 'ol' : 'ul';
-      out.push(tag === 'ol' ? '<ol class="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-electric-400">' : '<ul class="space-y-2">');
+      out.push(tag === 'ol' ? '<ol>' : '<ul class="vink">');
       for (const l of lines) {
         const txt = l.replace(/^\s*([-*]|\d+\.)\s+/, '');
         const box = txt.match(/^\[( |x)\]\s+(.*)$/);
         out.push(tag === 'ol' ? `<li>${mdInline(txt)}</li>`
-          : `<li class="flex gap-3"><span class="text-emerald-400">${box ? '&#9744;' : '&check;'}</span><span>${mdInline(box ? box[2] : txt)}</span></li>`);
+          : `<li${box ? ' class="leeg"' : ''}>${mdInline(box ? box[2] : txt)}</li>`);
       }
       out.push(`</${tag}>`);
       return;
@@ -402,19 +404,16 @@ function buildArticle(a, isPreview) {
     pijlerUrl: glazen.pijlerUrl, pijlerTitel: glazen.pijlerTitel, seoPijlerUrl: glazen.seoPijlerUrl, seoPijlerTitel: glazen.seoPijlerTitel,
     auteur: config.bedrijf.eigenaar, datumRegel: datumRegel(a),
     bodyHtml: markdown(a.body),
-    faqHtml: faq.length ? `<section class="relative py-16">
-  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
-  <div class="mx-auto max-w-3xl px-6">
-    <h2 class="font-display text-3xl font-bold tracking-tight text-white">Veelgestelde vragen</h2>
-    <div class="mt-8 space-y-4">
+    faqHtml: faq.length ? `<section class="deel">
+  <div class="w leeskolom">
+    <h2>Veelgestelde vragen</h2>
+    <div class="vragen" style="margin-top:2rem">
       ${faq.map(faqItemHtml).join('\n      ')}
     </div>
   </div>
 </section>` : '',
-    gerelateerdHtml: rel.length ? `<div class="mt-10">
-      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Lees ook</p>
-      <ul class="mt-4 space-y-2">${rel.map((r) => `<li><a href="${r.url}" class="font-semibold text-electric-400 transition hover:text-white">${esc(r.h1)} &rarr;</a></li>`).join('')}</ul>
-    </div>` : '',
+    gerelateerdHtml: rel.length ? `<h3 style="margin-top:3rem">Lees ook</h3>
+      <ul style="display:grid;gap:.75rem;margin-top:1rem">${rel.map((r) => `<li><a href="${r.url}" class="link">${esc(r.h1)}</a></li>`).join('')}</ul>` : '',
   }));
 }
 for (const a of liveArticles) { write(a.file, buildArticle(a, false)); console.log(`✓ ${a.url}`); }
@@ -439,12 +438,12 @@ if (liveArticles.length) {
     scanUrl: '/website-scan?bron=kennis',
     pijlerUrl: glazen.pijlerUrl, pijlerTitel: glazen.pijlerTitel, seoPijlerUrl: glazen.seoPijlerUrl, seoPijlerTitel: glazen.seoPijlerTitel,
     jsonld: jsonldStr(jsonld),
-    artikelenHtml: lijst.map((a) => `<a href="${a.url}" class="reveal block rounded-2xl border border-white/5 bg-slate-900/40 p-6 transition hover:border-electric-500/40">
-      <p class="text-xs text-slate-500"><time datetime="${a.datePublished}">${datumLeesbaar(a.datePublished)}</time></p>
-      <h2 class="mt-2 font-display text-xl font-bold text-white">${esc(a.h1)}</h2>
-      <p class="mt-2 text-slate-400">${esc(a.meta)}</p>
-      <span class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-electric-400">Lees het artikel &rarr;</span>
-    </a>`).join('\n    '),
+    artikelenHtml: lijst.map((a) => `<div>
+      <p class="klein"><time datetime="${a.datePublished}">${datumLeesbaar(a.datePublished)}</time></p>
+      <h2>${esc(a.h1)}</h2>
+      <p>${esc(a.meta)}</p>
+      <p style="margin-top:.75rem"><a href="${a.url}" class="link" aria-label="Lees het artikel: ${esc(a.h1)}">Lees het artikel</a></p>
+    </div>`).join('\n    '),
   })));
   console.log('✓ /kennis/');
 }
@@ -452,13 +451,14 @@ if (liveArticles.length) {
 
 const kennisList = (niche) => liveArticles.length ? `
 <!-- ================= KENNIS (gegenereerd) ================= -->
-<section id="kennis" class="relative py-20 sm:py-24">
-  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
-  <div class="mx-auto max-w-3xl px-6">
-    <span class="reveal text-sm font-semibold uppercase tracking-[0.18em] text-electric-400">Kennis</span>
-    <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Kennis voor ${esc(niche.meervoud)}</h2>
-    <ul class="reveal mt-8 space-y-3">
-${liveArticles.map((a) => `      <li><a href="${a.url}" class="flex items-center justify-between gap-4 rounded-xl border border-white/5 bg-slate-900/40 px-5 py-4 text-slate-200 transition hover:border-electric-500/40 hover:text-white"><span>${esc(a.h1)}</span><span class="text-electric-400">&rarr;</span></a></li>`).join('\n')}
+<section id="kennis" class="deel">
+  <div class="w scheef">
+    <div class="kop">
+      <p class="label">Kennis</p>
+      <h2>Kennis voor ${esc(niche.meervoud)}</h2>
+    </div>
+    <ul class="rijen">
+${liveArticles.map((a) => `      <li><a href="${a.url}" class="link">${esc(a.h1)}</a></li>`).join('\n')}
     </ul>
   </div>
 </section>
@@ -496,69 +496,68 @@ for (const niche of Object.values(niches)) {
 if (L) {
   const lokaalTpl = read('seo/templates/lokaal.html');
   const paras = (arr) => asParagraphs(arr).map((t) => `<p>${mdInline(fillTokens(t))}</p>`).join('\n        ');
-  const kop = (label, h2) => `<span class="reveal text-sm font-semibold uppercase tracking-[0.18em] text-electric-400">${esc(label)}</span>
-    <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">${esc(h2)}</h2>`;
-  const sectie = (inner, { uniek = false, breed = false, id = '' } = {}) => `${uniek ? '<!-- uniek -->\n' : ''}<section${id ? ` id="${id}"` : ''} class="relative py-20 sm:py-24">
-  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
-  <div class="mx-auto ${breed ? 'max-w-7xl' : 'max-w-3xl'} px-6">
+  const kop = (label, h2) => `<div class="kop">
+      <p class="label">${esc(label)}</p>
+      <h2>${esc(h2)}</h2>
+    </div>`;
+  /** Kop links, de rest rechts. `inner` is een kop() met precies één blok erachter. */
+  const sectie = (inner, { uniek = false, id = '' } = {}) => `${uniek ? '<!-- uniek -->\n' : ''}<section${id ? ` id="${id}"` : ''} class="deel">
+  <div class="w scheef">
     ${inner}
   </div>
 </section>${uniek ? '\n<!-- /uniek -->' : ''}`;
-  const knoppen = (scanUrl, wa) => `<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <a href="${scanUrl}" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-electric-700 px-7 py-4 text-base font-semibold text-white shadow-lg shadow-electric-500/25 transition hover:bg-electric-600 sm:w-auto">Doe de gratis website-scan</a>
-        <a href="${wa}" target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-7 py-4 text-base font-semibold text-white transition hover:bg-white/10 sm:w-auto">App via WhatsApp</a>
+  const knoppen = (scanUrl, wa) => `<div class="knoppen">
+        <a href="${scanUrl}" class="knop">Doe de gratis website-scan</a>
+        <a href="${wa}" target="_blank" rel="noopener" class="knop open">App via WhatsApp</a>
       </div>`;
-  const hero = ({ crumbs, h1, intro, scanUrl, wa }) => `<section class="glow-grid relative overflow-hidden pt-40 pb-16 sm:pt-48 sm:pb-20">
-  <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent,#020617)]"></div>
-  <div class="mx-auto max-w-7xl px-6">
+  const hero = ({ crumbs, h1, intro, scanUrl, wa }) => `<section class="hero">
+  <div class="w">
     <!-- uniek -->
-    <nav aria-label="Broodkruimel" class="text-center text-sm text-slate-400">
-      ${crumbs.map(([n, u]) => (u ? `<a href="${u}" class="transition hover:text-white">${esc(n)}</a>` : `<span class="text-slate-300">${esc(n)}</span>`)).join(' <span class="px-1 text-slate-600">/</span> ')}
+    <nav aria-label="Broodkruimel" class="kruimel">
+      ${crumbs.map(([n, u]) => (u ? `<a href="${u}">${esc(n)}</a>` : esc(n))).join(' <span>/</span> ')}
     </nav>
-    <div class="mx-auto mt-6 max-w-4xl text-center">
-      <h1 class="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl">${esc(h1)}</h1>
-      <div class="mx-auto mt-7 max-w-2xl space-y-4 text-left text-lg leading-relaxed text-slate-300 sm:text-center">
+    <h1>${esc(h1)}</h1>
+    <div class="intro">
         ${paras(intro)}
-      </div>
-      <!-- /uniek -->
-      ${knoppen(scanUrl, wa)}
     </div>
+    <!-- /uniek -->
+    ${knoppen(scanUrl, wa)}
   </div>
 </section>`;
+  const rijen = (items, tag = 'ul') => `<${tag} class="rijen">
+      ${items.join('\n      ')}
+    </${tag}>`;
   const krijgHtml = (x) => sectie(`${kop(x.kort, fillTokens(x.krijg_titel))}
-    <ul class="mt-10 grid gap-5 sm:grid-cols-2">
-      ${x.krijg.map((k) => `<li class="reveal rounded-3xl border border-white/5 card-sheen p-7">
-        <h3 class="font-display text-lg font-bold text-white">${esc(k.titel)}</h3>
-        <p class="mt-3 text-slate-400">${esc(fillTokens(k.tekst))}</p>
-      </li>`).join('\n      ')}
-    </ul>`, { breed: false });
+    ${rijen(x.krijg.map((k) => `<li>
+        <h3>${esc(k.titel)}</h3>
+        <p>${esc(fillTokens(k.tekst))}</p>
+      </li>`))}`);
   const casesLive = L.cases.filter((c) => c.status === 'mag');
   const casesHtml = `<!-- branche-ok -->
 ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
-    <div class="mt-10 grid gap-5 sm:grid-cols-2">
-      ${casesLive.map((c) => `<div class="reveal rounded-3xl border border-white/5 bg-slate-900/40 p-7">
-        <h3 class="font-display text-lg font-bold text-white">${esc(c.naam)}</h3>
-        <p class="mt-3 text-slate-400">${esc(c.tekst)}</p>
-        <a href="${c.url}" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-electric-400 transition hover:gap-2 hover:text-white">Bekijk de case &rarr;</a>
-      </div>`).join('\n      ')}
-    </div>
-    <p class="reveal mt-8 text-slate-400">Benieuwd wat klanten over Stam Core zeggen? <a href="${L.bedrijfsprofiel}" target="_blank" rel="noopener" class="font-semibold text-electric-400 transition hover:text-white">Lees de reviews op Google</a>.</p>`)}
+    <div>
+    ${rijen(casesLive.map((c) => `<li>
+        <h3>${esc(c.naam)}</h3>
+        <p>${esc(c.tekst)}</p>
+        <p><a href="${c.url}" class="link" aria-label="Bekijk de case: ${esc(c.naam)}">Bekijk de case</a></p>
+      </li>`))}
+    <p style="margin-top:1rem">Benieuwd wat klanten over Stam Core zeggen? <a href="${L.bedrijfsprofiel}" target="_blank" rel="noopener" class="link">Lees de reviews op Google</a>.</p>
+    </div>`)}
 <!-- /branche-ok -->`;
   const prijzenHtml = (x) => (x.vereist_prijs && config.prijzen[x.vereist_prijs] == null
     ? sectie(`${kop('Kosten', 'Wat het kost')}
-    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+    <div>
       <p>Het beheer spreken we per opdracht af, afhankelijk van je werkgebied en het aantal campagnes. Het advertentiebudget betaal je apart en rechtstreeks aan Google.</p>
-      <p>Heb je nog geen website, of past je site niet bij je advertenties? Bekijk dan de <a href="/prijzen" class="font-semibold text-electric-400 transition hover:text-white">pakketten en prijzen</a> voor een website.</p>
+      <p>Heb je nog geen website, of past je site niet bij je advertenties? Bekijk dan de <a href="/prijzen" class="link">pakketten en prijzen</a> voor een website.</p>
     </div>`)
-    : `<section class="relative py-20 sm:py-24">
-  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
-  <div class="mx-auto max-w-5xl px-6">
+    : `<section class="deel">
+  <div class="w">
     ${kop('Prijzen', 'Wat het kost')}
     <!-- partial:pakketcompact --><!-- /partial:pakketcompact -->
   </div>
 </section>`);
   const faqHtml = (plaatsFaq, pool) => sectie(`${kop('Vragen', 'Veelgestelde vragen')}
-    <div class="mt-10 space-y-4">
+    <div class="vragen">
       <!-- uniek -->
       ${plaatsFaq.map(faqItemHtml).join('\n      ')}
       <!-- /uniek -->
@@ -566,39 +565,34 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
     </div>`);
   // Plaatsspecifiek: werkwijze, voorbeelden per soort bedrijf en de concurrentie in Google (eigen meting, zie bronnen).
   const aanpakHtml = (p, d) => sectie(`${kop('Werkwijze', d.aanpak_titel)}
-    <ol class="mt-10 grid gap-5">
-      ${d.aanpak.map((k, i) => `<li class="reveal rounded-3xl border border-white/5 card-sheen p-7">
-        <h3 class="font-display text-lg font-bold text-white">${i + 1}. ${esc(k.titel)}</h3>
-        <p class="mt-3 text-slate-400">${mdInline(fillTokens(k.tekst))}</p>
-      </li>`).join('\n      ')}
-    </ol>`, { uniek: true });
+    ${rijen(d.aanpak.map((k, i) => `<li>
+        <h3>${i + 1}. ${esc(k.titel)}</h3>
+        <p>${mdInline(fillTokens(k.tekst))}</p>
+      </li>`), 'ol')}`, { uniek: true });
   const voorbeeldenHtml = (d) => sectie(`${kop('Voorbeelden', d.voorbeelden_titel)}
-    <ul class="mt-10 grid gap-5 sm:grid-cols-2">
-      ${d.voorbeelden.map((k) => `<li class="reveal rounded-3xl border border-white/5 bg-slate-900/40 p-7">
-        <h3 class="font-display text-lg font-bold text-white">${esc(k.titel)}</h3>
-        <p class="mt-3 text-slate-400">${mdInline(fillTokens(k.tekst))}</p>
-      </li>`).join('\n      ')}
-    </ul>`, { uniek: true });
+    ${rijen(d.voorbeelden.map((k) => `<li>
+        <h3>${esc(k.titel)}</h3>
+        <p>${mdInline(fillTokens(k.tekst))}</p>
+      </li>`))}`, { uniek: true });
   const zoekHtml = (d) => sectie(`${kop('Concurrentie', d.zoek_titel)}
-    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+    <div>
         ${paras(d.zoek)}
         <p>${mdInline(fillTokens(d.kort))}</p>
     </div>`, { uniek: true });
   const faqFill = (arr) => (arr || []).map((f) => ({ vraag: fillTokens(f.vraag), antwoord: fillTokens(f.antwoord) }));
-  const ctaHtml = (titel, tekst, scanUrl, wa) => `<section class="relative py-20">
-  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
-  <div class="mx-auto max-w-4xl px-6">
-    <div class="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-slate-900/60 to-slate-950 p-10 text-center sm:p-14">
-      <!-- uniek -->
-      <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">${esc(titel)}</h2>
-      <p class="mx-auto mt-4 max-w-xl text-lg text-slate-300">${esc(fillTokens(tekst))}</p>
+  const ctaHtml = (titel, tekst, scanUrl, wa) => `<section class="deel">
+  <div class="w scheef">
+    <!-- uniek -->
+    <h2>${esc(titel)}</h2>
+    <div>
+      <p class="groot">${esc(fillTokens(tekst))}</p>
       <!-- /uniek -->
       ${knoppen(scanUrl, wa)}
-      <p class="mt-6 text-sm text-slate-400">Of bel <a href="tel:${config.bedrijf.telefoonIntl}" class="font-semibold text-electric-400 transition hover:text-white">${esc(config.bedrijf.telefoon)}</a>. Langskomen kan op ${esc(config.bedrijf.straat)} in ${esc(config.bedrijf.plaats)}, op afspraak.</p>
+      <p>Of bel <a href="tel:${config.bedrijf.telefoonIntl}" class="link">${esc(config.bedrijf.telefoon)}</a>. Langskomen kan op ${esc(config.bedrijf.straat)} in ${esc(config.bedrijf.plaats)}, op afspraak.</p>
     </div>
   </div>
 </section>`;
-  const pill = (href, label) => `<li><a href="${href}" class="${pillCls}">${esc(label)}</a></li>`;
+  const linkItem = (href, label) => `<li><a href="${href}" class="link">${esc(label)}</a></li>`;
   const livePaginas = L.paginas.filter((p) => p.status === 'live');
   const lokaalPage = ({ title, meta, canonical, jsonld, mainHtml, preview = false }) => finish(render(lokaalTpl, {
     ...sharedVars, slug: '', title, meta: fillTokens(meta), canonical, robotsMeta: preview ? noindex : '', ogImage: OG, jsonld: jsonldStr(jsonld), mainHtml,
@@ -625,28 +619,29 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
     const main = [
       hero({ crumbs: [['Home', '/'], [x.pijlerTitel, x.pijlerUrl], [p.plaats]], h1: d.h1, intro: d.intro, scanUrl, wa }),
       sectie(`${kop('Lokaal', d.lokaal_titel)}
-    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+    <div>
         ${paras(d.lokaal)}
         <!-- branche-ok --><p>${mdInline(d.lokaal_eigen)}</p><!-- /branche-ok -->
     </div>`, { uniek: true }),
       sectie(`${kop(p.plaats, d.ondernemen_titel)}
-    <ul class="reveal mt-6 flex flex-wrap gap-2">${p.kernen.map((k) => `<li class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">${esc(k)}</li>`).join('')}</ul>
-    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+    <div>
+        <ul class="kernen">${p.kernen.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
         ${paras(d.ondernemen)}
     </div>`, { uniek: true }),
       // Pagina's met eigen aanpak/voorbeelden (seo/lokaal/plaatsen); zonder die velden (concepten) de gedeelde blokken.
       ...(d.aanpak ? [aanpakHtml(p, d), voorbeeldenHtml(d), zoekHtml(d)] : [krijgHtml(x), casesHtml, prijzenHtml(x)]),
       faqHtml(faqPlaats, []),
       ctaHtml(d.cta_titel, d.cta, scanUrl, wa),
-      `<section class="relative pb-20">
-  <div class="mx-auto max-w-4xl px-6 text-center">
-    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Meer in ${esc(p.plaats)} en omgeving</p>
-    <ul class="mt-5 flex flex-wrap justify-center gap-3">
-      ${[...andereDiensten.map((o) => pill(o.url, fillTokens(o.dienst.anker_plaats, { plaats: p.plaats }))),
-        ...buren.map((o) => pill(o.url, fillTokens(x.anker_plaats, { plaats: o.plaats.plaats }))),
-        pill('/werkgebied', 'Werkgebied: alle plaatsen')].join('\n      ')}
+      `<section class="deel">
+  <div class="w scheef">
+    <h2>Meer in ${esc(p.plaats)} en omgeving</h2>
+    <div>
+    <ul class="plaatsen">
+      ${[...andereDiensten.map((o) => linkItem(o.url, fillTokens(o.dienst.anker_plaats, { plaats: p.plaats }))),
+        ...buren.map((o) => linkItem(o.url, fillTokens(x.anker_plaats, { plaats: o.plaats.plaats }))),
+        linkItem('/werkgebied', 'Werkgebied: alle plaatsen'), linkItem(x.pijlerUrl, x.pijlerTitel)].join('\n      ')}
     </ul>
-    <p class="mt-6 text-sm text-slate-500"><a href="${x.pijlerUrl}" class="transition hover:text-white">&larr; ${esc(x.pijlerTitel)}</a></p>
+    </div>
   </div>
 </section>`,
     ].join('\n\n');
@@ -670,17 +665,16 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
     ] };
     const main = [
       hero({ crumbs: [['Home', '/'], [x.naam]], h1: fillTokens(pj.h1), intro: pj.intro, scanUrl, wa }),
-      `<section class="relative py-16 sm:py-20">
-  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
-  <div class="mx-auto max-w-3xl space-y-5 px-6 text-lg leading-relaxed text-slate-300">
+      `<section class="deel">
+  <div class="w leeskolom artikel">
       ${markdown(pj.body)}
   </div>
 </section>`,
       krijgHtml(x),
       perPlaats.length ? sectie(`${kop('Per plaats', `${x.naam} bij jou in de buurt`)}
-    <ul class="reveal mt-8 flex flex-wrap gap-3">
-      ${perPlaats.map((o) => pill(o.url, fillTokens(x.anker_plaats, { plaats: o.plaats.plaats }))).join('\n      ')}
-      ${pill('/werkgebied', 'Het hele werkgebied')}
+    <ul class="plaatsen">
+      ${perPlaats.map((o) => linkItem(o.url, fillTokens(x.anker_plaats, { plaats: o.plaats.plaats }))).join('\n      ')}
+      ${linkItem('/werkgebied', 'Het hele werkgebied')}
     </ul>`) : '',
       casesHtml,
       prijzenHtml(x),
@@ -702,12 +696,12 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
     ] };
     const ringHtml = L.ringen.map((r) => {
       const links = livePaginas.filter((o) => o.plaats.ring === r.ring);
-      return `<div class="reveal rounded-3xl border border-white/5 bg-slate-900/40 p-7">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-electric-400">Ring ${r.ring}</p>
-        <h3 class="mt-2 font-display text-xl font-bold text-white">${esc(r.titel)}</h3>
-        <p class="mt-3 text-slate-400">${esc(r.tekst)}</p>
-        <ul class="mt-5 flex flex-wrap gap-2">${r.plaatsen.map((n) => `<li class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">${esc(n)}</li>`).join('')}</ul>
-        ${links.length ? `<ul class="mt-5 space-y-2">${links.map((o) => `<li><a href="${o.url}" class="font-semibold text-electric-400 transition hover:text-white">${esc(fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))} &rarr;</a></li>`).join('')}</ul>` : ''}
+      return `<div>
+        <p class="label">Ring ${r.ring}</p>
+        <h3>${esc(r.titel)}</h3>
+        <p>${esc(r.tekst)}</p>
+        <ul class="kernen">${r.plaatsen.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+        ${links.length ? `<ul class="plaatsen">${links.map((o) => `<li><a href="${o.url}" class="link">${esc(fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))}</a></li>`).join('')}</ul>` : ''}
       </div>`;
     }).join('\n      ');
     const main = [
@@ -715,16 +709,16 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
         intro: ['Stam Core zit in Oosterhout. Daar begin ik, en van daaruit werk ik ring voor ring verder: eerst de stad zelf, dan de plaatsen eromheen, dan de rest van West-Brabant.', 'Zo blijf ik dichtbij genoeg om langs te komen en ken ik de plaatsen waar ik pagina\'s voor schrijf.'],
         scanUrl: '/website-scan?bron=werkgebied', wa: waUrl('Hoi Jeannot, ik heb een bedrijf in de regio en heb een vraag over mijn website.') }),
       sectie(`${kop('Per ring', 'Waar ik werk')}
-    <div class="mt-10 grid gap-5">
+    <div class="rijen">
       ${ringHtml}
-    </div>`, { breed: false }),
+    </div>`),
       sectie(`${kop('Diensten', 'Wat ik voor je doe')}
-    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
-      <p>Ik bouw websites voor ondernemers en zorg dat ze gevonden worden in hun eigen regio. Lees meer over <a href="/website-laten-maken" class="font-semibold text-electric-400 transition hover:text-white">een website laten maken</a> of over <a href="/lokale-seo" class="font-semibold text-electric-400 transition hover:text-white">lokale SEO</a>. Wat het kost, staat op de pagina met <a href="/prijzen" class="font-semibold text-electric-400 transition hover:text-white">prijzen</a>.</p>
+    <div>
+      <p>Ik bouw websites voor ondernemers en zorg dat ze gevonden worden in hun eigen regio. Lees meer over <a href="/website-laten-maken" class="link">een website laten maken</a> of over <a href="/lokale-seo" class="link">lokale SEO</a>. Wat het kost, staat op de pagina met <a href="/prijzen" class="link">prijzen</a>.</p>
       <p>Zit je buiten deze plaatsen? Dan kun je ook bij me terecht. We bellen of spreken online af, en je site wordt net zo goed.</p>
     </div>`),
       sectie(`${kop('Waarom ringen', 'Eerst dichtbij, dan verder')}
-    <div class="reveal mt-6 space-y-4 text-lg leading-relaxed text-slate-300">
+    <div>
       <p>Een pagina over een plaats is alleen goed als hij over die plaats gaat: de kernen, de winkelgebieden, de bedrijventerreinen en hoe ondernemers daar gevonden worden. Dat schrijf ik het best over plaatsen die ik ken. Daarom begin ik in Oosterhout en breid ik uit naar de plaatsen eromheen.</p>
       <p>Een nieuwe ring komt pas als de pagina's van de vorige ring door Google zijn opgenomen. Zo groeit het werkgebied stap voor stap, zonder lege pagina's met alleen een andere plaatsnaam.</p>
     </div>`),
@@ -796,7 +790,7 @@ for (const [key, niche] of Object.entries(niches)) {
     </div>
 ${Object.entries(REGIO).map(([regio, label]) => [label, items.filter((r) => r.c.regio === regio)]).filter(([, rs]) => rs.length).map(([label, rs]) => `    <h3 class="reveal mt-10 text-center text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">${esc(label)}</h3>
     <ul class="reveal mt-5 flex flex-wrap justify-center gap-3">
-${rs.map((r) => `      <li><a href="${r.info.url}" class="${pillCls}">${esc(r.c.stad)}</a></li>`).join('\n')}
+${rs.map((r) => `      <li><a href="${r.info.url}" class="link">${esc(r.c.stad)}</a></li>`).join('\n')}
     </ul>`).join('\n')}
   </div>
 </section>
@@ -815,7 +809,7 @@ const allPages = [
 ];
 for (const f of allPages) {
   const src = read(f);
-  const out = inlineCss(src.includes('<!-- partial:') ? fillPartials(src) : src);
+  const out = finish(src);
   if (out !== src) { fs.writeFileSync(path.join(ROOT, f), out); synced++; }
 }
 if (synced) console.log(`↻ gedeelde blokken / inline CSS bijgewerkt in ${synced} pagina('s)`);

@@ -73,7 +73,7 @@ Een profiel waar regelmatig iets nieuws op komt, ziet er levend uit. Maak er een
 
 ## Foto's van klanten
 
-Klanten kunnen zelf ook foto's toevoegen aan je profiel, bijvoorbeeld bij een review. Daar heb je geen invloed op, maar een klant die een foto van zijn nieuwe keuken of tuin plaatst, doet je een plezier. Je vraagt er niet om in ruil voor iets; je vraagt gewoon om een eerlijke review. Hoe dat netjes gaat, lees je in [meer Google-reviews krijgen](/kennis/meer-reviews-glazenwasser).
+Klanten kunnen zelf ook foto's toevoegen aan je profiel, bijvoorbeeld bij een review. Daar ga jij niet over. Een klant die een foto van zijn nieuwe keuken of tuin plaatst, doet je wel een plezier. Je vraagt er niet om in ruil voor iets; je vraagt gewoon om een eerlijke review. Hoe dat netjes gaat, lees je in [meer Google-reviews krijgen](/kennis/meer-reviews-glazenwasser).
 
 Staat er een foto die niet over jouw bedrijf gaat of tegen de regels ingaat, dan kun je die bij Google melden.
 

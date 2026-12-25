@@ -17,7 +17,7 @@ Wat is GEO? GEO staat voor generative engine optimization: zorgen dat je bedrijf
 
 Tot voor kort typte een klant "glazenwasser Tilburg" in Google en klikte door de resultaten. Steeds meer mensen stellen dezelfde vraag nu aan een AI-assistent, en dan in hele zinnen: "Welke glazenwasser in Tilburg doet ook zakelijke panden?" of "Ik zoek iemand die zonnepanelen reinigt in Berkel-Enschot, wie raad je aan?"
 
-Het antwoord is geen lijst met tien blauwe links, maar een kort verhaal met een paar namen en een bron erbij. Sta je daar niet tussen, dan besta je voor die klant niet. Daar gaat GEO over: de kans vergroten dat jij een van die namen bent.
+Het antwoord is een kort verhaal met een paar namen en een bron erbij, in plaats van een lijst met tien blauwe links. Sta je daar niet tussen, dan besta je voor die klant niet. Daar gaat GEO over: de kans vergroten dat jij een van die namen bent.
 
 De term komt uit een wetenschappelijk onderzoek uit 2023 naar hoe generatieve zoekmachines bronnen kiezen. Inmiddels gebruiken marketeers hem voor alles wat te maken heeft met zichtbaar zijn in AI-antwoorden. Voor een lokaal servicebedrijf komt het neer op een handvol concrete dingen, en de meeste daarvan doe je als het goed is al voor Google.
 
@@ -29,7 +29,7 @@ Een AI-assistent met een zoekfunctie zoekt voor een vraag over een vakman in jou
 - **Perplexity** heeft PerplexityBot, die volgens Perplexity bedoeld is om websites te tonen en te linken in de zoekresultaten, niet om modellen te trainen.
 - **Google** laat in de AI-overzichten en AI Mode pagina's zien die in de gewone zoekresultaten staan en geschikt zijn voor een fragment. Google zegt erbij dat er geen extra eisen of speciale trucs nodig zijn, en noemt een actueel Bedrijfsprofiel als een van de basisdingen.
 
-De rode draad: AI-assistenten halen hun informatie onder meer uit zoekmachines, bedrijvenoverzichten en reviews. Wie daar goed staat, heeft een voorsprong. Daarom is GEO geen vervanging van SEO, maar een reden om de basis van SEO serieuzer te nemen.
+De rode draad: AI-assistenten halen hun informatie onder meer uit zoekmachines, bedrijvenoverzichten en reviews. Wie daar goed staat, heeft een voorsprong. GEO vervangt SEO dus niet. Het is een extra reden om de basis van SEO serieus te nemen.
 
 ## Wat betekent dat voor een glazenwasser?
 

@@ -6,7 +6,8 @@
   "scripts": {
     "build:css": "tailwindcss -i src/input.css -o assets/app.css --minify",
     "seo:build": "node seo/scripts/build.mjs",
-    "seo:check": "node seo/scripts/check.mjs && node seo/scripts/overlap.mjs --kort",
+    "controle": "node seo/scripts/controle.mjs",
+    "seo:check": "node seo/scripts/check.mjs && npm run controle",
     "seo:overlap": "node seo/scripts/overlap.mjs",
     "seo:sitemap": "node seo/scripts/sitemap.mjs",
     "seo:index": "node seo/scripts/index-check.mjs",

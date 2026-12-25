@@ -47,7 +47,7 @@ Als het buiten niet gaat, gaat het binnen vaak wel. Denk aan:
 - **Dakgoten leeghalen** na de bladval, als je daar het materiaal en de kennis voor hebt;
 - **Zonnepanelen** reinigen op droge dagen.
 
-Zet deze diensten zichtbaar op je website en in je Bedrijfsprofiel. Een klant die niet weet dat je ook dakgoten doet, belt er iemand anders voor. Werk alleen met diensten die je veilig en goed kunt leveren; een dakklus zonder de juiste spullen is geen extra omzet maar een risico.
+Zet deze diensten zichtbaar op je website en in je Bedrijfsprofiel. Een klant die niet weet dat je ook dakgoten doet, belt er iemand anders voor. Werk alleen met diensten die je veilig en goed kunt leveren; een dakklus zonder de juiste spullen is vooral een risico.
 
 ## Gebruik de rustige weken voor je vindbaarheid
 

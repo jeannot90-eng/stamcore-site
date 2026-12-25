@@ -4,12 +4,14 @@
    een template en `npm run seo:all` vult hem. Zo staat er nergens een bedrag met de hand.
 
    Partials:
-     pakketkaarten   /prijzen: zin boven de kaarten, drie kaarten, jaarkorting en looptijden,
-                     "Binnenkort", vergelijkingstabel
+     pakketkaarten   /prijzen: twee secties. De pakketten met jaarkorting, looptijden en "Binnenkort",
+                     en de vergelijkingstabel
      pakketcompact   compacte kaarten (naam, prijs, 3 punten) + knop naar /prijzen (pijlers)
      pakketregel     één regel "Start … · Groei … · Top …, website … eenmalig" + link
      homeprijs       prijsregel in de hero van de homepage
-     homepakketten   de drie pakketten op de homepage (lichte opmaak)
+     homepakketten   de drie pakketten op de homepage (korter dan op /prijzen)
+     homefaq         veelgestelde vragen op de homepage
+     homefaqschema   JSON-LD (FAQPage) bij die vragen
      prijzenfaq      FAQ-blokken van /prijzen
      prijzenschema   JSON-LD van /prijzen (OfferCatalog + FAQPage + BreadcrumbList)
      prijzenmeta     meta description + OG/Twitter-teksten van /prijzen
@@ -37,125 +39,109 @@ const metKorting = pakketten.filter((k) => k.seo);
 const jaarNamen = metKorting.map((k) => k.naam).join(' of ');
 const jaarRegel = `${jaarNamen} voor een jaar vastleggen: ${P.jaarkorting_procent}% korting. ${metKorting.map((k) => `${k.naam} is dan ${euro(jaarPrijs(k))}`).join(' en ')} per maand.`;
 
-// ── Bouwstenen ──────────────────────────────────────────────────────────────
-const check = '<span class="text-emerald-400" aria-hidden="true">&check;</span>';
-const badge = '<span class="absolute -top-3 left-6 rounded-full bg-electric-700 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-white">Aanrader</span>';
-// Op mobiel staat de aanrader bovenaan (order-first), vanaf lg in de normale volgorde.
-const order = (k) => (k.aanrader ? 'order-first lg:order-none' : '');
-const kaartKlasse = (k) => (k.aanrader
-  ? 'relative flex flex-col rounded-3xl border border-electric-500/50 bg-gradient-to-b from-electric-500/15 to-emerald-500/5 p-8'
-  : 'relative flex flex-col rounded-3xl border border-white/10 card-sheen p-8');
-
-// Label naast de pakketnaam, zodat in één oogopslag duidelijk is welke pakketten SEO bevatten.
-const pil = (k) => (k.label
-  ? `<span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${k.seo ? 'border border-emerald-400/40 bg-emerald-400/10 text-emerald-300' : 'border border-white/10 bg-white/5 text-slate-400'}">${esc(k.label)}</span>`
-  : '');
-const kop = (k, tag, cls) => `<div class="flex flex-wrap items-center gap-2"><${tag} class="${cls}">${esc(k.naam)}</${tag}>${pil(k)}</div>`;
+// ── Bouwstenen (opmaak: .pakketten en .tabel in src/stijl.css) ───────────────────
+const kop = (k, tag) => `<${tag}>${esc(k.naam)}${k.aanrader ? ' <small>Aanrader</small>' : ''}</${tag}>
+        <p class="soort">${esc(k.label)}</p>
+        <p class="bedrag">${pm(k)} <small>per maand</small></p>`;
 // Korte naam voor lopende tekst: "Groei + SEO"
 export const naamKort = (k) => `${k.naam}${k.seo ? ' + SEO' : ''}`;
 
-function prijsRegel(k, groot = true) {
-  return `<p class="mt-4 font-display ${groot ? 'text-5xl' : 'text-4xl'} font-bold text-white">${pm(k)}<span class="text-lg font-semibold text-slate-400"> per maand</span></p>`;
-}
-
 // ── /prijzen ────────────────────────────────────────────────────────────────
 function kaartVol(k) {
-  return `<div class="reveal ${kaartKlasse(k)} ${order(k)}">
-        ${k.aanrader ? badge : ''}
-        ${kop(k, 'h2', 'font-display text-2xl font-bold text-white')}
-        ${prijsRegel(k)}
-        <p class="mt-2 text-sm text-slate-400">${esc(k.looptijd)}</p>
-        <ul class="mt-6 flex-1 space-y-3 text-slate-200">
-          ${k.inhoud.map((i) => `<li class="flex gap-3">${check}<span>${esc(tekst(i, k))}</span></li>`).join('\n          ')}
+  return `<li>
+        ${kop(k, 'h2')}
+        <p class="soort">${esc(k.looptijd)}</p>
+        <ul class="vink">
+          ${k.inhoud.map((i) => `<li>${esc(tekst(i, k))}</li>`).join('\n          ')}
         </ul>
-        <a href="/?pakket=${k.id}#contact" class="mt-8 inline-flex items-center justify-center rounded-xl ${k.aanrader ? 'bg-electric-700 text-white shadow-lg shadow-electric-500/25 hover:bg-electric-600' : 'border border-white/15 bg-white/5 text-white hover:bg-white/10'} px-6 py-3 text-sm font-semibold transition">Kies ${esc(k.naam)}</a>
-      </div>`;
+        <a href="/?pakket=${k.id}#contact" class="knop${k.aanrader ? '' : ' open'}">Kies ${esc(k.naam)}</a>
+      </li>`;
 }
 
 function cel(waarde, k) {
-  if (waarde === true) return `<span class="text-emerald-400" aria-label="ja">&check;</span>`;
-  if (waarde === false || waarde == null) return `<span class="text-slate-600" aria-label="nee">&ndash;</span>`;
+  if (waarde === true) return '<span aria-label="ja">&check;</span>';
+  if (waarde === false || waarde == null) return '<span aria-label="nee">&ndash;</span>';
   return esc(tekst(waarde, k));
 }
 
 function vergelijking() {
-  const head = pakketten.map((k) => `<th scope="col" class="px-4 py-3 text-center font-display font-semibold ${k.aanrader ? 'text-electric-400' : 'text-white'}">${esc(k.naam)}${k.label ? `<span class="block text-[11px] font-normal ${k.seo ? 'text-emerald-300' : 'text-slate-500'}">${esc(k.label)}</span>` : ''}</th>`).join('');
-  const rows = P.vergelijking.map((r) => `<tr class="border-t border-white/5"><th scope="row" class="px-4 py-3 text-left font-normal text-slate-300">${esc(tekst(r.onderdeel))}</th>${pakketten.map((k) => `<td class="px-4 py-3 text-center text-slate-200">${cel(r[k.id], k)}</td>`).join('')}</tr>`);
-  rows.push(`<tr class="border-t border-white/5"><th scope="row" class="px-4 py-3 text-left font-normal text-slate-300">Looptijd</th>${pakketten.map((k) => `<td class="px-4 py-3 text-center text-xs text-slate-400">${esc(k.looptijd)}</td>`).join('')}</tr>`);
-  rows.push(`<tr class="border-t border-white/10"><th scope="row" class="px-4 py-3 text-left font-semibold text-white">Per maand</th>${pakketten.map((k) => `<td class="px-4 py-3 text-center font-display text-lg font-bold text-white">${pm(k)}${k.seo ? `<span class="block text-xs font-normal text-slate-400">${euro(jaarPrijs(k))} bij een jaar</span>` : ''}</td>`).join('')}</tr>`);
-  return `<div class="reveal mt-16">
-      <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Vergelijk de pakketten</h2>
-      <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/60" tabindex="0" role="region" aria-label="Vergelijkingstabel van de pakketten">
-        <table class="w-full min-w-[560px] text-sm">
-          <thead class="bg-white/5"><tr><th scope="col" class="px-4 py-3 text-left font-semibold text-slate-400">Onderdeel</th>${head}</tr></thead>
+  const head = pakketten.map((k) => `<th scope="col">${esc(k.naam)}${k.label ? `<small>${esc(k.label)}</small>` : ''}</th>`).join('');
+  const rows = P.vergelijking.map((r) => `<tr><th scope="row">${esc(tekst(r.onderdeel))}</th>${pakketten.map((k) => `<td>${cel(r[k.id], k)}</td>`).join('')}</tr>`);
+  rows.push(`<tr><th scope="row">Looptijd</th>${pakketten.map((k) => `<td>${esc(k.looptijd)}</td>`).join('')}</tr>`);
+  rows.push(`<tr class="som"><th scope="row">Per maand</th>${pakketten.map((k) => `<td>${pm(k)}${k.seo ? `<small>${euro(jaarPrijs(k))} bij een jaar</small>` : ''}</td>`).join('')}</tr>`);
+  return `<section class="deel">
+  <div class="w">
+      <h2>Vergelijk de pakketten</h2>
+      <div class="tabel breed" style="margin-top:2rem" tabindex="0" role="region" aria-label="Vergelijkingstabel van de pakketten">
+        <table>
+          <thead><tr><th scope="col">Onderdeel</th>${head}</tr></thead>
           <tbody>
             ${rows.join('\n            ')}
           </tbody>
         </table>
       </div>
-      <p class="mt-3 text-xs text-slate-500">Alle bedragen ${esc(BTW)}. Website ${euro(P.website_eenmalig)} eenmalig bij elk pakket.</p>
-    </div>`;
+      <p class="klein" style="margin-top:1rem">Alle bedragen ${esc(BTW)}. Website ${euro(P.website_eenmalig)} eenmalig bij elk pakket.</p>
+  </div>
+</section>`;
 }
 
 export function pakketKaarten() {
-  return `<div class="mx-auto max-w-7xl px-6">
-    <p class="reveal mx-auto max-w-2xl text-center text-lg text-slate-200">Elke website kost ${euro(P.website_eenmalig)} eenmalig. Daarna kies je hoeveel groei je wilt.</p>
-    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+  return `<section class="deel" id="pakketten">
+  <div class="w">
+    <p class="groot">Elke website kost ${euro(P.website_eenmalig)} eenmalig. Daarna kies je hoeveel groei je wilt.</p>
+    <ul class="pakketten">
       ${pakketten.map(kaartVol).join('\n      ')}
-    </div>
-    <div class="reveal mt-10 grid gap-6 md:grid-cols-2">
-      <div class="rounded-2xl border border-white/10 bg-slate-900/40 p-6">
-        <h3 class="font-display text-lg font-semibold text-white">Jaarkorting en looptijden</h3>
-        <ul class="mt-3 space-y-2 text-sm text-slate-300">
-          <li><strong class="text-white">${esc(jaarNamen)} voor een jaar vastleggen:</strong> ${P.jaarkorting_procent}% korting. ${metKorting.map((k) => `${esc(k.naam)} ${euro(jaarPrijs(k))} per maand in plaats van ${pm(k)}`).join(', ')}.</li>
-          ${pakketten.map((k) => `<li><strong class="text-white">${esc(k.naam)}:</strong> ${esc(k.looptijd.replace(/^./, (c) => c.toLowerCase()))}.</li>`).join('\n          ')}
+    </ul>
+    <div class="scheef gelijk" style="margin-top:3.5rem">
+      <div>
+        <h3>Jaarkorting en looptijden</h3>
+        <ul class="vink" style="margin-top:1rem">
+          <li><strong>${esc(jaarNamen)} voor een jaar vastleggen:</strong> ${P.jaarkorting_procent}% korting. ${metKorting.map((k) => `${esc(k.naam)} ${euro(jaarPrijs(k))} per maand in plaats van ${pm(k)}`).join(', ')}.</li>
+          ${pakketten.map((k) => `<li><strong>${esc(k.naam)}:</strong> ${esc(k.looptijd.replace(/^./, (c) => c.toLowerCase()))}.</li>`).join('\n          ')}
           <li>Overstappen naar een hoger pakket kan altijd. Alle bedragen ${esc(BTW)}.</li>
         </ul>
       </div>
-      <div class="rounded-2xl border border-dashed border-white/15 p-6">
-        <h3 class="font-display text-lg font-semibold text-white">Binnenkort</h3>
-        <p class="mt-2 text-sm text-slate-400">Hier werk ik aan. Wil je het nu al? Vraag ernaar.</p>
-        <ul class="mt-3 flex flex-wrap gap-2">
-          ${P.later.map((l) => `<li class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300">${esc(l)}</li>`).join('\n          ')}
+      <div>
+        <h3>Binnenkort</h3>
+        <p style="margin-top:1rem">Hier werk ik aan. Wil je het nu al? Vraag ernaar.</p>
+        <ul class="kernen">
+          ${P.later.map((l) => `<li>${esc(l)}</li>`).join('\n          ')}
         </ul>
       </div>
     </div>
-    ${vergelijking()}
-  </div>`;
+  </div>
+</section>
+${vergelijking()}`;
 }
 
-// ── Compact (home, pijlers) ─────────────────────────────────────────────────
+// ── Compact (pijlers) ───────────────────────────────────────────────────────
 function kaartCompact(k) {
-  return `<div class="reveal ${kaartKlasse(k)} ${order(k)}">
-        ${k.aanrader ? badge : ''}
-        ${kop(k, 'h3', 'font-display text-xl font-bold text-white')}
-        ${prijsRegel(k, false)}
-        <ul class="mt-5 flex-1 space-y-2 text-sm text-slate-200">
-          ${k.inhoud.slice(0, 3).map((i) => `<li class="flex gap-3">${check}<span>${esc(tekst(i, k))}</span></li>`).join('\n          ')}
+  return `<li>
+        ${kop(k, 'h3')}
+        <ul class="vink">
+          ${k.inhoud.slice(0, 3).map((i) => `<li>${esc(tekst(i, k))}</li>`).join('\n          ')}
         </ul>
-      </div>`;
+      </li>`;
 }
 
 export function pakketCompact() {
   return `<div>
-      <p class="reveal text-center text-slate-300">Elke website kost ${euro(P.website_eenmalig)} eenmalig. Daarna kies je hoeveel groei je wilt.</p>
-      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      <p class="groot">Elke website kost ${euro(P.website_eenmalig)} eenmalig. Daarna kies je hoeveel groei je wilt.</p>
+      <ul class="pakketten">
         ${pakketten.map(kaartCompact).join('\n        ')}
-      </div>
-      <p class="reveal mt-6 text-center text-sm text-slate-400">Alle bedragen ${esc(BTW)}. ${esc(jaarRegel)}</p>
-      <div class="reveal mt-8 text-center">
-        <a href="/prijzen" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">Bekijk alle details &rarr;</a>
-      </div>
+      </ul>
+      <p style="margin-top:1.5rem">Alle bedragen ${esc(BTW)}. ${esc(jaarRegel)}</p>
+      <div class="knoppen"><a href="/prijzen" class="knop open">Bekijk alle details</a></div>
     </div>`;
 }
 
 // ── Eén regel (stadspagina's, contactblok home) ─────────────────────────────
 export function pakketRegel() {
   const rij = pakketten.map((k) => `${esc(naamKort(k))} ${pm(k)} p/m`).join(' &middot; ');
-  return `<p class="text-sm text-slate-300">${rij}, website ${euro(P.website_eenmalig)} eenmalig (${esc(BTW)}). <a href="/prijzen" class="font-semibold text-electric-400 underline-offset-4 transition hover:text-white hover:underline">Bekijk de pakketten</a></p>`;
+  return `<p>${rij}, website ${euro(P.website_eenmalig)} eenmalig (${esc(BTW)}). <a href="/prijzen" class="link">Bekijk de pakketten</a></p>`;
 }
 
-// ── Homepage: prijsregel in de hero en de pakketten (opmaak staat in de <style> van index.html) ──
+// ── Homepage: prijsregel in de hero en de pakketten ──
 export function homePrijs() {
   const vanaf = Math.min(...pakketten.map((k) => k.prijs_pm));
   return `<p class="prijs"><strong>${euro(P.website_eenmalig)} eenmalig</strong> Daarna vanaf ${euro(vanaf)} per maand voor hosting en onderhoud. Bedragen ${esc(BTW)}.</p>`;
@@ -177,6 +163,27 @@ export function homePakketten() {
     <div class="knoppen"><a href="/prijzen" class="knop open">Bekijk alle details</a></div>`;
 }
 
+// ── FAQ homepage ────────────────────────────────────────────────────────────
+// Elk antwoord staat ook elders op de site: prijs, planning en eigendom op /website-laten-maken, de bestaande
+// website op /website-laten-maken-dongen, de looptijden op /prijzen. Pas je daar iets aan, doe het dan ook hier.
+export const HOME_FAQ = [
+  { vraag: 'Wat kost een website?', antwoord: `De website kost ${euro(P.website_eenmalig)} eenmalig. Daarna betaal je ${pm(byId.start)} per maand voor hosting en onderhoud. Wil je ook gevonden worden in je regio, dan kies je een pakket met lokale SEO: ${metKorting.map((k) => `${k.naam} voor ${pm(k)}`).join(' of ')} per maand. Alle bedragen zijn ${BTW}.` },
+  { vraag: 'Hoe snel staat mijn website online?', antwoord: 'Dat hangt vooral af van hoe snel we teksten en foto\'s rond hebben. Na het eerste gesprek krijg je een planning, zodat je weet waar je aan toe bent.' },
+  { vraag: 'Is de website van mij?', antwoord: 'Ja. De website, het domein, de teksten en alle pagina\'s zijn van jou. Stop je later, dan neem je alles mee.' },
+  { vraag: 'Ik heb al een website. Kan die blijven?', antwoord: 'Meestal maak ik een nieuwe, omdat die sneller is en makkelijker te onderhouden. Goede teksten en foto\'s nemen we mee. Je oude adressen verwijzen door, zodat niemand op een lege pagina uitkomt.' },
+  { vraag: 'Zit ik ergens aan vast?', antwoord: `${byId.start.naam} loopt door en kun je per jaar opzeggen. ${jaarNamen.replace(' of ', ' en ')} neem je voor minimaal 3 maanden, daarna kun je per maand opzeggen.` },
+];
+if (!metKorting.every((k) => /^Minimaal 3 maanden, daarna per maand/.test(k.looptijd)) || !/per jaar opzegbaar/.test(byId.start.looptijd)) throw new Error('Looptijden in seo/config.json zijn veranderd: pas HOME_FAQ in pakketten.mjs aan.');
+
+const vraagHtml = (f) => `<details>
+        <summary><h3>${esc(f.vraag)}</h3></summary>
+        <p>${esc(f.antwoord)}</p>
+      </details>`;
+const faqSchema = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.vraag, acceptedAnswer: { '@type': 'Answer', text: f.antwoord } })) });
+const ldScript = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 2).replace(/</g, '\\u003c')}\n</script>`;
+export const homeFaq = () => HOME_FAQ.map(vraagHtml).join('\n      ');
+export const homeFaqSchema = () => ldScript({ '@context': 'https://schema.org', ...faqSchema(HOME_FAQ) });
+
 // ── FAQ /prijzen ────────────────────────────────────────────────────────────
 export const PRIJZEN_FAQ = [
   { vraag: 'Wat is het verschil tussen de pakketten?', antwoord: `${byId.start.naam} (${pm(byId.start)} per maand) houdt je website online en bijgehouden, met een ingericht Google Bedrijfsprofiel. ${groei.naam} (${pm(groei)} per maand) voegt lokale SEO toe en laat je groeien: tot ${groei.paginas_pm} nieuwe plaats- of dienstpagina's per maand, je Bedrijfsprofiel bijgehouden, een reviewlink met QR-code en een maandoverzicht. ${byId.top.naam} (${pm(byId.top)} per maand, ook met lokale SEO) doet dat met tot ${byId.top.paginas_pm} pagina's per maand, plus een kennisartikel per maand met kant-en-klare posts. De website kost bij elk pakket ${euro(P.website_eenmalig)} eenmalig. Alle bedragen ${BTW}.` },
@@ -187,10 +194,7 @@ export const PRIJZEN_FAQ = [
 ];
 
 export function prijzenFaq() {
-  return PRIJZEN_FAQ.map((f) => `<div class="reveal rounded-2xl border border-white/5 bg-slate-900/40 p-6">
-        <h3 class="font-display text-lg font-semibold text-white">${esc(f.vraag)}</h3>
-        <p class="mt-2 text-slate-400">${esc(f.antwoord)}</p>
-      </div>`).join('\n      ');
+  return PRIJZEN_FAQ.map(vraagHtml).join('\n      ');
 }
 
 // ── Schema ──────────────────────────────────────────────────────────────────
@@ -214,9 +218,9 @@ export function prijzenSchema() {
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: 'Prijzen', item: `${SITE}/prijzen` },
     ] },
-    { '@type': 'FAQPage', mainEntity: PRIJZEN_FAQ.map((f) => ({ '@type': 'Question', name: f.vraag, acceptedAnswer: { '@type': 'Answer', text: f.antwoord } })) },
+    faqSchema(PRIJZEN_FAQ),
   ];
-  return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c')}\n</script>`;
+  return ldScript({ '@context': 'https://schema.org', '@graph': graph });
 }
 
 export function prijzenMeta() {
@@ -247,6 +251,8 @@ export function pakketPartials() {
     pakketregel: pakketRegel(),
     homeprijs: homePrijs(),
     homepakketten: homePakketten(),
+    homefaq: homeFaq(),
+    homefaqschema: homeFaqSchema(),
     prijzenfaq: prijzenFaq(),
     prijzenschema: prijzenSchema(),
     prijzenmeta: prijzenMeta(),
