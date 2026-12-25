@@ -147,11 +147,15 @@ if (L) {
   const lokaalLive = L.paginas.filter((p) => p.status === 'live');
   const lnk = (href, label) => `          <li><a class="text-slate-300 transition hover:text-white" href="${href}">${esc(label)}</a></li>`;
   const kolom = `
-      <div data-inkort="Toon plaatsen">
+      <div>
         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Werkgebied</p>
-        <ul class="uitklap mt-4 space-y-2.5 text-sm">
+        <p class="mt-4 text-sm text-slate-300">Heel Nederland en België</p>
+        <details class="voetplaatsen">
+        <summary>Toon plaatsen</summary>
+        <ul class="mt-4 space-y-2.5 text-sm">
 ${[...lokaalLive.map((o) => lnk(o.url, fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))), lnk('/werkgebied', 'Alle plaatsen')].join('\n')}
         </ul>
+        </details>
       </div>
       `;
   const src = read('templates/partials/footer.html');
@@ -737,8 +741,8 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
       </div>`;
     }).join('\n      ');
     const main = [
-      hero({ crumbs: [['Home', '/'], ['Werkgebied']], h1: 'Werkgebied: ondernemers in en rond Oosterhout',
-        intro: ['Stam Core zit in Oosterhout. Daar begin ik, en van daaruit werk ik ring voor ring verder: eerst de stad zelf, dan de plaatsen eromheen, dan de rest van West-Brabant.', 'Zo blijf ik dichtbij genoeg om langs te komen en ken ik de plaatsen waar ik pagina\'s voor schrijf.'],
+      hero({ crumbs: [['Home', '/'], ['Werkgebied']], h1: 'Werkgebied: heel Nederland en België, vanuit Oosterhout',
+        intro: ['Ik maak websites voor ondernemers in heel Nederland en België. Zit je verder weg, dan bellen we of spreken we online af.', 'Zelf zit ik in Oosterhout. In de plaatsen hieronder kom ik graag bij je langs.'],
         scanUrl: '/website-scan?bron=werkgebied', wa: waUrl('Hoi Jeannot, ik heb een bedrijf in de regio en heb een vraag over mijn website.') }),
       sectie(`${kop('Per ring', 'Waar ik werk')}
     <div class="rijen">

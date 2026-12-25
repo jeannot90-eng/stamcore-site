@@ -228,3 +228,9 @@
 .paginavoorbeeld { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
 .paginavoorbeeld .kader { align-self: start; border: 1px solid var(--lijn); }
 @media (min-width: 1024px) { .paginavoorbeeld { grid-template-columns: 7fr 5fr; gap: 4rem; } }
+/* Voettekst: plaatsen ingeklapt, links blijven gewoon in de pagina staan */
+.stam footer summary { color: #cbd5e1; font-size: .875rem; font-weight: 400; }
+.stam footer summary:hover { color: #fff; }
+.stam footer summary::before { content: "+"; flex: none; width: 1rem; font-size: 1.5rem; line-height: 1; }
+.stam footer details[open] > summary::before { content: "\2212"; }
+.stam footer details > ul { margin-top: .25rem; }
