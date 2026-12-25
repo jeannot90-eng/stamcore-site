@@ -736,19 +736,18 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
 
   // Homepage-blok "Werkgebied"
   if (exists('index.html')) {
+    const homeLink = (href, label) => `<li><a href="${href}" class="link">${esc(label)}</a></li>`;
     const home = `
 <!-- ================= WERKGEBIED (gegenereerd uit seo/lokaal) ================= -->
-<section id="werkgebied" class="relative py-24 sm:py-28">
-  <div class="absolute inset-x-0 top-0 h-px hairline"></div>
-  <div class="mx-auto max-w-7xl px-6">
-    <div class="mx-auto max-w-2xl text-center">
-      <span class="reveal text-sm font-semibold uppercase tracking-[0.18em] text-electric-400">Werkgebied</span>
-      <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Ondernemer in Oosterhout of omgeving?</h2>
-      <p class="reveal mt-5 text-lg text-slate-400">Stam Core zit aan de Rietbeemd in Oosterhout. Ondernemers uit de buurt spreek ik het liefst gewoon in het echt.</p>
+<section id="werkgebied" class="deel">
+  <div class="w scheef">
+    <div>
+      <h2>Ondernemer in Oosterhout of omgeving?</h2>
+      <p class="groot" style="margin-top:1.25rem">Stam Core zit aan de Rietbeemd in Oosterhout. Ondernemers uit de buurt spreek ik het liefst gewoon in het echt.</p>
     </div>
-    <ul class="reveal mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3">
-${livePaginas.map((o) => `      ${pill(o.url, fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))}`).join('\n')}
-      ${pill('/werkgebied', 'Het hele werkgebied')}
+    <ul class="plaatsen">
+${livePaginas.map((o) => `      ${homeLink(o.url, fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))}`).join('\n')}
+      ${homeLink('/werkgebied', 'Het hele werkgebied')}
     </ul>
   </div>
 </section>

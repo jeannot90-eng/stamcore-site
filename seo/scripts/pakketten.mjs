@@ -6,9 +6,10 @@
    Partials:
      pakketkaarten   /prijzen: zin boven de kaarten, drie kaarten, jaarkorting en looptijden,
                      "Binnenkort", vergelijkingstabel
-     pakketcompact   compacte kaarten (naam, prijs, 3 punten) + knop naar /prijzen (home, pijlers)
+     pakketcompact   compacte kaarten (naam, prijs, 3 punten) + knop naar /prijzen (pijlers)
      pakketregel     één regel "Start … · Groei … · Top …, website … eenmalig" + link
-     pakketstats     drie tegels in de hero van de homepage
+     homeprijs       prijsregel in de hero van de homepage
+     homepakketten   de drie pakketten op de homepage (lichte opmaak)
      prijzenfaq      FAQ-blokken van /prijzen
      prijzenschema   JSON-LD van /prijzen (OfferCatalog + FAQPage + BreadcrumbList)
      prijzenmeta     meta description + OG/Twitter-teksten van /prijzen
@@ -149,14 +150,26 @@ export function pakketRegel() {
   return `<p class="text-sm text-slate-300">${rij}, website ${euro(P.website_eenmalig)} eenmalig (${esc(BTW)}). <a href="/prijzen" class="font-semibold text-electric-400 underline-offset-4 transition hover:text-white hover:underline">Bekijk de pakketten</a></p>`;
 }
 
-// ── Hero-tegels homepage ────────────────────────────────────────────────────
-export function pakketStats() {
+// ── Homepage: prijsregel in de hero en de pakketten (opmaak staat in de <style> van index.html) ──
+export function homePrijs() {
   const vanaf = Math.min(...pakketten.map((k) => k.prijs_pm));
-  return `<div class="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:grid-cols-3">
-        <div class="bg-slate-950/40 px-6 py-5"><p class="font-display text-2xl font-bold text-white">${euro(P.website_eenmalig)}</p><p class="mt-1 text-sm text-slate-400">website, eenmalig</p></div>
-        <div class="bg-slate-950/40 px-6 py-5"><p class="font-display text-2xl font-bold text-white">vanaf ${euro(vanaf)}/mnd</p><p class="mt-1 text-sm text-slate-400">pakketten Start, Groei, Top</p></div>
-        <div class="bg-slate-950/40 px-6 py-5"><p class="font-display text-2xl font-bold text-white">Van jou</p><p class="mt-1 text-sm text-slate-400">alles wat we bouwen</p></div>
-      </div>`;
+  return `<p class="prijs"><strong>${euro(P.website_eenmalig)} eenmalig</strong> Daarna vanaf ${euro(vanaf)} per maand voor hosting en onderhoud. Bedragen ${esc(BTW)}.</p>`;
+}
+
+export function homePakketten() {
+  return `<p class="groot" style="margin-top:1.25rem">Elke website kost ${euro(P.website_eenmalig)} eenmalig. Daarna kies je een pakket per maand.</p>
+    <ul class="pakketten">
+      ${pakketten.map((k) => `<li>
+        <h3>${esc(k.naam)}${k.aanrader ? ' <small>mijn aanrader</small>' : ''}</h3>
+        <p class="soort">${esc(k.label)}</p>
+        <p class="bedrag">${pm(k)} <small>per maand</small></p>
+        <ul>
+          ${k.inhoud.slice(0, 3).map((i) => `<li>${esc(tekst(i, k))}</li>`).join('\n          ')}
+        </ul>
+      </li>`).join('\n      ')}
+    </ul>
+    <p style="margin-top:1.5rem">Alle bedragen ${esc(BTW)}. ${esc(groei.naam)} voor een jaar vastleggen: ${euro(P.jaarkorting_groei)} per maand.</p>
+    <div class="knoppen"><a href="/prijzen" class="knop open">Bekijk alle details</a></div>`;
 }
 
 // ── FAQ /prijzen ────────────────────────────────────────────────────────────
@@ -227,7 +240,8 @@ export function pakketPartials() {
     pakketkaarten: pakketKaarten(),
     pakketcompact: pakketCompact(),
     pakketregel: pakketRegel(),
-    pakketstats: pakketStats(),
+    homeprijs: homePrijs(),
+    homepakketten: homePakketten(),
     prijzenfaq: prijzenFaq(),
     prijzenschema: prijzenSchema(),
     prijzenmeta: prijzenMeta(),
