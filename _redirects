@@ -31,6 +31,13 @@
 /netlify/*     /404   404!
 /WEBSITE-SCAN.md /404  404!
 /CLAUDE.md    /404   404!
+/LOKAAL-PLAN.md /404   404!
+/KENNISARTIKELEN.md /404   404!
+/README.md     /404   404!
+/package.json  /404   404!
+/package-lock.json /404   404!
+/tailwind.config.js /404   404!
+/src/*         /404   404!
 
 # December 2026: één URL-vorm voor /werk, /front-end en /privacy, zonder .html. Het bestand bestaat, dus de 301 is geforceerd (!).
 /werk.html        /werk        301!
