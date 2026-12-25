@@ -99,6 +99,16 @@
 .deel details[open] > summary::before { content: "\2212"; }
 .stam header summary { color: inherit; min-height: 0; gap: .25rem; font-weight: 400; }
 .vragen { border-bottom: 1px solid var(--lijn); }
+/* Inklappen op de telefoon: scripts.html zet .dicht en de knop. Zonder script, en op de computer, staat alles open. */
+.uitklapknop { display: none; }
+@media (max-width: 767.98px) {
+  .dicht .uitklap { display: none; }
+  .uitklapknop { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: .25rem; color: var(--navy); font-size: 1rem; font-weight: 600; text-align: left; }
+  .uitklapknop::before { content: "\2212"; flex: none; width: 1rem; color: var(--accent); font-size: 1.5rem; line-height: 1; }
+  .dicht > .uitklapknop::before { content: "+"; }
+  .stam footer .uitklapknop, .stam footer .uitklapknop::before { color: #cbd5e1; }
+  .stam footer .uitklapknop { font-size: .875rem; font-weight: 400; }
+}
 .vragen > details { border-top: 1px solid var(--lijn); }
 .vragen summary { padding: 1rem 0; gap: .75rem; }
 .vragen h3 { font-size: 1.25rem; line-height: 1.25; }

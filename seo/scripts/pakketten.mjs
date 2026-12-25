@@ -150,11 +150,11 @@ export function homePrijs() {
 export function homePakketten() {
   return `<p class="groot" style="margin-top:1.25rem">Elke website kost ${euro(P.website_eenmalig)} eenmalig. Daarna kies je een pakket per maand.</p>
     <ul class="pakketten">
-      ${pakketten.map((k) => `<li>
+      ${pakketten.map((k) => `<li data-inkort="Wat zit erin">
         <h3>${esc(k.naam)}${k.aanrader ? ' <small>mijn aanrader</small>' : ''}</h3>
         <p class="soort">${esc(k.label)}</p>
         <p class="bedrag">${pm(k)} <small>per maand</small></p>
-        <ul>
+        <ul class="uitklap">
           ${k.inhoud.slice(0, 3).map((i) => `<li>${esc(tekst(i, k))}</li>`).join('\n          ')}
         </ul>
       </li>`).join('\n      ')}
@@ -170,7 +170,7 @@ export const HOME_FAQ = [
   { vraag: 'Wat kost een website?', antwoord: `De website kost ${euro(P.website_eenmalig)} eenmalig. Daarna betaal je ${pm(byId.start)} per maand voor hosting en onderhoud. Wil je ook gevonden worden in je regio, dan kies je een pakket met lokale SEO: ${metKorting.map((k) => `${k.naam} voor ${pm(k)}`).join(' of ')} per maand. Alle bedragen zijn ${BTW}.` },
   { vraag: 'Hoe snel staat mijn website online?', antwoord: 'Dat hangt vooral af van hoe snel we teksten en foto\'s rond hebben. Na het eerste gesprek krijg je een planning, zodat je weet waar je aan toe bent.' },
   { vraag: 'Is de website van mij?', antwoord: 'Ja. De website, het domein, de teksten en alle pagina\'s zijn van jou. Stop je later, dan neem je alles mee.' },
-  { vraag: 'Ik heb al een website. Kan die blijven?', antwoord: 'Meestal maak ik een nieuwe, omdat die sneller is en makkelijker te onderhouden. Goede teksten en foto\'s nemen we mee. Je oude adressen verwijzen door, zodat niemand op een lege pagina uitkomt.' },
+  { vraag: 'Ik heb al een website. Kan die blijven?', antwoord: 'Vaak kan dat. Zelf maak ik liever een nieuwe, want die is sneller en makkelijker te onderhouden. Kies je daarvoor, dan gaan goede teksten en foto\'s mee en verwijzen je oude adressen door.' },
   { vraag: 'Zit ik ergens aan vast?', antwoord: `${byId.start.naam} loopt door en kun je per jaar opzeggen. ${jaarNamen.replace(' of ', ' en ')} neem je voor minimaal 3 maanden, daarna kun je per maand opzeggen.` },
 ];
 if (!metKorting.every((k) => /^Minimaal 3 maanden, daarna per maand/.test(k.looptijd)) || !/per jaar opzegbaar/.test(byId.start.looptijd)) throw new Error('Looptijden in seo/config.json zijn veranderd: pas HOME_FAQ in pakketten.mjs aan.');

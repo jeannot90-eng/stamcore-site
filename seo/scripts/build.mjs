@@ -147,9 +147,9 @@ if (L) {
   const lokaalLive = L.paginas.filter((p) => p.status === 'live');
   const lnk = (href, label) => `          <li><a class="text-slate-300 transition hover:text-white" href="${href}">${esc(label)}</a></li>`;
   const kolom = `
-      <div>
+      <div data-inkort="Toon plaatsen">
         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Werkgebied</p>
-        <ul class="mt-4 space-y-2.5 text-sm">
+        <ul class="uitklap mt-4 space-y-2.5 text-sm">
 ${[...lokaalLive.map((o) => lnk(o.url, fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))), lnk('/werkgebied', 'Alle plaatsen')].join('\n')}
         </ul>
       </div>

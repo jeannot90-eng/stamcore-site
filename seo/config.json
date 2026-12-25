@@ -47,7 +47,7 @@
       { "onderdeel": "Kennisartikel op je eigen site", "start": false, "groei": false, "top": "1 per maand" },
       { "onderdeel": "Kant-en-klare posts bij het artikel", "start": false, "groei": false, "top": true }
     ],
-    "later": ["Social media beheer", "Google Ads-beheer", "Boekingsmodule", "Plansysteem"]
+    "later": ["Google Ads-beheer", "Boekingsmodule", "Plansysteem"]
   },
   "case": {
     "naam": "Clean up support Nederland",

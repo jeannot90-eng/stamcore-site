@@ -19,6 +19,30 @@
     document.addEventListener('click', (e) => { if (!moreMenu.contains(e.target)) moreMenu.open = false; });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') moreMenu.open = false; });
   }
+
+  // Telefoon: lange stukken inklappen (data-inkort) en rijen om opzij te vegen (data-veeg)
+  if (matchMedia('(max-width: 767.98px)').matches) {
+    document.querySelectorAll('[data-inkort]').forEach((blok) => {
+      const knop = document.createElement('button');
+      const kop = blok.closest('li, .eigendom')?.querySelector('h2, h3');
+      knop.type = 'button';
+      knop.className = 'uitklapknop';
+      const zet = (dicht) => {
+        blok.classList.toggle('dicht', dicht);
+        knop.textContent = dicht ? blok.dataset.inkort : 'Minder tonen';
+        knop.setAttribute('aria-expanded', String(!dicht));
+        if (kop) knop.setAttribute('aria-label', `${knop.textContent}: ${kop.innerText.replace(/\s+/g, ' ')}`);
+      };
+      knop.addEventListener('click', () => zet(!blok.classList.contains('dicht')));
+      zet(true);
+      blok.append(knop);
+    });
+    document.querySelectorAll('[data-veeg]').forEach((rij) => {
+      rij.tabIndex = 0;
+      rij.setAttribute('aria-label', rij.dataset.veeg);
+      if (rij.tagName === 'DIV') rij.setAttribute('role', 'region');
+    });
+  }
 </script>
 
 <script src="/capture.js" defer></script>
