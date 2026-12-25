@@ -106,4 +106,4 @@ De beoordeling duurt meestal een paar dagen. Reageer in de tussentijd gewoon net
 
 Reageren op een negatieve review gaat niet om gelijk krijgen, maar om laten zien hoe je met problemen omgaat. Kort, eerlijk, met een oplossing en je naam eronder. Een nette reactie op één slechte review kan een nieuwe klant meer vertrouwen geven dan tien vijfsterrenreviews zonder tekst.
 
-Hoe je zorgt dat er vooral veel eerlijke reviews bijkomen, lees je in [meer Google-reviews krijgen](/kennis/meer-reviews-glazenwasser). Reviews zijn ook een onderdeel van [lokale SEO voor glazenwassers](/seo-glazenwasser). En begin je net met je profiel, lees dan eerst [je Bedrijfsprofiel goed inrichten](/kennis/google-bedrijfsprofiel-glazenwasser).
+Hoe je zorgt dat er vooral veel eerlijke reviews bijkomen, lees je in [meer Google-reviews krijgen](/kennis/meer-reviews-glazenwasser). Reviews zijn ook een onderdeel van [lokale SEO](/lokale-seo). En begin je net met je profiel, lees dan eerst [je Bedrijfsprofiel goed inrichten](/kennis/google-bedrijfsprofiel-glazenwasser).

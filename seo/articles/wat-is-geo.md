@@ -57,7 +57,7 @@ Reviews zijn het zichtbare bewijs dat klanten tevreden zijn, en bekendheid is vo
 
 ### 5. Pagina's die echte klantvragen beantwoorden
 
-Een AI-assistent zoekt het antwoord op de vraag van de klant. Zorg dat dat antwoord op je website staat. Maak een pagina per dienst en per plaats waar je werkt, en beantwoord daarop de vragen die klanten je echt stellen: doe je ook zakelijke panden, hoe vaak kom je langs, werk je met osmose, kom je ook in de dorpen rond de stad? Een veelgestelde-vragenblok per pagina is daarvoor ideaal. Hoe zo'n pagina eruitziet, zie je bijvoorbeeld op onze pagina over [glazenwassers in Tilburg](/website-glazenwasser-tilburg).
+Een AI-assistent zoekt het antwoord op de vraag van de klant. Zorg dat dat antwoord op je website staat. Maak een pagina per dienst en per plaats waar je werkt, en beantwoord daarop de vragen die klanten je echt stellen: doe je ook zakelijke panden, hoe vaak kom je langs, werk je met osmose, kom je ook in de dorpen rond de stad? Een veelgestelde-vragenblok per pagina is daarvoor ideaal. Hoe zo'n pagina eruitziet, zie je bijvoorbeeld op onze pagina over [lokale SEO in Tilburg](/lokale-seo-tilburg).
 
 ### 6. Zet je bedrijfsgegevens in schema.org
 
@@ -90,4 +90,4 @@ GEO is geen knop en geen trucje. Niemand kan beloven dat een AI-assistent jouw b
 
 GEO is zorgen dat je bedrijf in de antwoorden van AI-assistenten terechtkomt. Het begint bij dezelfde basis als goede SEO: een compleet profiel bij Google en Bing, overal dezelfde gegevens, echte reviews en pagina's die de vragen van je klanten beantwoorden.
 
-Geen tijd om dit zelf bij te houden? In het Stam Core-systeem zitten deze basisdingen standaard. Lees hoe dat werkt bij [lokale SEO voor glazenwassers](/seo-glazenwasser), of kijk eerst met de [gratis website-scan](/website-scan?bron=kennis-wat-is-geo) hoe je huidige website ervoor staat.
+Geen tijd om dit zelf bij te houden? In het Stam Core-systeem zitten deze basisdingen standaard. Lees hoe dat werkt bij [lokale SEO](/lokale-seo), of kijk eerst met de [gratis website-scan](/website-scan?bron=kennis-wat-is-geo) hoe je huidige website ervoor staat.

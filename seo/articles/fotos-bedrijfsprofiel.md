@@ -91,4 +91,4 @@ Staat er een foto die niet over jouw bedrijf gaat of tegen de regels ingaat, dan
 
 Op je Bedrijfsprofiel werken echte foto's het best: je bus, jij aan het werk, voor en na. Houd je aan de eisen van Google, laat stockfoto's en filters weg en plaats regelmatig iets nieuws. Zo ziet een klant wie er komt, nog voordat hij belt.
 
-Foto's horen ook op je website, op de pagina's per dienst en per plaats. Hoe profiel en site samenwerken, zie je uitgewerkt op onze pagina over [lokale SEO voor glazenwassers](/seo-glazenwasser); voor andere vakken werkt het net zo. Wil je weten hoe je eigen site ervoor staat, ook qua foto's en snelheid? Doe de [gratis website-scan](/website-scan?bron=kennis-fotos-bedrijfsprofiel).
+Foto's horen ook op je website, op de pagina's per dienst en per plaats. Hoe profiel en site samenwerken, zie je uitgewerkt op onze pagina over [lokale SEO](/lokale-seo). Wil je weten hoe je eigen site ervoor staat, ook qua foto's en snelheid? Doe de [gratis website-scan](/website-scan?bron=kennis-fotos-bedrijfsprofiel).

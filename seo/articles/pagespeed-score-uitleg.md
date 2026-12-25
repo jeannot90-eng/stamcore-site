@@ -40,7 +40,7 @@ Hier kijkt Google naar technische netheid: draait je site via een beveiligde ver
 
 ### SEO
 
-Dit is een lijstje basiscontroles voor zoekmachines: heeft de pagina een title en een beschrijving, mag Google hem opnemen, zijn links leesbaar. Elke controle weegt even zwaar. Wat hier niet in zit, is of je tekst goed is, of je per plaats en dienst een pagina hebt en of je in Google Maps verschijnt. Een 100 op SEO betekent dus dat de basis klopt, niet dat je gevonden wordt. Wat er verder bij komt kijken, lees je bij [lokale SEO voor glazenwassers](/seo-glazenwasser).
+Dit is een lijstje basiscontroles voor zoekmachines: heeft de pagina een title en een beschrijving, mag Google hem opnemen, zijn links leesbaar. Elke controle weegt even zwaar. Wat hier niet in zit, is of je tekst goed is, of je per plaats en dienst een pagina hebt en of je in Google Maps verschijnt. Een 100 op SEO betekent dus dat de basis klopt, niet dat je gevonden wordt. Wat er verder bij komt kijken, lees je bij [lokale SEO](/lokale-seo).
 
 ## Hoe wordt de prestatiescore berekend?
 

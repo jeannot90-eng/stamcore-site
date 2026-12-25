@@ -19,7 +19,7 @@ Een glazenwasser komt op het erf, loopt door de achtertuin en heeft soms een sle
 
 Ook voor Google zelf tellen reviews. In de helppagina's over lokale zoekresultaten staat dat meer reviews en positieve beoordelingen je positie kunnen verbeteren. Het hoort bij wat Google "bekendheid" noemt, naast relevantie en afstand. Hoeveel het precies meetelt, maakt Google niet bekend, en een aantal reviews is nooit een garantie voor een plek bovenaan.
 
-Wat wel opvalt: de lat ligt in veel plaatsen niet hoog. In oktober 2026 bekeek ik de top 3 in Google Maps voor "glazenwasser" plus plaatsnaam in acht Brabantse steden. Van die 24 bedrijven hadden er **11 minder dan tien reviews**, en het laagste aantal was één. Een paar uitschieters hadden er meer dan honderd. Hoe het in jouw plaats zit, zie je snel door zelf te zoeken; voor onder meer [Eindhoven](/website-glazenwasser-eindhoven) en [Helmond](/website-glazenwasser-helmond) staan de cijfers online.
+Wat wel opvalt: de lat ligt in veel plaatsen niet hoog. In oktober 2026 bekeek ik de top 3 in Google Maps voor "glazenwasser" plus plaatsnaam in acht Brabantse steden. Van die 24 bedrijven hadden er **11 minder dan tien reviews**, en het laagste aantal was één. Een paar uitschieters hadden er meer dan honderd. Hoe het in jouw plaats zit, zie je snel door zelf te zoeken.
 
 ## Waarom je als glazenwasser weinig reviews krijgt
 
@@ -122,4 +122,4 @@ In de scans die ik deed, reageerden 17 van de 24 bedrijven bovenaan niet op hun 
 
 Meer reviews krijg je niet door één keer een actie te doen, maar door het elke klant op dezelfde, nette manier te vragen, op het moment dat de ramen nog glimmen. Een directe link, een kort appje en een QR-code op papier zijn genoeg. Blijf weg van beloningen en selectief vragen, dan bouw je reviews op die blijven staan.
 
-Reviews zijn één onderdeel van hoe je gevonden wordt. Hoe ze samenwerken met je profiel en pagina's per plaats, lees je bij [lokale SEO voor glazenwassers](/seo-glazenwasser). Ook AI-assistenten kijken naar wat klanten over je schrijven; daarover gaat [wat GEO is](/kennis/wat-is-geo). Bij een [website voor glazenwassers](/website-glazenwasser) van Stam Core krijg je een vaste reviewlink, een QR-code en een kant-en-klaar appje dat je na de ronde zelf verstuurt. Benieuwd hoe je huidige site ervoor staat? Doe de [gratis website-scan](/website-scan?bron=kennis-meer-reviews-glazenwasser).
+Reviews zijn één onderdeel van hoe je gevonden wordt. Hoe ze samenwerken met je profiel en pagina's per plaats, lees je bij [lokale SEO](/lokale-seo). Ook AI-assistenten kijken naar wat klanten over je schrijven; daarover gaat [wat GEO is](/kennis/wat-is-geo). Bij een [website voor glazenwassers](/website-glazenwasser) van Stam Core krijg je een vaste reviewlink, een QR-code en een kant-en-klaar appje dat je na de ronde zelf verstuurt. Benieuwd hoe je huidige site ervoor staat? Doe de [gratis website-scan](/website-scan?bron=kennis-meer-reviews-glazenwasser).

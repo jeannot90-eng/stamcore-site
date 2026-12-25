@@ -9,7 +9,7 @@ npm run build        # = npm run build:css + npm run seo:all (in die volgorde)
 
 | Script | Wat het doet |
 |---|---|
-| `npm run seo:all` | Bouwt de SEO-pagina's (stadspagina's, `/seo-glazenwasser`, kennisartikelen), vult header/footer/scripts en inline CSS in alle pagina's, draait de kwaliteitscheck en schrijft `sitemap.xml`. Zie [`seo/README.md`](seo/README.md). `npm run generate` doet hetzelfde. |
+| `npm run seo:all` | Bouwt de SEO-pagina's (plaatspagina's, kennisartikelen), vult header/footer/scripts en inline CSS in alle pagina's, draait de kwaliteitscheck en schrijft `sitemap.xml`. Zie [`seo/README.md`](seo/README.md). `npm run generate` doet hetzelfde. |
 | `npm run build:css` | Compileert Tailwind naar `assets/app.css`. Draai daarna altijd `seo:all`, want die zet de CSS inline in elke pagina. Gewoon `npm run build` doet beide. |
 
 Het SEO-plan staat in [`SEO-PLAN.md`](SEO-PLAN.md) en is leidend voor alle SEO-pagina's.
@@ -19,8 +19,6 @@ Het SEO-plan staat in [`SEO-PLAN.md`](SEO-PLAN.md) en is leidend voor alle SEO-p
 | Type | Patroon | Voorbeeld | Bestand |
 |---|---|---|---|
 | Branchepijler | `/website-{niche}` | `/website-glazenwasser` | handgeschreven `website-glazenwasser.html` |
-| SEO-pijler | `/seo-{niche}` | `/seo-glazenwasser` | **gegenereerd** uit `seo/templates/seo-pijler.html` |
-| Stadspagina | `/website-{niche}-{stad}` | `/website-glazenwasser-tilburg` | **gegenereerd** uit `seo/cities/{stad}.json` |
 | Kennisartikel | `/kennis/{slug}` | `/kennis/meer-reviews-glazenwasser` | **gegenereerd** uit `seo/articles/{slug}.md` |
 
 - Nieuwe pagina's zijn **zonder `.html`** (Netlify serveert `/prijzen` uit `prijzen.html`). Canonical, sitemap en interne links gebruiken ook de versie zonder `.html`.
@@ -28,7 +26,7 @@ Het SEO-plan staat in [`SEO-PLAN.md`](SEO-PLAN.md) en is leidend voor alle SEO-p
 - Plaatsnamen worden automatisch een slug: kleine letters, geen accenten of apostrofs, spaties worden `-` (`'s-Hertogenbosch` → `s-hertogenbosch`).
 - Moet een URL ooit veranderen: zet een 301 in `_redirects`.
 
-**Interne links:** home → `#branches` → pijler → stadspagina's en artikelen (de generator zet ze onder de pijler, tussen `<!-- PLAATSEN:START/END -->` en `<!-- KENNIS:START/END -->`). Stadspagina's linken naar de pijler, `/seo-glazenwasser`, `/prijzen` en nabije steden. Elke SEO-pagina heeft BreadcrumbList-schema.
+**Interne links:** kennisartikelen linken naar `/lokale-seo` of een andere pijler; de generator zet de artikelen onder `/website-glazenwasser`. Elke SEO-pagina heeft BreadcrumbList-schema.
 
 ## Publicatieregel
 

@@ -1,5 +1,7 @@
 # SEO-pagina's (glazenwassers)
 
+> **Sinds 25 december 2026:** de 28 stadspagina's voor glazenwassers en `/seo-glazenwasser` zijn vervallen (301 naar `/website-glazenwasser`). De uitleg over stadspagina's hieronder is alleen nog naslag; de scans staan nog in `seo/scans/`.
+
 Het plan staat in [`SEO-PLAN.md`](../SEO-PLAN.md) en is leidend. Dit bestand beschrijft hoe de techniek werkt, en (§ Review-afspraken) wat er tijdens reviews is besloten, zodat het voor alle volgende pagina's geldt.
 
 ```bash

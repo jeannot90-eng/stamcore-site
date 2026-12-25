@@ -64,6 +64,7 @@ export function loadNiches() {
 
 export function loadCities() {
   const dir = path.join(SEO, 'cities');
+  if (!fs.existsSync(dir)) return []; // sinds december 2026 geen stadspagina's meer
   return fs.readdirSync(dir).filter((f) => f.endsWith('.json') && !f.startsWith('_'))
     .map((f) => ({ ...readJson(`seo/cities/${f}`), _file: `seo/cities/${f}` }));
 }

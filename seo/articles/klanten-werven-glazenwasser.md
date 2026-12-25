@@ -52,7 +52,7 @@ Wat je hier zelf kunt doen:
 
 - **Richt je Bedrijfsprofiel volledig in**, met de juiste categorie, je diensten en je werkgebied. Hoe dat stap voor stap gaat, lees je in [je Bedrijfsprofiel goed inrichten](/kennis/google-bedrijfsprofiel-glazenwasser).
 - **Vraag elke nieuwe klant om een review.** Een kort appje na de eerste beurt is genoeg. Zie [meer Google-reviews krijgen](/kennis/meer-reviews-glazenwasser) voor de aanpak en de regels.
-- **Zorg dat je website per plaats laat zien waar je komt.** Een pagina voor elke plaats in je werkgebied helpt Google en de klant om te zien dat je er echt werkt. Meer daarover op [lokale SEO voor glazenwassers](/seo-glazenwasser).
+- **Zorg dat je website per plaats laat zien waar je komt.** Een pagina voor elke plaats in je werkgebied helpt Google en de klant om te zien dat je er echt werkt. Meer daarover op [lokale SEO](/lokale-seo).
 
 Dit is werk voor de lange termijn. Het levert niet volgende week klanten op, maar het blijft werken zonder dat je elke keer opnieuw moet flyeren.
 

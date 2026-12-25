@@ -58,7 +58,7 @@ Wat je in de wintermaanden kunt doen:
 1. **Werk je Bedrijfsprofiel bij.** Diensten, werkgebied, openingstijden en nieuwe foto's. Hoe dat gaat, lees je in [je Bedrijfsprofiel goed inrichten](/kennis/google-bedrijfsprofiel-glazenwasser).
 2. **Vraag reviews aan je vaste klanten** die nog nooit een review gaven. De aanpak staat in [meer Google-reviews krijgen](/kennis/meer-reviews-glazenwasser).
 3. **Kijk je website na op je telefoon.** Kun je in één tik bellen? Staat er een duidelijk aanvraagformulier? Is de site snel genoeg?
-4. **Maak pagina's voor de plaatsen waar je wilt groeien.** Google heeft tijd nodig om nieuwe pagina's te vinden en te tonen. Wie in januari begint, staat er in het voorjaar beter voor. Meer daarover op [lokale SEO voor glazenwassers](/seo-glazenwasser).
+4. **Maak pagina's voor de plaatsen waar je wilt groeien.** Google heeft tijd nodig om nieuwe pagina's te vinden en te tonen. Wie in januari begint, staat er in het voorjaar beter voor. Meer daarover op [lokale SEO](/lokale-seo).
 
 ## Je ronde opschonen
 

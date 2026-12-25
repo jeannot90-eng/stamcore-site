@@ -60,7 +60,7 @@ Afstand blijft dus meetellen, ook als je een plaats aan je servicegebied toevoeg
 
 Wil je ook buiten je eigen woonplaats gevonden worden, dan helpt het servicegebied, maar je hebt meer nodig:
 
-- **Een pagina per plaats op je website.** Een pagina die laat zien dat je in die plaats werkt, wat voor klussen je er doet en hoe klanten je bereiken. Zo heeft Google iets om te tonen als iemand je vak plus die plaatsnaam zoekt, zoals "hovenier Oisterwijk" of "loodgieter Vught". Hoe zo'n opbouw met pagina's per plaats eruitziet, zie je op onze pagina over [lokale SEO voor glazenwassers](/seo-glazenwasser); voor andere vakken werkt het op dezelfde manier.
+- **Een pagina per plaats op je website.** Een pagina die laat zien dat je in die plaats werkt, wat voor klussen je er doet en hoe klanten je bereiken. Zo heeft Google iets om te tonen als iemand je vak plus die plaatsnaam zoekt, zoals "hovenier Oisterwijk" of "loodgieter Vught". Hoe zo'n opbouw met pagina's per plaats eruitziet, zie je op onze pagina over [lokale SEO](/lokale-seo).
 - **Reviews van klanten uit die plaats.** Een review waarin een klant zijn plaats of wijk noemt, laat zien dat je er echt komt. Je vraagt dat niet letterlijk, maar het gebeurt vanzelf als je iedere klant om een review vraagt. Hoe dat netjes gaat, lees je in [meer Google-reviews krijgen](/kennis/meer-reviews-glazenwasser).
 - **Overal dezelfde gegevens.** Dezelfde naam, hetzelfde telefoonnummer en hetzelfde webadres op je profiel, je site en andere vermeldingen. Dat helpt ook AI-assistenten, zie [wat GEO is](/kennis/wat-is-geo).
 

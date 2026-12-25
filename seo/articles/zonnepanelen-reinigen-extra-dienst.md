@@ -61,7 +61,7 @@ Zet de dienst ook bij je diensten in het profiel, met een korte beschrijving. Pl
 
 Heb je op je website pagina's per plaats, noem zonnepanelen daar dan ook. Iemand die "zonnepanelen reinigen" plus een plaatsnaam zoekt, wil zien dat je in die plaats komt. Een zin als "In deze wijk reinigen we ook zonnepanelen, met dezelfde vaste ronde" laat dat zien zonder dat je een aparte pagina per plaats voor zonnepanelen hoeft te maken.
 
-Hoe pagina's per dienst en per plaats samen je vindbaarheid opbouwen, staat op [lokale SEO voor glazenwassers](/seo-glazenwasser).
+Hoe pagina's per dienst en per plaats samen je vindbaarheid opbouwen, staat op [lokale SEO](/lokale-seo).
 
 ## Reviews over zonnepanelen
 

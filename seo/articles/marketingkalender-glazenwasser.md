@@ -70,7 +70,7 @@ Een paar dingen horen het hele jaar door bij je routine:
 - **Elke maand:** een paar nieuwe foto's op je profiel, je reviewlink naar nieuwe klanten.
 - **Elk kwartaal:** je website op je telefoon nalopen en kijken of alles nog klopt.
 
-Hoe dit samenwerkt met je website en je pagina's per plaats, lees je op [lokale SEO voor glazenwassers](/seo-glazenwasser).
+Hoe dit samenwerkt met je website en je pagina's per plaats, lees je op [lokale SEO](/lokale-seo).
 
 ## Jaarkalender in het kort
 

@@ -1,5 +1,7 @@
 # SEO-plan Stam Core — niche: glazenwassers
 
+> **Sinds 25 december 2026:** de 28 stadspagina's voor glazenwassers en `/seo-glazenwasser` zijn vervallen (301 naar `/website-glazenwasser`). De uitleg over stadspagina's hieronder is alleen nog naslag; de scans staan nog in `seo/scans/`.
+
 > **Voor Claude Code.** Plaats dit bestand in de root van de repo van stam-core.nl als `SEO-PLAN.md`.
 > Lees het volledig voordat je iets bouwt. Dit plan is leidend voor alle SEO-pagina's, nu en in de toekomst.
 

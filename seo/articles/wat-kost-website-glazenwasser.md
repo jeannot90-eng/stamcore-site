@@ -101,7 +101,7 @@ Twee offertes kunnen er hetzelfde uitzien en toch ver uit elkaar lopen. Dit zijn
 
 Een website is een gereedschap, net als je telescoopsteel of je osmose-installatie. De vraag is niet alleen wat hij kost, maar wanneer hij zich terugverdient. Reken het voor jezelf uit met je eigen cijfers: wat levert één vaste klant met een abonnement je per jaar op, en hoeveel van die klanten heb je nodig om de jaarkosten van je site te dekken?
 
-Dat is geen belofte dat die klanten ook komen. Een site werkt pas als mensen hem vinden, en dat hangt ook af van je Bedrijfsprofiel, je reviews en je pagina's per plaats. Maar het helpt om een offerte in verhouding te zien. Een iets duurdere site die je aanvragen oplevert, kan uiteindelijk goedkoper zijn dan een goedkope die niemand vindt. Hoe je die vindbaarheid per plaats opbouwt, lees je bij [lokale SEO voor glazenwassers](/seo-glazenwasser).
+Dat is geen belofte dat die klanten ook komen. Een site werkt pas als mensen hem vinden, en dat hangt ook af van je Bedrijfsprofiel, je reviews en je pagina's per plaats. Maar het helpt om een offerte in verhouding te zien. Een iets duurdere site die je aanvragen oplevert, kan uiteindelijk goedkoper zijn dan een goedkope die niemand vindt. Hoe je die vindbaarheid per plaats opbouwt, lees je bij [lokale SEO](/lokale-seo).
 
 ## Samengevat
 

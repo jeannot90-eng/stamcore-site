@@ -91,6 +91,6 @@ Laat je het oplossen, vraag dan vooraf wat er precies verandert en meet voor en 
 
 ## Samengevat
 
-Een trage site op mobiel komt meestal door te grote foto's, een zware bovenkant, te veel scripts of een trage server. Meet het op je eigen telefoon en met PageSpeed Insights, pak eerst de grootste foto's en overbodige plugins aan, en meet opnieuw. Wil je weten waar jouw site staat, doe dan de [gratis website-scan](/website-scan), of lees hoe je met [lokale SEO voor glazenwassers](/seo-glazenwasser) beter gevonden wordt.
+Een trage site op mobiel komt meestal door te grote foto's, een zware bovenkant, te veel scripts of een trage server. Meet het op je eigen telefoon en met PageSpeed Insights, pak eerst de grootste foto's en overbodige plugins aan, en meet opnieuw. Wil je weten waar jouw site staat, doe dan de [gratis website-scan](/website-scan), of lees hoe je met [lokale SEO](/lokale-seo) beter gevonden wordt.
 
 Is je site zo traag dat opknappen geen zin meer heeft, en zit je in de regio Oosterhout? Lees dan over [een website laten maken in Oosterhout](/website-laten-maken-oosterhout).

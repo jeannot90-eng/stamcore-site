@@ -55,7 +55,7 @@ Dat is dezelfde lijst waar je voor SEO aan werkt. Een pagina die voor mensen dui
 
 Hier gaat het in de praktijk het vaakst mis. Een glazenwasser adverteert op "zonnepanelen reinigen", maar de advertentie komt uit op de homepage, waar vooral over ramen staat. De bezoeker moet zoeken, Google ziet een pagina die maar half past, en je betaalt voor een klik die weinig oplevert.
 
-De oplossing is hetzelfde als voor SEO: een eigen pagina per dienst, en waar het zin heeft per plaats of wijk. Een pagina over zonnepanelen reinigen met uitleg, werkwijze en een aanvraagknop scoort beter bij wie organisch zoekt, en is meteen de juiste bestemming voor je advertentie. Hoe zo'n opbouw met pagina's per dienst en plaats eruitziet, lees je op de pagina over [lokale SEO voor glazenwassers](/seo-glazenwasser).
+De oplossing is hetzelfde als voor SEO: een eigen pagina per dienst, en waar het zin heeft per plaats of wijk. Een pagina over zonnepanelen reinigen met uitleg, werkwijze en een aanvraagknop scoort beter bij wie organisch zoekt, en is meteen de juiste bestemming voor je advertentie. Hoe zo'n opbouw met pagina's per dienst en plaats eruitziet, lees je op de pagina over [lokale SEO](/lokale-seo).
 
 ### 3. Je Bedrijfsprofiel
 

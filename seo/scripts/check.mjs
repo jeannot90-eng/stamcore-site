@@ -22,7 +22,7 @@ const pages = [];
 const add = (file, type, url, extra = {}) => { if (exists(file)) pages.push({ file, type, url, ...extra }); };
 for (const n of Object.values(niches)) {
   add(n.pijlerBestand, 'pijler', n.pijlerUrl, { isPijler: true });
-  add(`${n.seoPijlerUrl.slice(1)}.html`, 'seo-pijler', n.seoPijlerUrl);
+  if (n.seoPijlerUrl) add(`${n.seoPijlerUrl.slice(1)}.html`, 'seo-pijler', n.seoPijlerUrl);
 }
 for (const c of cities) {
   const n = niches[c.niche]; if (!n) continue;

@@ -110,7 +110,7 @@ Is de backlog leeg? Stel dan zelf vijf nieuwe onderwerpen voor (met slug, titel,
 - **Afbeelding:** één OG-afbeelding per artikel in de huisstijl (1200×630) met de titel. Geen stockfoto's van wolkenkrabbers. In de tekst alleen afbeeldingen die iets uitleggen (bijv. een schematische weergave); geen screenshots van concurrenten.
 
 ### 5.4 Interne links
-- Naar minimaal één pijler (`/website-glazenwasser` of `/seo-glazenwasser`).
+- Naar minimaal één pijler (`/lokale-seo`, `/website-laten-maken` of, bij een glazenwassersartikel, `/website-glazenwasser`).
 - Naar `/website-scan` als het artikel over websites, snelheid of vindbaarheid gaat.
 - Naar `/prijzen` alleen als prijs relevant is.
 - Naar 1–2 andere live kennisartikelen met een verwant onderwerp.

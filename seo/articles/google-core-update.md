@@ -107,4 +107,4 @@ Een schilder die bij elke dienst laat zien welk werk hij deed, wat de voorbereid
 
 De core update van december 2026 is klaar en de volgende staat voor januari 2027 gepland. Raak niet in paniek van een paar plekken verschil, zeker niet in december. Meet eerst goed, kijk apart naar je Bedrijfsprofiel en verbeter alleen wat duidelijk achterblijft.
 
-Wil je weten hoe je site er nu voor staat? Doe de [gratis website-scan](/website-scan?bron=kennis-google-core-update). Hoe je stap voor stap beter gevonden wordt in de plaatsen waar je werkt, lees je bij [lokale SEO voor glazenwassers](/seo-glazenwasser).
+Wil je weten hoe je site er nu voor staat? Doe de [gratis website-scan](/website-scan?bron=kennis-google-core-update). Hoe je stap voor stap beter gevonden wordt in de plaatsen waar je werkt, lees je bij [lokale SEO](/lokale-seo).
