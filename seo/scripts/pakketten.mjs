@@ -15,7 +15,7 @@
      prijzenmeta     meta description + OG/Twitter-teksten van /prijzen
      pakketopties    <option>s voor het pakketveld in het contactformulier (home)
 =========================================================================== */
-import { config, SITE, esc, euro, fillTokens } from './lib.mjs';
+import { config, SITE, esc, euro, fillTokens, jaarPrijs } from './lib.mjs';
 
 const P = config.prijzen;
 const BTW = P.btw;
@@ -30,7 +30,12 @@ const tekst = (s, k) => fillTokens(String(s), { paginas_pm: k?.paginas_pm != nul
 const pm = (k) => euro(k.prijs_pm);
 
 /** Alle bedragen die op de site mogen staan (voor seo:check). */
-export const TOEGESTANE_BEDRAGEN = [...new Set([P.website_eenmalig, P.jaarkorting_groei, ...pakketten.map((k) => k.prijs_pm)])];
+export const TOEGESTANE_BEDRAGEN = [...new Set([P.website_eenmalig, ...pakketten.map((k) => k.prijs_pm), ...pakketten.filter((k) => k.seo).map(jaarPrijs)])];
+
+// Jaarkorting: geldt voor de pakketten met lokale SEO (Groei en Top).
+const metKorting = pakketten.filter((k) => k.seo);
+const jaarNamen = metKorting.map((k) => k.naam).join(' of ');
+const jaarRegel = `${jaarNamen} voor een jaar vastleggen: ${P.jaarkorting_procent}% korting. ${metKorting.map((k) => `${k.naam} is dan ${euro(jaarPrijs(k))}`).join(' en ')} per maand.`;
 
 // ── Bouwstenen ──────────────────────────────────────────────────────────────
 const check = '<span class="text-emerald-400" aria-hidden="true">&check;</span>';
@@ -77,7 +82,7 @@ function vergelijking() {
   const head = pakketten.map((k) => `<th scope="col" class="px-4 py-3 text-center font-display font-semibold ${k.aanrader ? 'text-electric-400' : 'text-white'}">${esc(k.naam)}${k.label ? `<span class="block text-[11px] font-normal ${k.seo ? 'text-emerald-300' : 'text-slate-500'}">${esc(k.label)}</span>` : ''}</th>`).join('');
   const rows = P.vergelijking.map((r) => `<tr class="border-t border-white/5"><th scope="row" class="px-4 py-3 text-left font-normal text-slate-300">${esc(tekst(r.onderdeel))}</th>${pakketten.map((k) => `<td class="px-4 py-3 text-center text-slate-200">${cel(r[k.id], k)}</td>`).join('')}</tr>`);
   rows.push(`<tr class="border-t border-white/5"><th scope="row" class="px-4 py-3 text-left font-normal text-slate-300">Looptijd</th>${pakketten.map((k) => `<td class="px-4 py-3 text-center text-xs text-slate-400">${esc(k.looptijd)}</td>`).join('')}</tr>`);
-  rows.push(`<tr class="border-t border-white/10"><th scope="row" class="px-4 py-3 text-left font-semibold text-white">Per maand</th>${pakketten.map((k) => `<td class="px-4 py-3 text-center font-display text-lg font-bold text-white">${pm(k)}${k.id === 'groei' ? `<span class="block text-xs font-normal text-slate-400">${euro(P.jaarkorting_groei)} bij een jaar</span>` : ''}</td>`).join('')}</tr>`);
+  rows.push(`<tr class="border-t border-white/10"><th scope="row" class="px-4 py-3 text-left font-semibold text-white">Per maand</th>${pakketten.map((k) => `<td class="px-4 py-3 text-center font-display text-lg font-bold text-white">${pm(k)}${k.seo ? `<span class="block text-xs font-normal text-slate-400">${euro(jaarPrijs(k))} bij een jaar</span>` : ''}</td>`).join('')}</tr>`);
   return `<div class="reveal mt-16">
       <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Vergelijk de pakketten</h2>
       <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/60" tabindex="0" role="region" aria-label="Vergelijkingstabel van de pakketten">
@@ -102,7 +107,7 @@ export function pakketKaarten() {
       <div class="rounded-2xl border border-white/10 bg-slate-900/40 p-6">
         <h3 class="font-display text-lg font-semibold text-white">Jaarkorting en looptijden</h3>
         <ul class="mt-3 space-y-2 text-sm text-slate-300">
-          <li><strong class="text-white">${esc(groei.naam)} voor een jaar vastleggen:</strong> ${euro(P.jaarkorting_groei)} per maand in plaats van ${pm(groei)}.</li>
+          <li><strong class="text-white">${esc(jaarNamen)} voor een jaar vastleggen:</strong> ${P.jaarkorting_procent}% korting. ${metKorting.map((k) => `${esc(k.naam)} ${euro(jaarPrijs(k))} per maand in plaats van ${pm(k)}`).join(', ')}.</li>
           ${pakketten.map((k) => `<li><strong class="text-white">${esc(k.naam)}:</strong> ${esc(k.looptijd.replace(/^./, (c) => c.toLowerCase()))}.</li>`).join('\n          ')}
           <li>Overstappen naar een hoger pakket kan altijd. Alle bedragen ${esc(BTW)}.</li>
         </ul>
@@ -137,7 +142,7 @@ export function pakketCompact() {
       <div class="mt-10 grid gap-6 lg:grid-cols-3">
         ${pakketten.map(kaartCompact).join('\n        ')}
       </div>
-      <p class="reveal mt-6 text-center text-sm text-slate-400">Alle bedragen ${esc(BTW)}. ${esc(groei.naam)} voor een jaar vastleggen: ${euro(P.jaarkorting_groei)} per maand.</p>
+      <p class="reveal mt-6 text-center text-sm text-slate-400">Alle bedragen ${esc(BTW)}. ${esc(jaarRegel)}</p>
       <div class="reveal mt-8 text-center">
         <a href="/prijzen" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10">Bekijk alle details &rarr;</a>
       </div>
@@ -168,7 +173,7 @@ export function homePakketten() {
         </ul>
       </li>`).join('\n      ')}
     </ul>
-    <p style="margin-top:1.5rem">Alle bedragen ${esc(BTW)}. ${esc(groei.naam)} voor een jaar vastleggen: ${euro(P.jaarkorting_groei)} per maand.</p>
+    <p style="margin-top:1.5rem">Alle bedragen ${esc(BTW)}. ${esc(jaarRegel)}</p>
     <div class="knoppen"><a href="/prijzen" class="knop open">Bekijk alle details</a></div>`;
 }
 
@@ -176,7 +181,7 @@ export function homePakketten() {
 export const PRIJZEN_FAQ = [
   { vraag: 'Wat is het verschil tussen de pakketten?', antwoord: `${byId.start.naam} (${pm(byId.start)} per maand) houdt je website online en bijgehouden, met een ingericht Google Bedrijfsprofiel. ${groei.naam} (${pm(groei)} per maand) voegt lokale SEO toe en laat je groeien: tot ${groei.paginas_pm} nieuwe plaats- of dienstpagina's per maand, je Bedrijfsprofiel bijgehouden, een reviewlink met QR-code en een maandoverzicht. ${byId.top.naam} (${pm(byId.top)} per maand, ook met lokale SEO) doet dat met tot ${byId.top.paginas_pm} pagina's per maand, plus een kennisartikel per maand met kant-en-klare posts. De website kost bij elk pakket ${euro(P.website_eenmalig)} eenmalig. Alle bedragen ${BTW}.` },
   { vraag: 'Kan ik later overstappen?', antwoord: 'Ja. Naar een hoger pakket kan op elk moment. Naar een lager pakket kan na de minimale looptijd.' },
-  { vraag: 'Hoe lang zit ik vast?', antwoord: `${pakketten.map((k) => `${k.naam}: ${k.looptijd.replace(/^./, (c) => c.toLowerCase())}`).join('. ')}. Leg je ${groei.naam} voor een jaar vast, dan betaal je ${euro(P.jaarkorting_groei)} per maand.` },
+  { vraag: 'Hoe lang zit ik vast?', antwoord: `${pakketten.map((k) => `${k.naam}: ${k.looptijd.replace(/^./, (c) => c.toLowerCase())}`).join('. ')}. Leg je ${jaarNamen} voor een jaar vast, dan krijg je ${P.jaarkorting_procent}% korting: ${metKorting.map((k) => `${k.naam} is dan ${euro(jaarPrijs(k))}`).join(' en ')} per maand.` },
   { vraag: 'Is de website van mij?', antwoord: 'Ja. Website, domein, teksten en alle pagina\'s blijven van jou, ook als je stopt.' },
   { vraag: 'Belooft Stam Core posities in Google?', antwoord: 'Nee. Niemand kan een plek in Google beloven, en wie dat wel doet, moet je wantrouwen. Ik zorg dat je site en Bedrijfsprofiel goed in elkaar zitten en dat er elke maand iets bijkomt. In het maandoverzicht zie je hoe vaak je gevonden, aangeklikt en gebeld wordt.' },
 ];

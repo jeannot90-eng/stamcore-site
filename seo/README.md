@@ -34,7 +34,7 @@ npm run seo:aanmelden  # na elke deploy: sitemap opnieuw bij Google + seo:index 
 ## Tokens in teksten
 
 In de JSON- en Markdown-teksten mogen deze tokens staan; de build vult ze in uit `config.json`:
-`{website_eenmalig}` `{start_pm}` `{groei_pm}` `{top_pm}` `{groei_jaar_pm}` `{vanaf_pm}` `{start_looptijd}` `{groei_looptijd}` `{top_looptijd}` `{groei_paginas}` `{top_paginas}` `{btw}`.
+`{website_eenmalig}` `{start_pm}` `{groei_pm}` `{top_pm}` `{groei_jaar_pm}` `{top_jaar_pm}` `{vanaf_pm}` `{start_looptijd}` `{groei_looptijd}` `{top_looptijd}` `{groei_paginas}` `{top_paginas}` `{btw}`.
 
 Prijsblokken op pagina's en in templates zijn partials uit `seo/scripts/pakketten.mjs`: `pakketkaarten`, `pakketcompact`, `pakketregel`, `pakketstats`, `prijzenfaq`, `prijzenschema`, `prijzenmeta`. Zet `<!-- partial:naam --><!-- /partial:naam -->` en draai `npm run seo:all`.
 Een token dat niet is ingevuld, laat de check falen.

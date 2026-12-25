@@ -129,7 +129,7 @@
   .home [data-mobile-menu] { margin-bottom: 1rem; background: var(--navy); }
 
   .w { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; }
-  .deel { position: relative; padding: 5rem 0; color: var(--tekst); background: #fff; scroll-margin-top: 4rem; }
+  .deel { position: relative; padding: 4rem 0; color: var(--tekst); background: #fff; scroll-margin-top: 4rem; }
   .deel.grijs { background: var(--grijs); }
   .home h1, .deel h2, .deel h3 { font-family: Bricolage, Figtree, sans-serif; text-wrap: balance; }
   .home h1 { color: #fff; font-weight: 800; font-size: clamp(2.5rem, 1.9rem + 2.7vw, 4.5rem); line-height: 1; letter-spacing: -.02em; }
@@ -155,14 +155,15 @@
   .knoppen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 
   .hero { padding: 7.5rem 0 4.5rem; background: var(--navy); color: #cbd5e1; }
-  .hero .w { display: grid; gap: 3rem; }
-  .hero .intro { margin-top: 1.5rem; max-width: 34rem; font-size: 1.25rem; line-height: 1.55; }
+  .hero .w { display: grid; grid-template-columns: 5rem 1fr; gap: 1.5rem 1rem; align-items: center; }
+  .hero h1, .hero .rest { grid-column: 1 / -1; }
+  .hero .intro { max-width: 34rem; font-size: 1.25rem; line-height: 1.5; }
   .hero .prijs { margin-top: 1.5rem; max-width: 34rem; }
   .hero .prijs strong { display: block; color: #fff; font-family: Bricolage, Figtree, sans-serif; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
   .hero .scan { margin-top: 1.25rem; }
   .hero .scan a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: #38bdf8; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  .hero img { width: 100%; height: auto; border-radius: 1.25rem; }
-  .hero figcaption { margin-top: .75rem; font-size: 1rem; }
+  .hero img { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; object-position: 50% 40%; }
+  .hero figcaption { display: none; }
 
   .scheef { display: grid; gap: 2rem; }
   .stappen > li { display: grid; grid-template-columns: 4.5rem 1fr; gap: .25rem 1rem; padding: 1.75rem 0; }
@@ -189,12 +190,24 @@
 
   .reviews { display: grid; gap: 3rem; margin-top: 3rem; }
   .reviews blockquote { margin-top: .75rem; color: #334155; }
+  @media (max-width: 767px) {
+    .home .deel { padding: 3rem 0; }
+    .reviews { gap: 2.25rem; }
+    .reviews blockquote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+  }
   .reviews .sterren { color: #b45309; font-size: 1.25rem; letter-spacing: .1em; line-height: 1; }
   .reviews figcaption { margin-top: 1rem; font-size: 1rem; }
 
   .plaatsen { display: grid; gap: .75rem 2rem; font-size: 1.0625rem; }
-  .navraag { padding: 1.5rem; border: 2px dashed #b45309; border-radius: .75rem; color: #7c2d12; background: #fffbeb; }
-  .navraag-kort { padding: .1rem .4rem; border: 1px dashed #b45309; border-radius: .25rem; color: #7c2d12; background: #fffbeb; font-weight: 600; }
+  .smal { max-width: 40rem; }
+  .nietlijst > li + li { margin-top: 2rem; }
+  .nietlijst p { margin-top: .5rem; }
+  .home summary { cursor: pointer; color: var(--navy); font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; gap: .6rem; list-style: none; }
+  .home summary::-webkit-details-marker { display: none; }
+  .deel summary::before { content: "+"; color: var(--accent); font-size: 1.5rem; line-height: 1; width: 1rem; }
+  .deel details[open] > summary::before { content: "\2212"; }
+  .home header summary { color: inherit; min-height: 0; gap: .25rem; font-weight: 400; }
+  .plaatsblok .plaatsen { margin-top: 1rem; }
 
   .bereik { margin-top: 2rem; border-top: 1px solid var(--lijn); }
   .bereik li { border-bottom: 1px solid var(--lijn); }
@@ -207,6 +220,7 @@
   .formulier { padding: 1.5rem; border-radius: 1rem; background: #fff; font-size: 1rem; }
   .formulier form > div, .formulier form > button, .formulier form > p { margin-top: 1.25rem; }
   .formulier label.veld, .formulier .veld { display: block; color: var(--navy); font-weight: 600; }
+  .formulier form > details, .meer > div { margin-top: 1.25rem; }
   .formulier .naast { display: grid; gap: 1.25rem; }
   .formulier input:not([type="checkbox"]):not([type="hidden"]), .formulier select, .formulier textarea { width: 100%; margin-top: .5rem; padding: .75rem 1rem; border: 1px solid #64748b; border-radius: .5rem; background: #fff; color: var(--navy); }
   .formulier ::placeholder { color: #64748b; opacity: 1; }
@@ -240,10 +254,16 @@
     .pakketten > li:first-child { padding-left: 0; }
     .pakketten > li + li { border-left: 1px solid var(--lijn); }
     .hero { padding: 9rem 0 6rem; }
-    .hero .w { grid-template-columns: 1.25fr 1fr; align-items: center; }
+    .hero .w { grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr auto auto 1fr; gap: 0 3rem; }
+    .hero h1 { grid-area: 1 / 1; align-self: end; }
+    .hero .wie { grid-area: 2 / 1; margin-top: 1.5rem; }
+    .hero .rest { grid-area: 3 / 1; margin-top: .5rem; }
+    .hero .foto { grid-area: 1 / 2 / -1 / 3; }
+    .hero img { width: 100%; height: auto; border-radius: 1.25rem; }
+    .hero figcaption { display: block; margin-top: .75rem; font-size: 1rem; }
   }
   @media (min-width: 1024px) {
-    .hero .w { grid-template-columns: 1.5fr 1fr; gap: 5rem; }
+    .hero .w { grid-template-columns: 1.5fr 1fr; column-gap: 5rem; }
     .scheef { grid-template-columns: 5fr 7fr; gap: 5rem; }
     .scheef.om { grid-template-columns: 7fr 5fr; }
     .plakt { position: sticky; top: 7rem; align-self: start; }
@@ -320,9 +340,14 @@
 <!-- ================= HERO ================= -->
 <section class="hero">
   <div class="w">
-    <div>
-      <h1>Je eigen website voor €350, gemaakt in Oosterhout</h1>
-      <p class="intro">Ik ben Jeannot. Ik maak websites voor ondernemers in de regio. En ik help je om in Google gevonden te worden in de plaatsen waar je werkt.</p>
+    <h1>Je eigen website voor €350, gemaakt in Oosterhout</h1>
+    <figure class="foto">
+      <img src="/img/jeannot-hero-800.webp" srcset="/img/jeannot-hero-240.webp 240w, /img/jeannot-hero-480.webp 480w, /img/jeannot-hero-800.webp 800w, /img/jeannot-hero-1200.webp 1200w" sizes="(min-width: 1280px) 460px, (min-width: 768px) 38vw, 80px" width="1200" height="1500" fetchpriority="high" alt="Jeannot Kustermans van Stam Core">
+      <figcaption>Jeannot, ondernemer in Oosterhout</figcaption>
+    </figure>
+    <p class="intro wie">Ik ben Jeannot. Ik maak websites voor ondernemers in de regio.</p>
+    <div class="rest">
+      <p class="intro">En ik help je om in Google gevonden te worden in de plaatsen waar je werkt.</p>
       <!-- partial:homeprijs -->
 <p class="prijs"><strong>€350 eenmalig</strong> Daarna vanaf €25 per maand voor hosting en onderhoud. Bedragen excl. btw.</p>
 <!-- /partial:homeprijs -->
@@ -332,10 +357,6 @@
       </div>
       <p class="scan">Heb je al een site? <a href="/website-scan">Doe de gratis website-scan</a></p>
     </div>
-    <figure>
-      <img src="/img/jeannot-hero-800.webp" srcset="/img/jeannot-hero-480.webp 480w, /img/jeannot-hero-800.webp 800w, /img/jeannot-hero-1200.webp 1200w" sizes="(min-width: 1280px) 460px, (min-width: 768px) 38vw, calc(100vw - 3rem)" width="1200" height="1500" fetchpriority="high" alt="Jeannot Kustermans van Stam Core">
-      <figcaption>Jeannot, ondernemer in Oosterhout</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -433,9 +454,17 @@
         </ul>
       </li>
     </ul>
-    <p style="margin-top:1.5rem">Alle bedragen excl. btw. Groei voor een jaar vastleggen: €179 per maand.</p>
+    <p style="margin-top:1.5rem">Alle bedragen excl. btw. Groei of Top voor een jaar vastleggen: 10% korting. Groei is dan €179 en Top is dan €269 per maand.</p>
     <div class="knoppen"><a href="/prijzen" class="knop open">Bekijk alle details</a></div>
 <!-- /partial:homepakketten -->
+
+    <div id="stam-leads" class="eigendom scheef">
+      <h2>Stam Leads erbij, voorlopig gratis</h2>
+      <div>
+        <p class="groot">Nieuwe klanten krijgen voorlopig gratis toegang tot Stam Leads. Dat is mijn eigen systeem voor aanvragen, en ik gebruik het zelf ook.</p>
+        <p>Aanvragen van je site komen er vanzelf binnen. Je ziet wie je nog moet bellen, maakt een offerte en laat die online tekenen. Het werkt op je telefoon en je computer.</p>
+      </div>
+    </div>
 
     <div id="eigendom" class="eigendom scheef">
       <span id="vijand" class="anker" aria-hidden="true"></span>
@@ -452,12 +481,13 @@
 <section id="cases" class="deel grijs">
   <div class="w">
     <h2>Websites die ik heb gemaakt</h2>
+    <p class="groot smal" style="margin-top:1.25rem">De meeste klanten hadden binnen een paar weken hun eerste aanvraag. En dat terwijl het seizoen nog moet beginnen.</p>
     <ul class="cases">
       <li>
         <div class="kader"><img src="/img/home-cleanup-640.webp" srcset="/img/home-cleanup-640.webp 640w, /img/home-cleanup-1200.webp 1200w" sizes="(min-width: 1280px) 592px, (min-width: 768px) 46vw, calc(100vw - 3rem)" width="1200" height="750" loading="lazy" decoding="async" alt="Homepage van Clean up support Nederland, zwart met limoengroen"></div>
         <h3>Clean up support Nederland</h3>
         <p>Van der Zee Glasbewassing ging verder als Clean up support Nederland. Ik maakte het logo, de huisstijl en een website met pagina's per dienst en plaats. Ook het Google Bedrijfsprofiel heb ik ingericht.</p>
-        <p><span class="navraag-kort">[RESULTAAT NAVRAGEN]</span></p>
+        <p class="resultaat">De eerste aanvragen zijn binnen.</p>
         <p><a href="/werk#cleanup" class="link">Lees de hele case</a></p>
       </li>
       <li>
@@ -477,8 +507,8 @@
       <li>
         <div class="kader"><img src="/img/home-lisette-640.webp" srcset="/img/home-lisette-640.webp 640w, /img/home-lisette-1200.webp 1200w" sizes="(min-width: 1280px) 592px, (min-width: 768px) 46vw, calc(100vw - 3rem)" width="1200" height="750" loading="lazy" decoding="async" alt="Homepage van Autorijschool Lisette met de zwarte lesauto"></div>
         <h3>Autorijschool Lisette</h3>
-        <p>Lisette geeft al ruim 38 jaar rijles in Oosterhout. Op haar nieuwe site staan de pakketten en prijzen bij elkaar. Bellen of appen is één tik.</p>
-        <p><span class="navraag-kort">[RESULTAAT NAVRAGEN]</span></p>
+        <p>Lisette geeft al ruim 38 jaar rijles in Oosterhout. Haar oude site viel steeds uit door verouderde techniek. Ze zocht vooral een nieuw visitekaartje. Nu staan haar pakketten en prijzen bij elkaar, en bellen of appen is één tik.</p>
+        <p><a href="#review-lisette" class="link">Lees haar review</a></p>
         <p><a href="/werk#lisette" class="link">Lees de case</a></p>
       </li>
     </ul>
@@ -505,7 +535,7 @@
         <blockquote><p>&ldquo;Top samenwerking met Stam Core. Onze oude website was echt toe aan vervanging, en Jeannot heeft ons compleet nieuw op de kaart gezet: een strak nieuw logo, een frisse huisstijl en een snelle, professionele website die er op mobiel net zo goed uitziet. Daarnaast zorgt hij dat we beter vindbaar worden in Google. (&hellip;)&rdquo;</p></blockquote>
         <figcaption><strong>Nick van der Zee</strong>, Clean up support Nederland<br><a href="https://g.page/r/CXkDSplkqRjwEBM" target="_blank" rel="noopener" class="link" aria-label="Bekijk op Google: de review van Nick van der Zee">Bekijk op Google</a></figcaption>
       </figure>
-      <figure>
+      <figure id="review-lisette" style="scroll-margin-top:6rem">
         <div class="sterren" role="img" aria-label="5 van 5 sterren">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <blockquote><p>&ldquo;Keurige en mooie website precies volgens afspraak! Prijs kwaliteit verhouding zeker in orde! Dank je wel!&rdquo;</p></blockquote>
         <figcaption><strong>Lisette Comperen</strong>, Autorijschool Lisette<br><a href="https://g.page/r/CXkDSplkqRjwEBM" target="_blank" rel="noopener" class="link" aria-label="Bekijk op Google: de review van Lisette Comperen">Bekijk op Google</a></figcaption>
@@ -538,7 +568,9 @@
       <h2>Ondernemer in Oosterhout of omgeving?</h2>
       <p class="groot" style="margin-top:1.25rem">Stam Core zit aan de Rietbeemd in Oosterhout. Ondernemers uit de buurt spreek ik het liefst gewoon in het echt.</p>
     </div>
-    <ul class="plaatsen">
+    <details class="plaatsblok" data-plaatsen open>
+      <summary>Alle plaatsen</summary>
+      <ul class="plaatsen">
       <li><a href="/website-laten-maken-breda" class="link">Website laten maken in Breda</a></li>
       <li><a href="/lokale-seo-breda" class="link">Lokale SEO in Breda</a></li>
       <li><a href="/website-laten-maken-dongen" class="link">Website laten maken in Dongen</a></li>
@@ -552,7 +584,9 @@
       <li><a href="/website-laten-maken-tilburg" class="link">Website laten maken in Tilburg</a></li>
       <li><a href="/lokale-seo-tilburg" class="link">Lokale SEO in Tilburg</a></li>
       <li><a href="/werkgebied" class="link">Het hele werkgebied</a></li>
-    </ul>
+      </ul>
+    </details>
+    <script>if (window.innerWidth < 768) document.querySelector('[data-plaatsen]').open = false;</script>
   </div>
 </section>
 <!-- WERKGEBIED-HOME:END -->
@@ -572,11 +606,24 @@
   </div>
 </section>
 
-<!-- ================= DIT DOE IK NIET (plekhouder: tekst eerst laten goedkeuren) ================= -->
+<!-- ================= DIT DOE IK NIET ================= -->
 <section id="niet" class="deel">
   <div class="w scheef">
     <h2>Dit doe ik niet</h2>
-    <p class="navraag">[TEKST NAVRAGEN] Hier komen twee of drie punten. Het voorstel ligt eerst bij Jeannot.</p>
+    <ul class="nietlijst">
+      <li>
+        <h3>Een plek in Google beloven</h3>
+        <p>Dat kan niemand. Ik doe er wel alles aan om je zo hoog mogelijk te krijgen, in Google en in AI zoals ChatGPT.</p>
+      </li>
+      <li>
+        <h3>Reviews vragen aan jouw klanten</h3>
+        <p>Dat doe je zelf. Bij Groei en Top krijg je er wel een paar makkelijke manieren voor: een link, een QR-code en een appje dat al klaarstaat.</p>
+      </li>
+      <li>
+        <h3>Je social media bijhouden</h3>
+        <p>Dat doe je makkelijk zelf met Stam Leads. Daarin zet je berichten klaar, kijk je ze na en plaats je ze wanneer het jou uitkomt.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -625,6 +672,13 @@
         </div>
 
         <div>
+          <label for="bericht" class="veld">Waar kan ik je mee helpen?</label>
+          <textarea id="bericht" name="bericht" rows="4" required placeholder="Wat doe je en in welke plaatsen werk je?"></textarea>
+        </div>
+
+        <details class="meer" data-form-meer>
+          <summary>Meer invullen (hoeft niet)</summary>
+        <div>
           <label for="bedrijf" class="veld">Bedrijf</label>
           <input id="bedrijf" name="bedrijf" type="text" autocomplete="organization" placeholder="Naam van je bedrijf">
         </div>
@@ -665,11 +719,7 @@
             <option value="Anders">Anders</option>
           </select>
         </div>
-
-        <div>
-          <label for="bericht" class="veld">Waar kan ik je mee helpen?</label>
-          <textarea id="bericht" name="bericht" rows="4" required placeholder="Wat doe je en in welke plaatsen werk je?"></textarea>
-        </div>
+        </details>
 
         <button type="submit" class="knop">Verstuur aanvraag</button>
         <p>Ik neem binnen één werkdag contact met je op. Je gegevens gebruik ik alleen om te reageren op je aanvraag. Meer daarover lees je in de <a href="/privacy" class="link">privacyverklaring</a>.</p>
@@ -815,6 +865,7 @@
     if (!optie) return;
     keuze.value = optie.value;
     document.querySelector('[data-pakket-melding]').classList.remove('hidden');
+    document.querySelector('[data-form-meer]').open = true;
     // Bijpassende interesses alvast aanvinken: elk pakket is een website, Groei en Top ook lokale SEO.
     const vink = (v) => { const c = document.querySelector(`input[name="interesse"][value="${v}"]`); if (c) c.checked = true; };
     vink('Website');

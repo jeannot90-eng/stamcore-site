@@ -30,9 +30,11 @@ export const today = () => new Date().toISOString().slice(0, 10);
 // Tokens uit config die in niche-/stadsteksten mogen staan, bijv. {groei_pm}.
 // Per pakket: {start_pm}, {groei_pm}, {top_pm} (bedrag) en {start_looptijd} enz. (tekst).
 const p = config.prijzen;
+/** Prijs per maand als je een jaar vastlegt (alleen pakketten met SEO), afgerond op hele euro's. */
+export const jaarPrijs = (k) => Math.round(k.prijs_pm * (1 - p.jaarkorting_procent / 100));
 export const TOKENS = {
   website_eenmalig: euro(p.website_eenmalig),
-  groei_jaar_pm: euro(p.jaarkorting_groei),
+  ...Object.fromEntries(p.pakketten.filter((k) => k.seo).map((k) => [`${k.id}_jaar_pm`, euro(jaarPrijs(k))])),
   vanaf_pm: euro(Math.min(...p.pakketten.map((k) => k.prijs_pm))),
   btw: p.btw,
   ...Object.fromEntries(p.pakketten.flatMap((k) => [

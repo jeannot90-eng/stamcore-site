@@ -745,10 +745,14 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
       <h2>Ondernemer in Oosterhout of omgeving?</h2>
       <p class="groot" style="margin-top:1.25rem">Stam Core zit aan de Rietbeemd in Oosterhout. Ondernemers uit de buurt spreek ik het liefst gewoon in het echt.</p>
     </div>
-    <ul class="plaatsen">
+    <details class="plaatsblok" data-plaatsen open>
+      <summary>Alle plaatsen</summary>
+      <ul class="plaatsen">
 ${livePaginas.map((o) => `      ${homeLink(o.url, fillTokens(o.dienst.anker_plaats, { plaats: o.plaats.plaats }))}`).join('\n')}
       ${homeLink('/werkgebied', 'Het hele werkgebied')}
-    </ul>
+      </ul>
+    </details>
+    <script>if (window.innerWidth < 768) document.querySelector('[data-plaatsen]').open = false;</script>
   </div>
 </section>
 `;
