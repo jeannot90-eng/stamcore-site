@@ -78,7 +78,7 @@ def unreachable(c: Ctx):
 @rule
 def noindex(c: Ctx):
     if c.home and c.home["noindex"]:
-        return Finding("noindex_home", "Homepage staat op 'noindex' — Google mag hem niet tonen", 10, "Vindbaarheid",
+        return Finding("noindex_home", "Homepage staat op 'noindex', Google mag hem niet tonen", 10, "Vindbaarheid",
                        "Met noindex vraag je Google letterlijk om de pagina níet in de zoekresultaten te zetten. "
                        "Zolang dit erop staat, ben je onvindbaar.",
                        "Noindex verwijderen (vaak een vergeten vinkje 'zoekmachines ontmoedigen' in WordPress).",
@@ -113,7 +113,7 @@ def https(c: Ctx):
     if not h:
         return None
     if not h.get("uses_https"):
-        return Finding("no_https", "Geen HTTPS — Chrome toont 'Niet veilig'", 9, "Vertrouwen",
+        return Finding("no_https", "Geen HTTPS: Chrome toont 'Niet veilig'", 9, "Vertrouwen",
                        "Bezoekers zien een waarschuwing naast het adres en haken af, zeker bij een "
                        "contactformulier. Google rankt onveilige sites bovendien lager.",
                        "Gratis SSL-certificaat (Let's Encrypt) activeren en alles naar https sturen.")
@@ -154,7 +154,7 @@ def desktop_speed(c: Ctx):
     if score is None or score >= 50:
         return None
     return Finding("desktop_speed", f"Ook op desktop traag (PageSpeed {score}/100)", 4, "Snelheid",
-                   "Zelfs op een snelle computer moet de bezoeker wachten — een slechte eerste indruk.",
+                   "Zelfs op een snelle computer moet de bezoeker wachten, een slechte eerste indruk.",
                    "Zelfde aanpak als mobiel: zware afbeeldingen en scripts aanpakken.")
 
 
@@ -318,7 +318,7 @@ def few_pages(c: Ctx):
         return None
     found = max(n, sm)
     word = "pagina" if found == 1 else "pagina's"
-    return Finding("few_pages", f"Maar {found} {word} gevonden — te weinig om lokaal te scoren", 7,
+    return Finding("few_pages", f"Maar {found} {word} gevonden, te weinig om lokaal te scoren", 7,
                    "Vindbaarheid",
                    "Iemand zoekt '[dienst] [plaats]'. Zonder aparte pagina per dienst en per plaats in je "
                    "werkgebied heeft Google niets om te tonen; de concurrent met die pagina's wint.",
@@ -490,7 +490,7 @@ def search_console(c: Ctx):
     if c.track and not (c.track.get("verification") or {}).get("google"):
         return Finding("no_gsc_tag", "Geen Search Console-verificatie zichtbaar", 3, "Meten",
                        "Search Console laat zien op welke zoekwoorden je gevonden wordt en waarschuwt bij problemen. "
-                       "We zien geen verificatietag (kan ook via DNS zijn gedaan — navragen).",
+                       "We zien geen verificatietag (kan ook via DNS zijn gedaan, navragen).",
                        "Search Console koppelen en sitemap indienen.")
 
 
@@ -522,5 +522,5 @@ def lighthouse_a11y(c: Ctx):
     if s is not None and s < 75:
         return Finding("lh_a11y", f"Toegankelijkheid scoort {s}/100", 3, "Conversie",
                        "Slecht leesbare teksten, te kleine knoppen of ontbrekende labels maken de site lastig "
-                       "voor oudere bezoekers en mensen met een beperking — een grote doelgroep voor lokale diensten.",
+                       "voor oudere bezoekers en mensen met een beperking, een grote doelgroep voor lokale diensten.",
                        "Contrast, knopgroottes en formulierlabels verbeteren.")

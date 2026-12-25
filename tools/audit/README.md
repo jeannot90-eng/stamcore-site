@@ -1,6 +1,6 @@
 # Stam Core website-audit
 
-Interne CLI om de website van een prospect door te lichten en een gebrand verbeterrapport (HTML) te maken.
+Interne CLI om de website van een prospect door te lichten en een verbeterrapport (HTML) in de huisstijl van stam-core.nl te maken. Naast het rapport komt een bestand `-zelf-nakijken.html`: de interne lijst, niet doorsturen. De opmaak staat in `tools/huisstijl/`.
 
 ## Installeren
 

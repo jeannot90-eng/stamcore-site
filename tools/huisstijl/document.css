@@ -1,0 +1,170 @@
+/* Huisstijl voor documenten die naar klanten gaan: websitescan, voorstel en rapporten.
+   Zelfde kleuren en letters als stam-core.nl (src/stijl.css). Op papier: A4 met paginanummers.
+   huis.py zet de letters erin, zodat elk bestand ook zonder internet klopt. */
+:root { --navy: #020617; --accent: #0279bb; --accent-donker: #01659d; --tekst: #475569; --grijs: #f1f5f9; --lijn: #cbd5e1;
+  --goed: #15803d; --matig: #b45309; --slecht: #b91c1c; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { font-size: 17px; }
+body { margin: 0; background: #fff; color: var(--tekst); font: 1rem/1.55 Figtree, "Segoe UI", sans-serif; }
+.w { max-width: 60rem; margin: 0 auto; padding: 0 1.75rem; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: Bricolage, Figtree, sans-serif; text-wrap: balance; }
+h2 { color: var(--navy); font-size: 2.1rem; font-weight: 800; line-height: 1.04; letter-spacing: -.025em; }
+h3 { color: var(--navy); font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+strong, b { color: var(--navy); font-weight: 600; }
+p + p { margin-top: .75rem; }
+a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.klein, .small { font-size: .875rem; }
+.muted { color: #64748b; }
+.groot, .intro { font-size: 1.1rem; }
+
+/* Voorkant */
+.voorkant { background: var(--navy); color: #cbd5e1; padding: 2rem 0 3rem; }
+.voorkant .boven { display: flex; align-items: center; justify-content: space-between; gap: 2rem; font-size: .9rem; }
+.logo { display: flex; align-items: center; gap: .7rem; }
+.logo i { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .5rem; background: linear-gradient(to bottom right, #38bdf8, #34d399); color: var(--navy); font: 700 .85rem LogoNaam, sans-serif; }
+.logo b { display: block; color: #fff; font: 700 1.05rem/1.2 LogoNaam, sans-serif; letter-spacing: -.02em; }
+.logo small { display: block; color: #94a3b8; font: 500 .62rem/1.3 LogoRegel, sans-serif; letter-spacing: .2em; }
+.voorkant h1 { max-width: 46rem; margin-top: 3.5rem; color: #fff; font-size: 3.4rem; font-weight: 800; line-height: 1; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.voorkant p { max-width: 40rem; margin-top: 1.1rem; font-size: 1.2rem; line-height: 1.45; }
+.voorkant a { color: #fff; }
+.voorkant nav { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin-top: 1.75rem; font-size: .95rem; }
+
+/* Delen */
+section { padding: 2.75rem 0 0; }
+section > h2 + * { margin-top: 1.25rem; }
+section > .intro + * { margin-top: 1.5rem; }
+section h3 + * { margin-top: .35rem; }
+.vlak, .kort, .card, details, .manual { padding: 1.35rem 1.5rem; border-radius: .75rem; background: var(--grijs); }
+.kort { font-size: 1.1rem; }
+.naast { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.25rem; }
+.regels > * { padding: .9rem 0; border-top: 1px solid var(--lijn); }
+.regels > :last-child { border-bottom: 1px solid var(--lijn); }
+.vink li { position: relative; padding: .22rem 0 .22rem 1.6rem; }
+.vink li::before { content: ""; position: absolute; left: .15rem; top: .62rem; width: .8rem; height: .42rem; border: solid var(--accent); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.note { margin-top: 1rem; font-size: .925rem; }
+.note + .tbl-wrap, .note + .checklist { margin-top: 1rem; }
+.note.warn { color: var(--matig); }
+.empty { font-style: italic; }
+
+/* Cijfers en scores */
+.cijfers, .rings { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1.25rem 1.5rem; margin-top: 1.5rem; }
+.rings { grid-template-columns: repeat(4, 1fr); }
+.cijfers > *, .ring { padding-top: .8rem; border-top: 3px solid var(--lijn); }
+.cijfers b, .ring-val { display: block; color: var(--navy); font: 800 2.6rem/1 Bricolage, sans-serif; letter-spacing: -.04em; }
+.cijfers span, .ring-label { display: block; margin-top: .35rem; color: var(--navy); font-weight: 600; line-height: 1.3; }
+.cijfers small, .ring-sub { display: block; font-size: .875rem; line-height: 1.4; }
+.cijfers .goed, .ring.green { border-color: var(--goed); } .cijfers .matig, .ring.orange { border-color: var(--matig); } .cijfers .slecht, .ring.red { border-color: var(--slecht); }
+.cijfers .goed b, .ring.green .ring-val { color: var(--goed); } .cijfers .matig b, .ring.orange .ring-val { color: var(--matig); } .cijfers .slecht b, .ring.red .ring-val { color: var(--slecht); }
+
+/* Verbeterpunten: het nummer is de volgorde van belang */
+.fcount { display: flex; gap: 1.5rem; margin-bottom: 1rem; }
+.pill { color: var(--tekst); font-size: .925rem; font-weight: 600; }
+.pill::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .45rem; border-radius: 50%; background: currentColor; }
+.pill.hoog { color: var(--slecht); } .pill.middel { color: var(--matig); } .pill.laag { color: #64748b; }
+.finding { display: grid; grid-template-columns: 3.25rem 1fr; padding: 1.25rem 0 1.35rem; border-top: 1px solid var(--lijn); }
+.finding:last-child { border-bottom: 1px solid var(--lijn); }
+.f-num { color: var(--accent); font: 800 2.1rem/1 Bricolage, sans-serif; letter-spacing: -.04em; }
+.f-meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .925rem; }
+.finding h3 { margin-top: .3rem; }
+.finding p { margin-top: .5rem; }
+.finding .detail { font-size: .875rem; overflow-wrap: anywhere; }
+
+/* Nagekeken punten */
+.checklist, .opps { display: block; }
+.chk { display: grid; grid-template-columns: 1.6rem minmax(9rem, 14rem) 1fr; gap: .75rem; padding: .6rem 0; border-top: 1px solid var(--lijn); }
+.chk:first-child { border-top: 0; }
+.ico { width: 1.35rem; height: 1.35rem; margin-top: .1rem; border-radius: 50%; background: #64748b; color: #fff; font-size: .78rem; font-weight: 600; line-height: 1.35rem; text-align: center; }
+.pass .ico { background: var(--goed); } .warn .ico { background: var(--matig); } .fail .ico { background: var(--slecht); }
+.chk-label { color: var(--navy); font-weight: 600; line-height: 1.45; }
+.chk-detail { overflow-wrap: anywhere; }
+.dot { display: inline-block; width: .6rem; height: .6rem; margin-right: .5rem; border-radius: 50%; background: #64748b; }
+.dot.green { background: var(--goed); } .dot.orange { background: var(--matig); } .dot.red { background: var(--slecht); }
+.opps li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--lijn); overflow-wrap: anywhere; }
+.opps li span:last-child { flex: none; }
+
+/* Tabellen */
+.tbl-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--lijn); text-align: left; vertical-align: top; }
+.tbl th:last-child, .tbl td:last-child { padding-right: 0; }
+.tbl thead th { padding-top: 0; border-bottom: 2px solid var(--navy); color: var(--navy); font-weight: 600; }
+.tbl tbody th, .tbl:not(.pages) td:first-child { color: var(--navy); font-weight: 600; }
+.tbl td small { display: block; color: var(--tekst); font-size: .9rem; font-weight: 400; }
+.tbl.bedragen td + td, .tbl.bedragen th + th { text-align: right; white-space: nowrap; }
+.tbl.bedragen tr.tot td { border-bottom: 0; color: var(--navy); font-size: 1.15rem; font-weight: 600; }
+.tbl.pages { font-size: .9rem; } .tbl.pages .path { max-width: 20rem; overflow-wrap: anywhere; }
+
+/* Prijs als optelsom */
+.som { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1.5rem; color: var(--navy); }
+.som b { font: 800 4.6rem/.9 Bricolage, sans-serif; letter-spacing: -.05em; }
+.som > div { display: flex; align-items: flex-end; gap: 1rem; }
+.som span { max-width: 9rem; line-height: 1.3; }
+.som .plus { color: var(--accent); font: 800 3.5rem/.95 Bricolage, sans-serif; }
+
+/* Stappen: echte volgorde */
+.steps { counter-reset: stap; }
+.step { position: relative; min-height: 3.2rem; padding: 1rem 0 1rem 3.25rem; border-top: 1px solid var(--lijn); counter-increment: stap; }
+.step:last-child { border-bottom: 1px solid var(--lijn); }
+.step::before { content: counter(stap); position: absolute; left: 0; top: 1rem; color: var(--accent); font: 800 2.1rem/1 Bricolage, sans-serif; letter-spacing: -.04em; }
+
+/* Recent werk */
+.werk { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 2rem; }
+.werk img { display: block; width: 100%; aspect-ratio: 16 / 10; margin-bottom: .8rem; border: 1px solid var(--lijn); border-radius: .6rem; object-fit: cover; object-position: top; }
+.werk blockquote { margin-top: .5rem; color: var(--navy); }
+.werk cite { display: block; margin-top: .25rem; color: var(--tekst); font-size: .9rem; font-style: normal; }
+
+/* Afsluiter en voet */
+.slot, .cta { margin-top: 3rem; padding: 2rem; border-radius: .9rem; background: var(--accent); color: #fff; }
+.slot h2, .slot h3, .cta h2, .cta h3 { color: #fff; font-size: 2.1rem; font-weight: 800; line-height: 1.04; letter-spacing: -.025em; }
+.slot p, .cta p { margin-top: .75rem; font-size: 1.1rem; }
+.slot a, .cta a, .slot strong, .cta strong { color: #fff; text-decoration-color: #fff; }
+.voet { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 2.5rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--lijn); font-size: .875rem; }
+
+/* Alleen in het volledige scanrapport */
+details { margin-top: .75rem; padding: .8rem 1.1rem; }
+.card details, .card .manual { background: #fff; }
+summary { color: var(--navy); font-weight: 600; cursor: pointer; }
+pre { margin: .5rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+.manual { margin-top: .9rem; }
+.manual-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.manual li { display: flex; gap: .7rem; align-items: baseline; padding: .3rem 0; }
+.box { flex: none; width: .9rem; height: .9rem; border: 2px solid #64748b; border-radius: .2rem; transform: translateY(.1rem); }
+.fill { display: inline-block; min-width: 5rem; border-bottom: 1px solid #64748b; }
+.btn { flex: none; padding: .45rem 1rem; border-radius: .5rem; background: var(--accent); color: #fff; text-decoration: none; }
+section h3:not(:first-child) { margin-top: 1.5rem; }
+.werk h3:not(:first-child), .finding h3:not(:first-child) { margin-top: .3rem; }
+
+@media screen and (max-width: 640px) {
+  .w { padding: 0 1.25rem; }
+  .voorkant h1 { margin-top: 2.25rem; font-size: 2.3rem; }
+  .voorkant .boven span { display: none; }
+  h2, .slot h2, .slot h3, .cta h3 { font-size: 1.75rem; }
+  .naast, .werk { grid-template-columns: 1fr; }
+  .rings { grid-template-columns: 1fr 1fr; }
+  .chk { grid-template-columns: 1.6rem 1fr; } .chk-detail { grid-column: 2; }
+  .finding { grid-template-columns: 2.25rem 1fr; } .f-num, .step::before { font-size: 1.6rem; } .step { padding-left: 2.25rem; }
+  .som { gap: 1rem .75rem; } .som b { font-size: 3.2rem; } .som .plus { font-size: 2.4rem; }
+  .chk { row-gap: 0; } .card, .kort, .vlak, .manual { padding: 1.1rem; }
+  .manual-head { flex-wrap: wrap; } .manual li { flex-wrap: nowrap; overflow-wrap: anywhere; } .fill { min-width: 2.5rem; }
+  .tbl td:has(> .dot) { white-space: nowrap; } .tbl td:has(> .dot) .muted { display: none; }
+  .tbl.pages:not(.lijst) { min-width: 44rem; }
+}
+
+@page { size: A4; margin: 14mm 0 17mm;
+  @bottom-left { content: "Stam Core, stam-core.nl, 06 42628444"; padding-left: 17mm; color: #64748b; font: 8.5pt Figtree, sans-serif; }
+  @bottom-right { content: "Pagina " counter(page) " van " counter(pages); padding-right: 17mm; color: #64748b; font: 8.5pt Figtree, sans-serif; } }
+@page :first { margin-top: 0; }
+@media print {
+  html { font-size: 12.6px; }
+  .w { max-width: none; padding: 0 17mm; }
+  .voorkant { padding: 13mm 0 12mm; }
+  .voorkant nav, .btn { display: none; }
+  h2, h3 { break-after: avoid; }
+  .finding, .step, .chk, .card:not(.lang), .kort, .vlak, .slot, .cta, .werk li, .cijfers, .rings, .manual, .som, .heel, .tbl tr { break-inside: avoid; }
+  .tbl thead { display: table-header-group; }
+  .voet, section > details, .card details:not([open]) { display: none; }  /* dichtgeklapte delen kun je op papier niet openen */
+  .nieuw-blad { break-before: page; padding-top: 0; }
+  a { overflow-wrap: anywhere; }
+}

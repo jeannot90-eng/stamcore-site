@@ -1,20 +1,27 @@
-"""HTML-rapport in Stam Core-stijl (donker, strak). Eén zelfstandig .html-bestand.
+"""HTML-rapport in de huisstijl van stam-core.nl. Eén zelfstandig .html-bestand.
 
 Opbouw: kop -> scores -> geprioriteerde verbeterpunten -> Core Web Vitals -> checklists
--> pagina's -> links -> concurrentie-gap -> nog handmatig checken.
+-> pagina's -> links -> concurrentie-gap. render_handmatig() maakt de losse lijst met wat je zelf
+nog nakijkt; die is voor intern gebruik en staat dus niet in het rapport.
+De opmaak staat in tools/huisstijl/document.css, gedeeld met het voorstel en het maandrapport.
 Alle dynamische tekst gaat door e() (HTML-escape).
 """
 
 import datetime as dt
 import html
+import sys
+from pathlib import Path
 from urllib.parse import quote_plus
 
-from . import __version__
+from . import __version__, urls
 from .models import FAIL, INFO, PASS, WARN
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "huisstijl"))
+import huis  # noqa: E402
 
 BRAND = "Stam Core"
 BRAND_URL = "https://stam-core.nl"
-BRAND_CONTACT = "info@stam-core.nl · 06 42628444"
+BRAND_CONTACT = huis.CONTACT
 
 
 def e(v) -> str:
@@ -31,21 +38,9 @@ def light(score) -> str:
 # --------------------------------------------------------------------------- bouwstenen
 
 def ring(score, label: str, sub: str = "") -> str:
-    c = light(score)
-    pct = 0 if score is None else max(0, min(100, score))
-    circ = 2 * 3.14159 * 34
-    dash = circ * pct / 100
-    value = "—" if score is None else str(score)
-    return f"""
-    <div class="ring {c}">
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        <circle cx="40" cy="40" r="34" class="track"/>
-        <circle cx="40" cy="40" r="34" class="bar" stroke-dasharray="{dash:.1f} {circ:.1f}" transform="rotate(-90 40 40)"/>
-      </svg>
-      <div class="ring-val">{value}</div>
-      <div class="ring-label">{e(label)}</div>
-      {f'<div class="ring-sub">{e(sub)}</div>' if sub else ''}
-    </div>"""
+    value = "?" if score is None else str(score)
+    return f"""<div class="ring {light(score)}"><div class="ring-val">{value}</div><div class="ring-label">{e(label)}</div>
+      {f'<div class="ring-sub">{e(sub)}</div>' if sub else ''}</div>"""
 
 
 ICON = {PASS: "✓", WARN: "!", FAIL: "✕", INFO: "i"}
@@ -65,7 +60,7 @@ def section(id_: str, title: str, body: str, intro: str = "") -> str:
 
 def _kb(n):
     if n is None:
-        return "—"
+        return "-"
     return f"{n / 1024:.0f} KB" if n < 1024 * 1024 else f"{n / 1024 / 1024:.1f} MB"
 
 
@@ -90,20 +85,23 @@ def _scores(r: dict) -> str:
     else:
         errs = [f"{k}: {v.get('error')}" for k, v in psi.items() if v.get("error")]
         if errs:
-            note = f'<p class="note warn">PageSpeed gaf een fout — {e("; ".join(errs))}</p>'
+            note = f'<p class="note warn">PageSpeed gaf een fout: {e("; ".join(errs))}</p>'
     return f'<div class="rings">{"".join(rings)}</div>{note}'
+
+
+_LEVEL_NL = {"hoog": "Belangrijk", "middel": "Verbeteren", "laag": "Kleiner punt"}
 
 
 def _findings(findings: list) -> str:
     if not findings:
-        return '<p class="empty">Geen verbeterpunten gevonden — netjes!</p>'
+        return '<p class="empty">Geen verbeterpunten gevonden. Netjes!</p>'
     cards = []
     for i, f in enumerate(findings, 1):
         cards.append(f"""
         <article class="finding {f['level']}">
           <div class="f-num">{i}</div>
           <div class="f-body">
-            <div class="f-meta"><span class="pill {f['level']}">impact {e(f['level'])}</span>
+            <div class="f-meta"><span class="pill {f['level']}">{_LEVEL_NL[f['level']]}</span>
               <span class="cat">{e(f['category'])}</span></div>
             <h3>{e(f['title'])}</h3>
             <p class="why">{e(f['why'])}</p>
@@ -112,14 +110,19 @@ def _findings(findings: list) -> str:
           </div>
         </article>""")
     counts = {lvl: sum(1 for f in findings if f["level"] == lvl) for lvl in ("hoog", "middel", "laag")}
-    summary = (f'<div class="fcount"><span class="pill hoog">{counts["hoog"]} hoog</span>'
-               f'<span class="pill middel">{counts["middel"]} middel</span>'
-               f'<span class="pill laag">{counts["laag"]} laag</span></div>')
+    summary = (f'<div class="fcount"><span class="pill hoog">{counts["hoog"]} belangrijk</span>'
+               f'<span class="pill middel">{counts["middel"]} verbeteren</span>'
+               f'<span class="pill laag">{counts["laag"]} kleiner</span></div>')
     return summary + "".join(cards)
 
 
 _CAT_CLASS = {"FAST": "green", "AVERAGE": "orange", "SLOW": "red"}
 _CAT_NL = {"FAST": "goed", "AVERAGE": "matig", "SLOW": "slecht"}
+
+
+_UITLEG = {"LCP": "Belangrijkste deel in beeld", "CLS": "Verspringen tijdens het laden", "FCP": "Eerste tekst of beeld",
+           "TBT": "Pagina reageert even niet", "Speed Index": "Pagina zichtbaar gevuld", "INP": "Reactie na een tik of klik",
+           "TTFB": "Antwoord van de server"}
 
 
 def _vitals(r: dict) -> str:
@@ -131,15 +134,15 @@ def _vitals(r: dict) -> str:
     def lab_cell(run, metric):
         v = (run.get("lab") or {}).get(metric)
         if not v:
-            return "<td>—</td>"
+            return "<td>-</td>"
         sc = v.get("score")
         cls = "na" if sc is None else "green" if sc >= 0.9 else "orange" if sc >= 0.5 else "red"
         return f'<td><span class="dot {cls}"></span>{e(v.get("display"))}</td>'
 
-    lab_rows = "".join(f"<tr><th>{m}</th>{lab_cell(mob, m)}{lab_cell(desk, m)}</tr>"
+    lab_rows = "".join(f"<tr><th>{_UITLEG[m]} <span class='muted small'>{m}</span></th>{lab_cell(mob, m)}{lab_cell(desk, m)}</tr>"
                        for m in ("LCP", "CLS", "FCP", "TBT", "Speed Index"))
-    out = f"""<h3>Labmeting (Lighthouse)</h3>
-      <table class="tbl"><thead><tr><th>Metric</th><th>Mobiel</th><th>Desktop</th></tr></thead>
+    out = f"""<h3>Testmeting van Google</h3>
+      <table class="tbl"><thead><tr><th>Wat is gemeten</th><th>Mobiel</th><th>Desktop</th></tr></thead>
       <tbody>{lab_rows}</tbody></table>"""
 
     def field_table(title, fm, fd):
@@ -154,18 +157,17 @@ def _vitals(r: dict) -> str:
                     cls = _CAT_CLASS.get(v.get("category"), "na")
                     cells += f'<td><span class="dot {cls}"></span>{e(v["display"])} <span class="muted">({_CAT_NL.get(v.get("category"), "?")})</span></td>'
                 else:
-                    cells += "<td>—</td>"
-            rows += f"<tr><th>{m}</th>{cells}</tr>"
-        return f"""<h3>{e(title)}</h3><table class="tbl"><thead><tr><th>Metric (p75)</th><th>Mobiel</th><th>Desktop</th></tr></thead>
+                    cells += "<td>-</td>"
+            rows += f"<tr><th>{_UITLEG[m]} <span class='muted small'>{m}</span></th>{cells}</tr>"
+        return f"""<h3>{e(title)}</h3><table class="tbl"><thead><tr><th>Wat is gemeten</th><th>Mobiel</th><th>Desktop</th></tr></thead>
           <tbody>{rows}</tbody></table>"""
 
-    page_field = field_table("Velddata — echte bezoekers op deze pagina (CrUX)", mob.get("field"), desk.get("field"))
-    origin_field = field_table("Velddata — echte bezoekers op het hele domein (CrUX)", mob.get("origin_field"), desk.get("origin_field"))
+    page_field = field_table("Echte bezoekers op deze pagina", mob.get("field"), desk.get("field"))
+    origin_field = field_table("Echte bezoekers op de hele site", mob.get("origin_field"), desk.get("origin_field"))
     if page_field or origin_field:
         out += page_field + origin_field
     else:
-        out += ('<p class="note">Geen CrUX-velddata: de site heeft te weinig Chrome-bezoekers om in het '
-                'openbare rapport te staan. Alleen labmetingen beschikbaar.</p>')
+        out += '<p class="note">Google heeft te weinig bezoekers gemeten om cijfers van echte bezoekers te tonen. Dit is dus alleen de testmeting.</p>'
 
     opps = mob.get("opportunities") or []
     if opps:
@@ -174,7 +176,7 @@ def _vitals(r: dict) -> str:
         out += f'<h3>Grootste snelheidswinst (mobiel)</h3><ul class="opps">{items}</ul>'
     tb = (mob.get("diagnostics") or {}).get("total_bytes")
     if tb:
-        out += f'<p class="note">Totaal paginagewicht volgens Lighthouse: {_kb(tb)}.</p>'
+        out += f'<p class="note">De pagina weegt in totaal {_kb(tb)}.</p>'
     return out
 
 
@@ -223,11 +225,11 @@ def _pages(r: dict) -> str:
         issues = sum(1 for c in p["checks"] if c["status"] in (FAIL, WARN))
         fails = sum(1 for c in p["checks"] if c["status"] == FAIL)
         cls = "red" if fails else "orange" if issues else "green"
-        alt = "—" if p["alt_coverage"] is None else f'{p["alt_coverage"]}%'
+        alt = "-" if p["alt_coverage"] is None else f'{p["alt_coverage"]}%'
         rows.append(f"""<tr>
           <td class="path"><a href="{e(p['url'])}">{e(p['path'][:60])}</a><div class="muted small">{e(p['title'][:70])}</div></td>
           <td>{p['title_len']}</td><td>{p['description_len']}</td><td>{p['h1_count']}</td>
-          <td>{p['word_count']}</td><td>{alt}</td><td class="small">{e(', '.join(p['schema_types'][:3]) or '—')}</td>
+          <td>{p['word_count']}</td><td>{alt}</td><td class="small">{e(', '.join(p['schema_types'][:3]) or '-')}</td>
           <td><span class="dot {cls}"></span>{issues}</td></tr>""")
     table = f"""<div class="tbl-wrap"><table class="tbl pages"><thead><tr><th>Pagina</th><th>Title</th><th>Descr.</th>
       <th>H1</th><th>Woorden</th><th>Alt</th><th>Schema</th><th>Punten</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>"""
@@ -253,7 +255,7 @@ def _links(r: dict) -> str:
         out += checklist([{"label": "Geen kapotte links gevonden", "status": PASS, "detail": ""}])
     if lk["unsure"]:
         rows = "".join(f'<li class="chk info"><span class="ico">?</span><span class="chk-label">{e(b["url"][:100])}</span>'
-                       f'<span class="chk-detail">{e(b["status"] or b["error"])} — blokkeert bots, even handmatig klikken</span></li>'
+                       f'<span class="chk-detail">{e(b["status"] or b["error"])} (blokkeert bots, even zelf klikken)</span></li>'
                        for b in lk["unsure"])
         out += f'<details><summary>Onzeker ({len(lk["unsure"])})</summary><ul class="checklist">{rows}</ul></details>'
     return out
@@ -286,8 +288,8 @@ def _manual(r: dict, opts: dict) -> str:
     sm = ((r.get("technical") or {}).get("sitemap") or {}).get("url_count")
 
     def item(title, link, link_label, points):
-        lis = "".join(f'<li><span class="box"></span>{p}</li>' for p in points)
-        a = f'<a class="btn" href="{e(link)}" target="_blank" rel="noopener">{e(link_label)} ↗</a>' if link else ""
+        lis = "".join(f'<li><span class="box"></span><span>{p}</span></li>' for p in points)
+        a = f'<a class="btn" href="{e(link)}" target="_blank" rel="noopener">{e(link_label)}</a>' if link else ""
         return f'<div class="manual"><div class="manual-head"><h3>{e(title)}</h3>{a}</div><ul>{lis}</ul></div>'
 
     blank = '<span class="fill"></span>'
@@ -296,7 +298,7 @@ def _manual(r: dict, opts: dict) -> str:
             f"Profiel bestaat en is geclaimd/geverifieerd {blank}",
             f"Hoofdcategorie klopt met de dienst {blank}",
             f"Aantal reviews {blank} · gemiddelde score {blank}",
-            f"Laatste review (datum) {blank} — recent = actief bedrijf",
+            f"Laatste review (datum) {blank}. Recent betekent: actief bedrijf",
             f"Reageert de eigenaar op reviews (ook negatieve)? {blank}",
             f"Foto's, openingstijden, werkgebied en websitelink ingevuld {blank}",
             "Naam/adres/telefoon identiek aan de website (NAP)",
@@ -310,7 +312,7 @@ def _manual(r: dict, opts: dict) -> str:
         ]),
         item("Aantal geïndexeerde pagina's", site_url, "site: zoeken", [
             f"Aantal resultaten bij site:{e(host.removeprefix('www.'))} {blank}",
-            f"Vergelijk: {r.get('crawl', {}).get('count', 0)} pagina's gecrawld, {sm if sm is not None else '—'} in sitemap",
+            f"Vergelijk: {r.get('crawl', {}).get('count', 0)} pagina's gecrawld, {sm if sm is not None else '-'} in sitemap",
             "Veel minder geïndexeerd dan in sitemap = indexatieprobleem; veel meer = rommel/duplicaten",
         ]),
         item("Concurrentie-gap", q_url, "Bekijk top 3", [
@@ -323,133 +325,61 @@ def _manual(r: dict, opts: dict) -> str:
 
 # --------------------------------------------------------------------------- pagina
 
-CSS = """
-:root{--bg:#020617;--card:#0b1222;--card2:#0f172a;--line:rgba(255,255,255,.08);--text:#e2e8f0;--muted:#94a3b8;
---accent:#38bdf8;--accent2:#0ea5e9;--green:#22c55e;--orange:#f59e0b;--red:#ef4444;--na:#475569}
-*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,sans-serif}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px 80px}
-header.top{border-bottom:1px solid var(--line);background:radial-gradient(1200px 300px at 20% -50%,rgba(14,165,233,.25),transparent)}
-header.top .wrap{padding-top:36px;padding-bottom:36px}
-.brand{font:700 15px "Space Grotesk",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.brand span{color:var(--text)}
-h1{font:700 clamp(28px,4vw,40px)/1.15 "Space Grotesk",Inter,sans-serif;margin:14px 0 6px;letter-spacing:-.01em}
-.sub{color:var(--muted)}.sub a{color:var(--text)}
-nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-nav.toc a{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-nav.toc a:hover{color:var(--text);border-color:var(--accent);text-decoration:none}
-section{margin-top:56px}
-h2{font:700 24px "Space Grotesk",Inter,sans-serif;margin:0 0 16px;letter-spacing:-.01em}
-h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent);margin-right:12px;vertical-align:middle}
-h3{font:600 16px "Space Grotesk",Inter,sans-serif;margin:24px 0 10px}
-.intro{color:var(--muted);margin:-6px 0 18px}.note{color:var(--muted);font-size:13px}.note.warn{color:var(--orange)}
-.muted{color:var(--muted)}.small{font-size:12px}.empty{color:var(--muted);font-style:italic}
-.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media (min-width:960px){.rings{grid-template-columns:repeat(8,1fr)}}
-@media (max-width:420px){.rings{grid-template-columns:repeat(2,1fr)}}
-.ring{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 8px 14px;text-align:center;position:relative}
-.ring svg{width:80px;height:80px;display:block;margin:0 auto}
-.ring .track{fill:none;stroke:rgba(255,255,255,.07);stroke-width:7}
-.ring .bar{fill:none;stroke-width:7;stroke-linecap:round}
-.ring.green .bar{stroke:var(--green)}.ring.orange .bar{stroke:var(--orange)}.ring.red .bar{stroke:var(--red)}
-.ring-val{position:absolute;top:16px;left:0;right:0;height:80px;font:700 24px/80px "Space Grotesk",Inter,sans-serif}
-.ring.green .ring-val{color:var(--green)}.ring.orange .ring-val{color:var(--orange)}.ring.red .ring-val{color:var(--red)}.ring.na .ring-val{color:var(--na)}
-.ring-label{font-weight:600;font-size:13px;margin-top:6px}.ring-sub{font-size:11px;color:var(--muted)}
-.fcount{display:flex;gap:8px;margin-bottom:14px}
-.pill{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:2px 10px}
-.pill.hoog{background:rgba(239,68,68,.15);color:#fca5a5}.pill.middel{background:rgba(245,158,11,.15);color:#fcd34d}
-.pill.laag{background:rgba(34,197,94,.13);color:#86efac}
-.finding{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--na);border-radius:12px;padding:18px 20px;margin-bottom:10px;break-inside:avoid}
-.finding.hoog{border-left-color:var(--red)}.finding.middel{border-left-color:var(--orange)}.finding.laag{border-left-color:var(--green)}
-.f-num{font:700 20px "Space Grotesk",Inter,sans-serif;color:var(--muted);min-width:26px}
-.f-body{flex:1;min-width:0}.f-meta{display:flex;gap:10px;align-items:center}.cat{font-size:12px;color:var(--muted)}
-.finding h3{margin:6px 0 6px;font-size:17px}.why{margin:0 0 8px}.fix{margin:0;color:#cbd5e1}.fix strong{color:var(--accent)}
-.detail{margin:8px 0 0;font-size:13px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;word-break:break-word}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 18px}
-.checklist{list-style:none;padding:0;margin:0}
-.chk{display:grid;grid-template-columns:26px minmax(160px,240px) 1fr;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
-.chk:last-child{border-bottom:0}
-.ico{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700}
-.chk.pass .ico{background:rgba(34,197,94,.15);color:var(--green)}.chk.warn .ico{background:rgba(245,158,11,.15);color:var(--orange)}
-.chk.fail .ico{background:rgba(239,68,68,.15);color:var(--red)}.chk.info .ico{background:rgba(148,163,184,.12);color:var(--muted)}
-.chk-label{font-weight:600}.chk-detail{color:var(--muted);font-size:13px;word-break:break-word}
-.tbl-wrap{overflow-x:auto}
-.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl thead th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--card2)}
-.tbl tbody th{font-weight:600}.tbl.pages td.path{max-width:320px;word-break:break-all}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--na)}
-.dot.green{background:var(--green)}.dot.orange{background:var(--orange)}.dot.red{background:var(--red)}
-.opps{list-style:none;padding:0;margin:0}.opps li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;word-break:break-all}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-top:10px}
-summary{cursor:pointer;font-weight:600;color:var(--text)}details[open] summary{margin-bottom:8px}
-pre{white-space:pre-wrap;font-size:12px;color:var(--muted);margin:0}
-.manual{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px;break-inside:avoid}
-.manual-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.manual h3{margin:0}
-.manual ul{list-style:none;padding:0;margin:10px 0 0}.manual li{display:flex;gap:10px;align-items:baseline;padding:5px 0;color:#cbd5e1}
-.box{flex:none;width:14px;height:14px;border:1.5px solid var(--muted);border-radius:3px;transform:translateY(2px)}
-.fill{display:inline-block;min-width:90px;border-bottom:1px dashed var(--muted);margin-left:4px}
-.btn{font-size:13px;font-weight:600;color:var(--bg);background:var(--accent);border-radius:8px;padding:6px 12px;white-space:nowrap}
-.btn:hover{background:var(--accent2);text-decoration:none}
-footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media (max-width:640px){.chk{grid-template-columns:26px 1fr}.chk-detail{grid-column:2}.finding{padding:14px}.f-num{display:none}}
-@media print{nav.toc,.btn{display:none}section{margin-top:32px}details{display:block}}
-"""
+def _pagina(titel: str, kop: str, sub: str, inhoud: str, nav: str = "", voet: str = "") -> str:
+    return f"""<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{e(titel)}</title>
+<style>{huis.css()}</style></head>
+<body>
+<header class="voorkant"><div class="w">
+  <div class="boven">{huis.LOGO}<span>{BRAND_CONTACT}</span></div>
+  <h1>{e(kop)}</h1>
+  <p>{sub}</p>{nav}
+</div></header>
+<main class="w">{inhoud}
+<footer class="voet"><span>Gemaakt door <a href="{BRAND_URL}">{BRAND}</a></span><span>{voet}</span></footer>
+</main></body></html>"""
 
 
 def render(r: dict, opts: dict | None = None, gap: dict | None = None) -> str:
     opts = opts or {}
     host = r.get("host") or r.get("input_url")
-    when = dt.datetime.fromisoformat(r["scanned_at"]).strftime("%d-%m-%Y %H:%M")
-    bedrijf = opts.get("bedrijf")
-    title_line = f"{bedrijf} — {host}" if bedrijf else host
+    naam = opts.get("bedrijf") or urls.bare_host(host)
+    when = dt.datetime.fromisoformat(r["scanned_at"]).strftime("%d-%m-%Y")
+    url = r.get("final_url") or r.get("input_url")
 
-    toc = [("verbeterpunten", "Verbeterpunten"), ("snelheid", "Snelheid & Core Web Vitals"),
-           ("onpage", "On-page SEO"), ("techniek", "Techniek"), ("meten", "Meten & tools"),
-           ("paginas", "Pagina's"), ("links", "Links")]
+    toc = [("verbeterpunten", "Verbeterpunten"), ("snelheid", "Snelheid"), ("onpage", "Teksten en titels"),
+           ("techniek", "Techniek"), ("meten", "Meten"), ("paginas", "Pagina's"), ("links", "Links")]
     if gap:
         toc.append(("gap", "Concurrentie"))
-    toc.append(("handmatig", "Handmatig checken"))
-    toc_html = "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in toc)
-
-    if not r.get("reachable"):
-        unreachable = '<p class="note warn">De homepage kon niet worden geladen; alleen beperkte checks zijn uitgevoerd.</p>'
-    else:
-        unreachable = ""
+    nav = "<nav>" + "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in toc) + "</nav>"
+    unreachable = "" if r.get("reachable") else (
+        '<p class="note warn">De homepage kon niet worden geladen; alleen beperkte checks zijn uitgevoerd.</p>')
 
     body = "".join([
-        section("scores", "Scores", _scores(r) + unreachable,
-                "Groen ≥ 90 · oranje 50–89 · rood &lt; 50. PageSpeed-scores zijn mobiel tenzij anders vermeld."),
-        section("verbeterpunten", "Verbeterpunten op volgorde van impact", _findings(r.get("findings") or []),
-                "Bovenaan staat wat de meeste klanten of zichtbaarheid kost. Per punt: waarom het telt en wat de oplossing is."),
-        section("snelheid", "Snelheid & Core Web Vitals", _vitals(r)),
-        section("onpage", "On-page SEO", f'<div class="card">{_onpage(r)}</div>'),
-        section("techniek", "Techniek", f'<div class="card">{_technical(r)}</div>'),
-        section("meten", "Meten & tools", f'<div class="card">{_tracking(r)}</div>',
-                "Tools die via Google Tag Manager laden zijn niet altijd zichtbaar in de broncode."),
-        section("paginas", "Pagina's", _pages(r)),
-        section("links", "Links op de homepage", f'<div class="card">{_links(r)}</div>'),
+        section("scores", "De scores", _scores(r) + unreachable,
+                "Een score van 90 of hoger is goed, 50 tot 89 kan beter en onder de 50 is slecht."),
+        section("verbeterpunten", "Wat je het beste eerst aanpakt", _findings(r.get("findings") or []),
+                "Het belangrijkste staat bovenaan. Per punt lees je waarom het telt en wat de oplossing is."),
+        section("snelheid", "Snelheid", _vitals(r)),
+        section("onpage", "Teksten en titels", f'<div class="card lang">{_onpage(r)}</div>'),
+        section("techniek", "Techniek", f'<div class="card lang">{_technical(r)}</div>'),
+        section("meten", "Meten", f'<div class="card lang">{_tracking(r)}</div>',
+                "Tools die via Google Tag Manager laden, zijn niet altijd te zien in de broncode."),
+        section("paginas", "Alle bekeken pagina's", _pages(r)),
+        section("links", "Links op de homepage", f'<div class="card lang">{_links(r)}</div>'),
         _gap(gap),
-        section("handmatig", "Nog handmatig checken", _manual(r, opts),
-                "Dit kan (of mag) niet automatisch: Google-resultaten en het Bedrijfsprofiel bekijk je zelf."),
     ])
+    body += ('<div class="slot"><h2>Vragen over dit rapport?</h2><p>Mail <a href="mailto:info@stam-core.nl">info@stam-core.nl</a> '
+             'of bel <a href="tel:+31642628444">06 42628444</a>. Je krijgt Jeannot aan de lijn.</p></div>')
+    return _pagina(f"Websitescan {naam}", f"Websitescan {naam}",
+                   f'<a href="{e(url)}">{e(url)}</a>, gemeten op {e(when)}', body, nav, f"stamcore_scan {__version__}")
 
-    return f"""<!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Website-audit {e(host)} · {BRAND}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<style>{CSS}</style></head>
-<body>
-<header class="top"><div class="wrap">
-  <div class="brand">Stam <span>Core</span> · Website-audit</div>
-  <h1>{e(title_line)}</h1>
-  <div class="sub">Gescand op {e(when)} · <a href="{e(r.get('final_url') or r.get('input_url'))}">{e(r.get('final_url') or r.get('input_url'))}</a></div>
-  <nav class="toc">{toc_html}</nav>
-</div></header>
-<main class="wrap">{body}
-<footer><span>Opgesteld door {BRAND} · <a href="{BRAND_URL}">{BRAND_URL.removeprefix('https://')}</a> · {e(BRAND_CONTACT)}</span>
-<span>stamcore_scan v{__version__}</span></footer>
-</main></body></html>"""
+
+def render_handmatig(r: dict, opts: dict | None = None) -> str:
+    """Losse werklijst voor intern gebruik: wat de scan niet zelf kan of mag nakijken."""
+    naam = (opts or {}).get("bedrijf") or urls.bare_host(r.get("host") or r.get("input_url"))
+    return _pagina(f"Zelf nakijken {naam}", f"Zelf nakijken: {naam}", "Alleen voor onszelf, niet doorsturen.",
+                   section("handmatig", "Google en het Bedrijfsprofiel", _manual(r, opts or {}),
+                           "Dit kan of mag niet automatisch. Bekijk het zelf en neem het mee in het rapport."))

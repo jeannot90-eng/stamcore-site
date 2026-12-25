@@ -281,7 +281,7 @@ def build_checks(t: dict) -> list:
     h = t.get("https") or {}
     if h:
         c.append(check("HTTPS", PASS if h["uses_https"] else FAIL,
-                       "site draait op https" if h["uses_https"] else "site draait op http — 'Niet veilig' in Chrome"))
+                       "site draait op https" if h["uses_https"] else "site draait op http, 'Niet veilig' in Chrome"))
         if h["http_redirects_to_https"]:
             c.append(check("http → https redirect", PASS if h["http_redirect_permanent"] else WARN,
                            "keten: " + " → ".join(map(str, h["http_status_chain"]))
@@ -300,7 +300,7 @@ def build_checks(t: dict) -> list:
         if not r["exists"]:
             c.append(check("robots.txt", WARN, f"niet gevonden (status {r['status'] or r['error']})"))
         elif r["blocks_all"]:
-            c.append(check("robots.txt", FAIL, "Disallow: / — blokkeert Google voor de hele site!"))
+            c.append(check("robots.txt", FAIL, "Disallow: /, blokkeert Google voor de hele site!"))
         else:
             c.append(check("robots.txt", PASS, f"{len(r['disallows'])} disallow-regel(s)"))
         c.append(check("Sitemap in robots.txt", PASS if r["sitemaps"] else WARN,
@@ -312,7 +312,7 @@ def build_checks(t: dict) -> list:
             n = s["url_count"]
             c.append(check("sitemap.xml", PASS if n else WARN,
                            f"{n}{'+' if s.get('url_count_partial') else ''} URL's"
-                           + (f" in {s['children']} sub-sitemaps" if s["is_index"] else "") + f" — {s['url']}"))
+                           + (f" in {s['children']} sub-sitemaps" if s["is_index"] else "") + f", {s['url']}"))
         else:
             c.append(check("sitemap.xml", FAIL, "geen sitemap gevonden"))
 

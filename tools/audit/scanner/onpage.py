@@ -230,15 +230,15 @@ def _page_checks(d: dict) -> list:
         c.append(check("Title-tag", FAIL, "ontbreekt"))
     else:
         st = PASS if TITLE_MIN <= tl <= TITLE_MAX else WARN
-        hint = "" if st == PASS else (" — te kort" if tl < TITLE_MIN else " — wordt afgekapt in Google")
+        hint = "" if st == PASS else (", te kort" if tl < TITLE_MIN else ", wordt afgekapt in Google")
         c.append(check("Title-tag", st, f"{tl} tekens{hint}: “{d['title'][:90]}”"))
     # Description
     dl = d["description_len"]
     if not dl:
-        c.append(check("Meta description", FAIL, "ontbreekt — Google kiest zelf een stukje tekst"))
+        c.append(check("Meta description", FAIL, "ontbreekt, Google kiest zelf een stukje tekst"))
     else:
         st = PASS if DESC_MIN <= dl <= DESC_MAX else WARN
-        hint = "" if st == PASS else (" — te kort" if dl < DESC_MIN else " — wordt afgekapt")
+        hint = "" if st == PASS else (", te kort" if dl < DESC_MIN else ", wordt afgekapt")
         c.append(check("Meta description", st, f"{dl} tekens{hint}"))
     # H1
     n = d["h1_count"]
@@ -258,7 +258,7 @@ def _page_checks(d: dict) -> list:
     else:
         c.append(check("Canonical", WARN, "ontbreekt"))
     c.append(check("Mobiele viewport", PASS if d["viewport"] else FAIL,
-                   d["viewport"] or "geen meta viewport — pagina is niet mobielvriendelijk"))
+                   d["viewport"] or "geen meta viewport, pagina is niet mobielvriendelijk"))
     c.append(check("html lang", PASS if d["lang"] else WARN, d["lang"] or "ontbreekt"))
     # Social
     og = d["og"]
@@ -268,7 +268,7 @@ def _page_checks(d: dict) -> list:
         missing = [k for k in ("title", "description", "image") if not og[k]]
         c.append(check("Open Graph", WARN, "mist: " + ", ".join(f"og:{m}" for m in missing)))
     else:
-        c.append(check("Open Graph", WARN, "geen og-tags — gedeelde links tonen geen nette preview"))
+        c.append(check("Open Graph", WARN, "geen og-tags, gedeelde links tonen geen nette preview"))
     c.append(check("Twitter card", PASS if d["twitter"]["card"] else INFO,
                    d["twitter"]["card"] or "ontbreekt (X valt terug op Open Graph)"))
     # Schema
@@ -290,7 +290,7 @@ def _page_checks(d: dict) -> list:
     # Content
     w = d["word_count"]
     st = PASS if w >= OK_WORDS else (WARN if w >= THIN_WORDS else FAIL)
-    c.append(check("Hoeveelheid tekst", st, f"±{w} woorden" + ("" if st == PASS else " — dunne content")))
+    c.append(check("Hoeveelheid tekst", st, f"±{w} woorden" + ("" if st == PASS else ", dunne content")))
     c.append(check("Links", INFO, f"{d['links']['internal']} intern, {d['links']['external']} extern"))
     if d["hreflang"]:
         c.append(check("hreflang", INFO, ", ".join(h["lang"] for h in d["hreflang"][:6])))

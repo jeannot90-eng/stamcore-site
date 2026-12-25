@@ -67,8 +67,8 @@ def compare(prospect: dict, competitor: dict) -> dict:
             verdict = "voor" if prospect_wins else "achter"
             behind += verdict == "achter"
         rows.append({"label": label, "prospect": a, "competitor": b, "verdict": verdict,
-                     "prospect_display": fmt(a) if a is not None else "—",
-                     "competitor_display": fmt(b) if b is not None else "—"})
+                     "prospect_display": fmt(a) if a is not None else "-",
+                     "competitor_display": fmt(b) if b is not None else "-"})
     return {"competitor_host": competitor.get("host"), "rows": rows, "behind": behind,
             "compared": sum(1 for r in rows if r["verdict"] != "n.v.t.")}
 

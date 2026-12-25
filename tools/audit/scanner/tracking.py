@@ -159,7 +159,7 @@ def build_checks(d: dict) -> list:
         via = " (via Tag Manager)" if t["ga4"].get("via_gtm") else ""
         c.append(check("Google Analytics 4", PASS, (", ".join(t["ga4"]["ids"]) or "gtag gevonden") + via))
     elif gtm:
-        c.append(check("Google Analytics 4", WARN, "niet in de HTML; mogelijk via Tag Manager geladen — controleer in GTM"))
+        c.append(check("Google Analytics 4", WARN, "niet in de HTML; mogelijk via Tag Manager geladen, controleer in GTM"))
     elif ua:
         c.append(check("Google Analytics 4", FAIL, "alleen oude Universal Analytics (verzamelt sinds 2023 niets meer)"))
     else:
@@ -172,7 +172,7 @@ def build_checks(d: dict) -> list:
                    + (" (via Tag Manager)" if t["meta_pixel"].get("via_gtm") else "")))
     c.append(check("Search Console-verificatietag", PASS if d["verification"]["google"] else INFO,
                    "gevonden op homepage" if d["verification"]["google"]
-                   else "geen meta-tag (kan ook via DNS/GA zijn geverifieerd — navragen)"))
+                   else "geen meta-tag (kan ook via DNS/GA zijn geverifieerd, navragen)"))
     others = [v["label"] for k, v in t.items() if v["found"] and k not in ("ga4", "gtm", "ua", "meta_pixel")]
     if others:
         c.append(check("Overige tools", INFO, ", ".join(others)))

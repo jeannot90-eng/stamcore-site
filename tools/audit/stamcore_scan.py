@@ -105,6 +105,7 @@ def print_summary(r: dict, html_path: Path, json_path: Path | None, gap: dict | 
         print(f"Concurrent {gap['competitor_host']}: prospect staat op {gap['behind']}/{gap['compared']} punten achter.")
     print()
     print(f"Rapport: {html_path}")
+    print(f"Intern:  {html_path.stem}-zelf-nakijken.html (niet doorsturen)")
     if json_path:
         print(f"JSON:    {json_path}")
     print(c(f"Klaar in {seconds:.0f} s.", "90"))
@@ -150,6 +151,8 @@ def main(argv=None) -> int:
     html_path.parent.mkdir(parents=True, exist_ok=True)
     opts = {"bedrijf": args.bedrijf, "dienst": args.dienst, "plaats": args.plaats}
     html_path.write_text(report.render(result, opts, gap), encoding="utf-8")
+    hand_path = html_path.with_name(html_path.stem + "-zelf-nakijken.html")
+    hand_path.write_text(report.render_handmatig(result, opts), encoding="utf-8")
 
     json_path = None
     if args.json:
