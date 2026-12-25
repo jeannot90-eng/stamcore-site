@@ -10,7 +10,7 @@ Bij een oplevering of review erbij:
 
 Formaten: link 1200x630, post 1080x1350 (Instagram), vierkant 1080x1080, verhaal 1080x1920 (WhatsApp en Instagram),
 linkedin en facebook (omslagfoto van de bedrijfspagina) en profiel (het logo, rond af te snijden).
-"kleur": "blauw" of "licht" geeft een andere achtergrond; het logo staat dan onderin op donkerblauw.
+"kleur": "fel" (de kleur van het logo) of "licht" geeft een andere achtergrond; het logo staat dan onderin op donkerblauw.
 Vierkant is met een beeld te klein voor een citaat; dat valt daar dus weg.
 De beelden voor gedeelde links van de site maakt seo/scripts/og.py, met dezelfde opmaak.
 """
@@ -39,7 +39,7 @@ body{position:relative;display:flex;flex-direction:column;width:var(--b);height:
 h1{color:#fff;font:800 var(--k)/.98 Bricolage;letter-spacing:-.035em}
 h1 span{display:block;width:max-content;white-space:nowrap}
 .sub{font-size:var(--s);line-height:1.35;text-wrap:balance}
-.voet{flex:none;display:flex;align-items:center;height:var(--v);padding:0 var(--p);background:#0279bb;color:#fff;font-size:calc(var(--v)*.36);font-weight:600}
+.voet{flex:none;display:flex;align-items:center;height:var(--v);padding:0 var(--p);background:#36c8c9;color:#020617;font-size:calc(var(--v)*.36);font-weight:600}
 .foto{object-fit:cover;object-position:top}
 q{display:block;color:#fff;font-weight:600;quotes:'"' '"';text-wrap:pretty}
 .wie{margin-top:.5em}
@@ -63,15 +63,15 @@ q{display:block;color:#fff;font-weight:600;quotes:'"' '"';text-wrap:pretty}
 .post.met h1{margin-top:48px}.post.met .foto{aspect-ratio:16/9;margin-top:42px}
 .zoek{display:flex;align-items:center;gap:26px;margin-top:auto;padding:34px 40px;border-radius:999px;background:#fff;color:#020617;font-size:46px;font-weight:600;white-space:nowrap}
 .zoek svg{flex:none;width:46px;height:46px}.zoek+h1{margin-top:64px!important}
-.blauw{background:#0279bb;color:#fff}
+.fel{background:#36c8c9;color:#020617}.fel h1,.fel q{color:#020617}
 .licht{background:#fff;color:#475569}.licht h1,.licht q{color:#020617}.licht .zoek{border:3px solid #cbd5e1}
-.blauw .voet,.licht .voet{justify-content:space-between;height:168px;background:#020617;font-size:38px}
-.staand.blauw .in,.staand.licht .in{padding-top:56px}
+.fel .voet,.licht .voet{justify-content:space-between;height:168px;background:#020617;color:#fff;font-size:38px}
+.staand.fel .in,.staand.licht .in{padding-top:56px}
 .licht .foto{border:2px solid #cbd5e1}
-.staand.blauw:not(.met) h1,.staand.licht:not(.met) h1{margin-top:auto}
+.staand.fel:not(.met) h1,.staand.licht:not(.met) h1{margin-top:auto}
 .staand.met.portret .foto{aspect-ratio:auto;flex:1;min-height:0;object-position:50% 45%;margin:44px 0 0;border-radius:18px 18px 0 0}
 .staand.met.portret .rest{flex:none;order:-1;margin-top:0}.staand.portret .logo{order:-3}.staand.portret .in>h1{order:-2}.staand.portret .sub{margin-top:24px}
-.verhaal.blauw .voet,.verhaal.licht .voet{height:330px}
+.verhaal.fel .voet,.verhaal.licht .voet{height:330px}
 
 .linkedin .in{padding:0 420px 0 610px;justify-content:center}.linkedin{--p:0px;--v:0px;--k:108px}
 .linkedin .voet{justify-content:center;width:420px;position:absolute;right:0;top:0;height:100%;padding:0;font-size:56px}
@@ -83,7 +83,7 @@ q{display:block;color:#fff;font-weight:600;quotes:'"' '"';text-wrap:pretty}
 .verhaal{--k:168px;--s:50px}.verhaal.met h1{--k:120px}.verhaal q{font-size:52px}
 """
 
-LOEP = '<svg viewBox="0 0 24 24" fill="none" stroke="#0279bb" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>'
+LOEP = '<svg viewBox="0 0 24 24" fill="none" stroke="#0b7a80" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>'
 
 # Laat de kop en het citaat krimpen tot alles past.
 PAS = """document.fonts.ready.then(()=>{const in_=document.querySelector('.in'),b=in_.clientWidth-parseFloat(getComputedStyle(in_).paddingLeft)-parseFloat(getComputedStyle(in_).paddingRight);
@@ -127,7 +127,15 @@ def maak(uit: Path, formaat: str, **inhoud) -> Path:
     with tempfile.TemporaryDirectory(prefix="beeld-") as t:
         bron, png = Path(t) / "b.html", Path(t) / "b.png"
         bron.write_text(pagina(formaat, **inhoud), encoding="utf-8")
-        huis.plaatje(bron, png, *MATEN[formaat])
+        # Chrome tekent heel soms een blokje verkeerd: pas goed als twee keer achter elkaar hetzelfde eruit komt.
+        vorige = None
+        for _ in range(5):
+            huis.plaatje(bron, png, *MATEN[formaat])
+            if png.read_bytes() == vorige:
+                break
+            vorige = png.read_bytes()
+        else:
+            sys.exit(f"Beeld blijft verschillen: {uit}")
         uit.parent.mkdir(parents=True, exist_ok=True)
         with Image.open(png) as im:
             if im.size != MATEN[formaat]:

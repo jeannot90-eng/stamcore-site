@@ -1,7 +1,7 @@
 /* Huisstijl voor documenten die naar klanten gaan: websitescan, voorstel en rapporten.
    Zelfde kleuren en letters als stam-core.nl (src/stijl.css). Op papier: A4 met paginanummers.
    huis.py zet de letters erin, zodat elk bestand ook zonder internet klopt. */
-:root { --navy: #020617; --accent: #0279bb; --accent-donker: #01659d; --tekst: #475569; --grijs: #f1f5f9; --lijn: #cbd5e1;
+:root { --navy: #020617; --fel: #36c8c9; --accent: #0b7a80; --tekst: #475569; --grijs: #f1f5f9; --lijn: #cbd5e1;
   --goed: #15803d; --matig: #b45309; --slecht: #b91c1c; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html { font-size: 17px; }
@@ -28,7 +28,7 @@ a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decor
 .logo small { display: block; color: #94a3b8; font: 500 .62rem/1.3 LogoRegel, sans-serif; letter-spacing: .2em; }
 .voorkant h1 { max-width: 46rem; margin-top: 3.5rem; color: #fff; font-size: 3.4rem; font-weight: 800; line-height: 1; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .voorkant p { max-width: 40rem; margin-top: 1.1rem; font-size: 1.2rem; line-height: 1.45; }
-.voorkant a { color: #fff; }
+.voorkant a { color: var(--fel); text-decoration-color: var(--fel); }
 .voorkant nav { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin-top: 1.75rem; font-size: .95rem; }
 
 /* Delen */
@@ -116,10 +116,10 @@ section h3 + * { margin-top: .35rem; }
 .werk cite { display: block; margin-top: .25rem; color: var(--tekst); font-size: .9rem; font-style: normal; }
 
 /* Afsluiter en voet */
-.slot, .cta { margin-top: 3rem; padding: 2rem; border-radius: .9rem; background: var(--accent); color: #fff; }
-.slot h2, .slot h3, .cta h2, .cta h3 { color: #fff; font-size: 2.1rem; font-weight: 800; line-height: 1.04; letter-spacing: -.025em; }
+.slot, .cta { margin-top: 3rem; padding: 2rem; border-radius: .9rem; background: var(--fel); color: var(--navy); }
+.slot h2, .slot h3, .cta h2, .cta h3 { color: var(--navy); font-size: 2.1rem; font-weight: 800; line-height: 1.04; letter-spacing: -.025em; }
 .slot p, .cta p { margin-top: .75rem; font-size: 1.1rem; }
-.slot a, .cta a, .slot strong, .cta strong { color: #fff; text-decoration-color: #fff; }
+.slot a, .cta a, .slot strong, .cta strong { color: var(--navy); text-decoration-color: var(--navy); }
 .voet { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 2.5rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--lijn); font-size: .875rem; }
 
 /* Alleen in het volledige scanrapport */
@@ -132,7 +132,7 @@ pre { margin: .5rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-si
 .manual li { display: flex; gap: .7rem; align-items: baseline; padding: .3rem 0; }
 .box { flex: none; width: .9rem; height: .9rem; border: 2px solid #64748b; border-radius: .2rem; transform: translateY(.1rem); }
 .fill { display: inline-block; min-width: 5rem; border-bottom: 1px solid #64748b; }
-.btn { flex: none; padding: .45rem 1rem; border-radius: .5rem; background: var(--accent); color: #fff; text-decoration: none; }
+.btn { flex: none; padding: .45rem 1rem; border-radius: .5rem; background: var(--fel); color: var(--navy); text-decoration: none; }
 section h3:not(:first-child) { margin-top: 1.5rem; }
 .werk h3:not(:first-child), .finding h3:not(:first-child) { margin-top: .3rem; }
 
