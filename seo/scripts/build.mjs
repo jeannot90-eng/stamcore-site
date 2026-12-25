@@ -748,7 +748,7 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
   <div class="w scheef">
     <div>
       <h2>Ondernemer in Oosterhout of omgeving?</h2>
-      <p class="groot" style="margin-top:1.25rem">Stam Core zit aan de Rietbeemd in Oosterhout. Ondernemers uit de buurt spreek ik het liefst gewoon in het echt.</p>
+      <p class="groot" style="margin-top:1.25rem">Stam Core zit aan de Rietbeemd in Oosterhout. Ondernemers uit de buurt spreek ik het liefst gewoon in het echt. Zit je verder weg? Dan bellen we of spreken we online af.</p>
     </div>
     <details class="plaatsblok" data-plaatsen open>
       <summary>Alle plaatsen</summary>
