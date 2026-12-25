@@ -543,6 +543,26 @@ if (L) {
         <h3>${esc(k.titel)}</h3>
         <p>${esc(fillTokens(k.tekst))}</p>
       </li>`))}`);
+  // Voorbeeld van een plaatspagina op /lokale-seo: echte pagina van Jeannots eigen bedrijf, bewust zonder cijfers.
+  const EXTERN = 'target="_blank" rel="noopener" class="link"';
+  const voorbeeldPagina = `<!-- branche-ok -->
+<section id="voorbeeld" class="deel">
+  <div class="w">
+    <h2>Zo ziet zo'n pagina eruit</h2>
+    <p class="groot" style="margin-top:1.25rem">Deze is van mijn eigen bedrijf, Kustermans Glas &amp; Gevelreiniging. Eén dienst en één plaats, op één pagina.</p>
+    <div class="paginavoorbeeld">
+      <a href="https://kustermans-reiniging.nl/diensten/gevelreiniging/oosterhout/" target="_blank" rel="noopener" class="kader"><img src="/img/seo-pagina-1200.webp" srcset="/img/seo-pagina-640.webp 640w, /img/seo-pagina-1200.webp 1200w" sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, calc(100vw - 3rem)" width="1200" height="750" loading="lazy" decoding="async" alt="Bekijk de pagina Gevelreiniging in Oosterhout van Kustermans Glas &amp; Gevelreiniging"></a>
+      <ul class="rijen">
+        <li><h3>Dienst en plaats in de kop</h3><p>Je ziet meteen wat je krijgt en waar.</p></li>
+        <li><h3>Tekst die alleen hier klopt</h3><p>De bedrijventerreinen Weststad, Vijf Eiken en Statendam staan er met naam in.</p></li>
+        <li><h3>Vragen met een antwoord</h3><p>Zoals: beschadigt gevelreiniging mijn metselwerk niet?</p></li>
+        <li><h3>Meteen een knop</h3><p>Bovenaan vraag je een offerte aan of stuur je een appje.</p></li>
+      </ul>
+    </div>
+    <p style="margin-top:2rem">Hetzelfde idee in een ander vak: <a href="https://toilethelden.nl/mobiel-toilet-huren-raamsdonksveer" ${EXTERN}>mobiel toilet huren in Raamsdonksveer</a> van Toilethelden en <a href="https://nestvrij.nl/werkgebied/breda/" ${EXTERN}>vogelwering in Breda</a> van Nestvrij.</p>
+  </div>
+</section>
+<!-- /branche-ok -->`;
   const casesLive = L.cases.filter((c) => c.status === 'mag');
   const casesHtml = `<!-- branche-ok -->
 ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
@@ -682,6 +702,7 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
   </div>
 </section>`,
       krijgHtml(x),
+      pj.slug === 'lokale-seo' ? voorbeeldPagina : '',
       perPlaats.length ? sectie(`${kop('Per plaats', `${x.naam} bij jou in de buurt`)}
     <ul class="plaatsen">
       ${perPlaats.map((o) => linkItem(o.url, fillTokens(x.anker_plaats, { plaats: o.plaats.plaats }))).join('\n      ')}
