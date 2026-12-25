@@ -510,7 +510,7 @@ if (L) {
         <a href="${scanUrl}" class="knop">Doe de gratis website-scan</a>
         <a href="${wa}" target="_blank" rel="noopener" class="knop open">App via WhatsApp</a>
       </div>`;
-  const hero = ({ crumbs, h1, intro, scanUrl, wa }) => `<section class="hero">
+  const hero = ({ crumbs, h1, intro, scanUrl, wa, na = '' }) => `<section class="hero">
   <div class="w">
     <!-- uniek -->
     <nav aria-label="Broodkruimel" class="kruimel">
@@ -521,9 +521,20 @@ if (L) {
         ${paras(intro)}
     </div>
     <!-- /uniek -->
-    ${knoppen(scanUrl, wa)}
+    ${knoppen(scanUrl, wa)}${na}
   </div>
 </section>`;
+  // Zoekbalk op /lokale-seo: wat een klant intikt. Kiezen werkt zonder script.
+  const ZOEKVAK = ['kapper', 'hovenier', 'installateur', 'schilder', 'rijschool'];
+  const zoekbalk = `
+    <div class="zoeker">
+      <h2>Zo zoekt je klant</h2>
+      <p class="zoekbalk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/></svg><span>${ZOEKVAK.map((v) => `<span data-vak="${v}">${v}</span>`).join('')} bij mij in de buurt</span></p>
+      <fieldset>
+        <legend>Wat doe jij?</legend>
+        ${ZOEKVAK.map((v, i) => `<label><input type="radio" name="zoekvak" value="${v}"${i ? '' : ' checked'}><span>${v[0].toUpperCase()}${v.slice(1)}</span></label>`).join('\n        ')}
+      </fieldset>
+    </div>`;
   const rijen = (items, tag = 'ul') => `<${tag} class="rijen">
       ${items.join('\n      ')}
     </${tag}>`;
@@ -664,7 +675,7 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
       faqPage(faq),
     ] };
     const main = [
-      hero({ crumbs: [['Home', '/'], [x.naam]], h1: fillTokens(pj.h1), intro: pj.intro, scanUrl, wa }),
+      hero({ crumbs: [['Home', '/'], [x.naam]], h1: fillTokens(pj.h1), intro: pj.intro, scanUrl, wa, na: pj.slug === 'lokale-seo' ? zoekbalk : '' }),
       `<section class="deel">
   <div class="w leeskolom artikel">
       ${markdown(pj.body)}

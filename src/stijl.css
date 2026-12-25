@@ -204,3 +204,23 @@
 .punten > li { position: relative; padding-left: 1.25rem; }
 .punten > li + li { margin-top: .5rem; }
 .punten > li::before { content: ""; position: absolute; left: 0; top: .65em; width: .375rem; height: .375rem; border-radius: 50%; background: var(--accent); }
+
+/* Zoekbalk op /lokale-seo: wat een klant intikt */
+.zoeker { margin-top: 3.5rem; }
+.zoeker h2 { color: #fff; font-family: Bricolage, Figtree, sans-serif; font-size: 1.625rem; font-weight: 800; letter-spacing: -.02em; }
+.zoekbalk { display: flex; align-items: center; gap: .5em; margin-top: 1rem; padding: .5em .75em; border-radius: 3em; background: #fff; color: var(--navy); font-family: Bricolage, Figtree, sans-serif; font-size: clamp(1rem, 4.7vw, 4rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+.zoekbalk svg { flex: none; width: .8em; height: .8em; color: var(--accent); }
+.zoekbalk [data-vak] { display: none; }
+.zoeker:has([value="kapper"]:checked) [data-vak="kapper"],
+.zoeker:has([value="hovenier"]:checked) [data-vak="hovenier"],
+.zoeker:has([value="installateur"]:checked) [data-vak="installateur"],
+.zoeker:has([value="schilder"]:checked) [data-vak="schilder"],
+.zoeker:has([value="rijschool"]:checked) [data-vak="rijschool"] { display: inline; }
+.zoeker fieldset { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.zoeker legend { margin-bottom: .5rem; color: #cbd5e1; }
+.zoeker label { position: relative; }
+.zoeker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.zoeker label span { display: flex; align-items: center; height: 2.75rem; padding: 0 1rem; border: 1px solid #94a3b8; border-radius: 2rem; color: #fff; }
+.zoeker label:hover span { border-color: #fff; }
+.zoeker input:checked + span { border-color: var(--accent); background: var(--accent); font-weight: 600; }
+.zoeker input:focus-visible + span { outline: 3px solid #38bdf8; outline-offset: 3px; }
