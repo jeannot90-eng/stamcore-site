@@ -1,5 +1,6 @@
 /* ===========================================================================
-   Huisstijl van alle pagina's. Kleuren: donkerblauw, wit, lichtgrijs en één accent voor knoppen en links.
+   Huisstijl van alle pagina's. Kleuren: donkerblauw, wit, lichtgrijs en één accent: de kleur van het logo.
+   --fel is voor knoppen en voor links op donker, --accent is de donkere versie voor tekst en cijfers op wit en grijs.
    Letters: Bricolage Grotesque (koppen) en Figtree (tekst), zelf gehost, SIL Open Font License.
    Opbouw van een pagina: .hero (donker), daarna .deel; build.mjs wisselt wit en .grijs af.
    Alleen de homepage heeft nog een eigen <style>, voor onderdelen die nergens anders staan.
@@ -12,7 +13,7 @@
 @font-face { font-family: LogoNaam; font-weight: 700; src: url(data:font/woff2;base64,d09GMgABAAAAAAWcAA8AAAAACwQAAAVBAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjAbggocVgZgP1NUQVQqAHQRCAqIWIcxATYCJAMsCxgABCAFhDQHIBtACQAuBtzdDRGIiASJqr5/djpUu6rBrsZD/H7fzsy733YxlajapbMJMQsFb5TmkUSUrFrf/+SmP4QZqQp4RUPqFipimAadOMwDc5dTX88z859uvgv/Bww4LMJiDHQNGpvvGlsTrzK4+x8g3O//v5+rE6tiVoJoXdyA0t9E3z5m96whYsm0Q0k7hGQeknprPxEyoQVszQV2ujQgID7o0AUCvTAKyK7tCF3Iojahl/C9TSgiTiDQZZJUjNVkbSv49EjtJvBR4G8yY5/SaoLRdKkitanLrEQ8Iu4QbEiRtbnCGlYPw/6oq09agpYWUP+Eivynfpcoq/q3mvq7tuyvR16fBpDi7Jh+dVulCCQamiuQmgM35k2obiO8R6uWUgsOIgbohaLr5mPt8pKcPIcGeV3rBLCJdxK7ITVERHB4tbWbADw1jr169T/lNBIFBMR7xjkwDioyA4O0o0dhHFFr7Aggd1BLwgdU0QS6C5j2Mva7J3KOU6aFlJIRxcpeywo53eCQrTZZbZUVlhfEe4Wo1RehGwwB+oO4DPEGgKLZh5CSFqf16+cVNS4jFotoxQzw8Q2k06X0CzHC+bK3+0Y5e5HM+NpToM6DvOgNeXZ36AuIc8DcHZxt2xFnGhu6cy/i7Fl0C7rC+b6Y+57A2exUVNCyVQCTiqA3HnP2Q/QFZ292vwLB4Oz14MeKuzuc/R0rphMvwBL7NMUdolVnfNuMft4QFa42OiyPpW9ht298mkZyljGY0iMIa1l0yx6NLLocjC6N3Njr0W3ssuptqx5d3diGI+6ijVEMuu+s7J4NbO86mrMLzbB8bLNAxcqJ50kfLYGEZSG7bcje9CFQFoJJClR3ZYFzuT10Txh3rkujlMXIlIauWuuIjAF+HpX/P5/K63033exS9vTwNRtDhOf/HvuL3CSK+iz06w7C8ZJ6EUHUCM8noLGvP0w4tnW6ry9s6u1yF83ZNaf9u1xOj2fSSBcVrm6QkA1t1fuqGtpJSXljQYDLZ5LHA4t6N03KqdDXsl3sorrCsvLSjAQOOnRbIfFVEZkNxcX53SaipsaeWqqo5bq4cZ9WxOV7YiO2dqxSVPuaUgqaiouLB8dmwsfeGbuiCDItjShvF2bPZYvOEeI3UlvM8frOmGKZRdp3msuO07RGf+EigStPnOcoM0pzU1jTRFMiIxfD1N7V5sJCa71XfYGVKqyu0hfnWWsTtQGSovQMzl1VxuvajoRzhcO5V1PSjsLan5MzA24dS8n4CQP6vs7Bq2OS6vPJqQXxq2ISh9Kijd0gpXe1I6/M0ujXSIhWVDsmVFG5NdUki1zI5zFSYti/lh2wP1GYby4knmREAHP+q7SwyZrJa6aumauZy+COGtT4+TqNLnfm3dKv6Q/9ccCTD4Hksbf0woBv/r/RKDoMeHtXuBrwYdf1ZoioT1fiKh1oShD8sCqr2xEcIdtAiGz36h+yx3/yIhZkPwizFGKyBPCqHchUAB4erI1bMKLygREQdNuOCQJd1eU0VJQxwEtsY5jimjH18dlYWeLn8hJnbBgRuLFpUlQa+lgSBgcE9Iot10SY0I4DWIViNoGVlpqGHV8qYm7ia/VSlcNbmEnJm7WEFcU+3EaPr/Gj6rhy9otLONhpUKxs+OKQL7Izs8klJqamjep0kMFpOsVITMWwb6qWlImeFCOeK2viClsVocnU64+vsKL2bJ3NlNQfNqB3p8IRslgeUo08pNm6czK1PVYZV4taxucFI8x+F2AjP/NwMzsbHBsM8Js4WU2sAalWB2UNpCpFMVBAgfpuCwgAAAA=) format("woff2"); }
 @font-face { font-family: LogoRegel; font-weight: 500; src: url(data:font/woff2;base64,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) format("woff2"); }
 
-.stam { --navy: #020617; --accent: #0279bb; --accent-donker: #01659d; --tekst: #475569; --grijs: #f1f5f9; --lijn: #cbd5e1;
+.stam { --navy: #020617; --fel: #36c8c9; --fel-donker: #2bb1b2; --accent: #0b7a80; --tekst: #475569; --grijs: #f1f5f9; --lijn: #cbd5e1;
   background: var(--navy); font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 .stam header a[href="/"] .font-display, .stam footer a[href="/"] .font-display { font-family: LogoNaam, sans-serif; }
 .stam header a[href="/"] .uppercase { font-family: LogoRegel, sans-serif; }
@@ -20,8 +21,8 @@
 /* Vaste balk bovenaan, dicht donkerblauw zodat hij ook boven de lichte delen leesbaar is */
 .stam [data-header] { background: var(--navy); }
 .stam [data-navbar] { margin-top: 0; padding: .875rem 0; border: 0; border-radius: 0; background: none; }
-.stam [data-navbar] a[href="/#contact"] { background: var(--accent); color: #fff; box-shadow: none; }
-.stam [data-navbar] a[href="/#contact"]:hover, .stam [data-mobile-menu] a[href="/#contact"]:hover { background: var(--accent-donker); }
+.stam [data-navbar] a[href="/#contact"], .stam [data-mobile-menu] a[href="/#contact"] { background: var(--fel); color: var(--navy); box-shadow: none; }
+.stam [data-navbar] a[href="/#contact"]:hover, .stam [data-mobile-menu] a[href="/#contact"]:hover { background: var(--fel-donker); }
 .stam [data-mobile-menu] { margin-bottom: 1rem; background: var(--navy); }
 .stam > footer { font-size: 1rem; }
 
@@ -38,20 +39,20 @@
 .deel p + p, .hero p + p { margin-top: 1rem; }
 .groot { font-size: 1.25rem; }
 .klein { font-size: 1rem; }
-.label { margin-bottom: .625rem; color: var(--accent-donker); font-size: 1rem; font-weight: 600; }
+.label { margin-bottom: .625rem; color: var(--accent); font-size: 1rem; font-weight: 600; }
 .kop { max-width: 48rem; }
 .kop .groot { margin-top: 1.25rem; }
 .kop + * { margin-top: 2.5rem; }
 .link { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.link:hover { color: var(--accent-donker); }
+.link:hover { color: var(--accent); }
 .anker { position: absolute; top: 0; }
-.stam :focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.stam :focus-visible { outline: 3px solid var(--fel); outline-offset: 3px; }
 .deel :focus-visible, .paneel :focus-visible { outline-color: var(--accent); }
 
 /* Knoppen */
-.knop { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .75rem 1.5rem; border: 2px solid var(--accent); border-radius: .625rem; background: var(--accent); color: #fff; font-size: 1.0625rem; font-weight: 600; line-height: 1.2; text-align: center; transition: background-color .15s, border-color .15s; }
-.knop:hover { background: var(--accent-donker); border-color: var(--accent-donker); }
-.knop.open { background: transparent; border-color: currentColor; }
+.knop { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .75rem 1.5rem; border: 2px solid var(--fel); border-radius: .625rem; background: var(--fel); color: var(--navy); font-size: 1.0625rem; font-weight: 600; line-height: 1.2; text-align: center; transition: background-color .15s, border-color .15s; }
+.knop:hover { background: var(--fel-donker); border-color: var(--fel-donker); }
+.knop.open { background: transparent; border-color: currentColor; color: #fff; }
 .knop.open:hover { background: #fff; border-color: #fff; color: var(--navy); }
 .deel .knop.open { color: var(--navy); }
 .deel .knop.open:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
@@ -66,9 +67,9 @@
 .hero h1 { max-width: 58rem; }
 .hero .intro { max-width: 42rem; font-size: 1.25rem; line-height: 1.5; }
 .hero h1 + .intro { margin-top: 1.5rem; }
-.hero .label { color: #7dd3fc; }
+.hero .label { color: var(--fel); }
 .hero .regel { margin-top: 1.25rem; font-size: 1rem; }
-.hero .regel a, .hero .kruimel a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.hero .regel a, .hero .kruimel a:hover { color: var(--fel); text-decoration: underline; text-underline-offset: 4px; }
 .kruimel { margin-bottom: 1.5rem; font-size: 1rem; }
 .kruimel span { padding: 0 .25rem; }
 
@@ -222,8 +223,8 @@
 .zoeker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .zoeker label span { display: flex; align-items: center; height: 2.75rem; padding: 0 1rem; border: 1px solid #94a3b8; border-radius: 2rem; color: #fff; }
 .zoeker label:hover span { border-color: #fff; }
-.zoeker input:checked + span { border-color: var(--accent); background: var(--accent); font-weight: 600; }
-.zoeker input:focus-visible + span { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.zoeker input:checked + span { border-color: var(--fel); background: var(--fel); color: var(--navy); font-weight: 600; }
+.zoeker input:focus-visible + span { outline: 3px solid var(--fel); outline-offset: 3px; }
 /* Voorbeeld van een plaatspagina op /lokale-seo */
 .paginavoorbeeld { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
 .paginavoorbeeld .kader { align-self: start; border: 1px solid var(--lijn); }
