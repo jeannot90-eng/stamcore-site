@@ -8,7 +8,9 @@ Bij een oplevering of review erbij:
   "beeld": "home-lisette-1200.webp"  (een echte foto of schermafbeelding uit img/, of een volledig pad)
   "citaat": "letterlijk uit de Google-review", "wie": "Lisette Comperen, Autorijschool Lisette"
 
-Formaten: link 1200x630, post 1080x1350 (Instagram), vierkant 1080x1080, verhaal 1080x1920 (WhatsApp en Instagram).
+Formaten: link 1200x630, post 1080x1350 (Instagram), vierkant 1080x1080, verhaal 1080x1920 (WhatsApp en Instagram),
+linkedin en facebook (omslagfoto van de bedrijfspagina) en profiel (het logo, rond af te snijden).
+"kleur": "blauw" of "licht" geeft een andere achtergrond; het logo staat dan onderin op donkerblauw.
 Vierkant is met een beeld te klein voor een citaat; dat valt daar dus weg.
 De beelden voor gedeelde links van de site maakt seo/scripts/og.py, met dezelfde opmaak.
 """
@@ -23,7 +25,8 @@ from PIL import Image
 
 import huis
 
-MATEN = {"link": (1200, 630), "post": (1080, 1350), "vierkant": (1080, 1080), "verhaal": (1080, 1920)}
+MATEN = {"link": (1200, 630), "post": (1080, 1350), "vierkant": (1080, 1080), "verhaal": (1080, 1920),
+         "linkedin": (2256, 382), "facebook": (1702, 630), "profiel": (800, 800)}
 
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
@@ -58,10 +61,29 @@ q{display:block;color:#fff;font-weight:600;quotes:'"' '"';text-wrap:pretty}
 .staand.quote:not(.met) .wie{margin:40px 0 auto;font-size:38px}
 .vierkant.met h1{--k:84px;margin-top:40px}.vierkant.met .foto{aspect-ratio:auto;flex:1;min-height:0;margin:36px 0 48px}
 .post.met h1{margin-top:48px}.post.met .foto{aspect-ratio:16/9;margin-top:42px}
+.zoek{display:flex;align-items:center;gap:26px;margin-top:auto;padding:34px 40px;border-radius:999px;background:#fff;color:#020617;font-size:46px;font-weight:600;white-space:nowrap}
+.zoek svg{flex:none;width:46px;height:46px}.zoek+h1{margin-top:64px!important}
+.blauw{background:#0279bb;color:#fff}
+.licht{background:#fff;color:#475569}.licht h1,.licht q{color:#020617}.licht .zoek{border:3px solid #cbd5e1}
+.blauw .voet,.licht .voet{justify-content:space-between;height:168px;background:#020617;font-size:38px}
+.staand.blauw .in,.staand.licht .in{padding-top:56px}
+.licht .foto{border:2px solid #cbd5e1}
+.staand.blauw:not(.met) h1,.staand.licht:not(.met) h1{margin-top:auto}
+.staand.met.portret .foto{aspect-ratio:auto;flex:1;min-height:0;object-position:50% 45%;margin:44px 0 0;border-radius:18px 18px 0 0}
+.staand.met.portret .rest{flex:none;order:-1;margin-top:0}.staand.portret .logo{order:-3}.staand.portret .in>h1{order:-2}.staand.portret .sub{margin-top:24px}
+.verhaal.blauw .voet,.verhaal.licht .voet{height:330px}
+
+.linkedin .in{padding:0 420px 0 610px;justify-content:center}.linkedin{--p:0px;--v:0px;--k:108px}
+.linkedin .voet{justify-content:center;width:420px;position:absolute;right:0;top:0;height:100%;padding:0;font-size:56px}
+.facebook .in{padding:0 320px;justify-content:center;text-align:center}.facebook{--p:0px;--v:0px;--k:132px;--s:38px}.facebook h1 span{margin:0 auto}
+.facebook .sub{margin-top:28px;font-size:38px}.facebook .voet{height:96px;padding:0;justify-content:center;font-size:36px}
+.profiel{--l:440px;align-items:center;justify-content:center}
 /* Bovenin en onderin een verhaal zet de app zijn eigen knoppen: daar blijft het leeg */
 .verhaal .in{padding-top:230px}.verhaal .voet{height:330px;align-items:flex-start;padding-top:44px;font-size:46px}
 .verhaal{--k:168px;--s:50px}.verhaal.met h1{--k:120px}.verhaal q{font-size:52px}
 """
+
+LOEP = '<svg viewBox="0 0 24 24" fill="none" stroke="#0279bb" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>'
 
 # Laat de kop en het citaat krimpen tot alles past.
 PAS = """document.fonts.ready.then(()=>{const in_=document.querySelector('.in'),b=in_.clientWidth-parseFloat(getComputedStyle(in_).paddingLeft)-parseFloat(getComputedStyle(in_).paddingRight);
@@ -70,7 +92,7 @@ const h=document.querySelector('h1');krimp(h,()=>[...h.children].every(x=>x.offs
 const q=document.querySelector('q'),r=document.querySelector('.rest')||in_;krimp(q,()=>r.scrollHeight<=r.clientHeight&&in_.scrollHeight<=in_.clientHeight)})"""
 
 
-def pagina(formaat: str, kop=(), sub: str = "", voet: str = "stam-core.nl", beeld: str = "", citaat: str = "", wie: str = "", **_) -> str:
+def pagina(formaat: str, kop=(), sub: str = "", voet: str = "stam-core.nl", beeld: str = "", citaat: str = "", wie: str = "", kleur: str = "", zoek: str = "", portret: bool = False, **_) -> str:
     e = html.escape
     b, h = MATEN[formaat]
     foto = ""
@@ -78,18 +100,25 @@ def pagina(formaat: str, kop=(), sub: str = "", voet: str = "stam-core.nl", beel
         pad = Path(beeld) if Path(beeld).is_absolute() else huis.ROOT / "img" / beeld
         foto = f'<img class="foto" src="{pad.as_uri()}" alt="">'
     titel = f"<h1>{''.join(f'<span>{e(r)}</span>' for r in kop)}</h1>" if kop else ""
+    if formaat == "profiel":
+        return _html("profiel", b, h, '<div class="logo"><i>SC</i></div>', "")
+    zoekbalk = f'<div class="zoek">{LOEP}{e(zoek)}</div>' if zoek else ""
     onder = f'<p class="sub">{e(sub)}</p>' if sub else ""
     quote = f'<q>{e(citaat)}</q><p class="wie">{e(wie)}</p>' if citaat else ""
     klas = " ".join([formaat, "" if formaat == "link" else "staand", "met" if beeld else "", "quote" if citaat else ""])
+    if formaat in ("linkedin", "facebook"):
+        return _html(formaat, b, h, f'<div class="in">{titel}{onder}</div>', voet)
+    klas += f" {kleur}" + (" portret" if portret else "")
     if formaat == "link":
         return _html(klas, b, h, f'<div class="in">{huis.LOGO}<div class="tekst">{titel}{onder}</div></div>{foto}', voet)
     rest = f'<div class="rest">{onder}{quote}</div>' if beeld and formaat != "vierkant" else (onder + quote if not beeld else "")
-    return _html(klas, b, h, f'<div class="in">{huis.LOGO}{titel}{foto}{rest}</div>', voet)
+    return _html(klas, b, h, f'<div class="in">{"" if kleur else huis.LOGO}{zoekbalk}{titel}{foto}{rest}</div>', voet, bool(kleur))
 
 
-def _html(klas: str, b: int, h: int, inhoud: str, voet: str) -> str:
+def _html(klas: str, b: int, h: int, inhoud: str, voet: str, logo_onder: bool = False) -> str:
+    onder = f'<div class="voet">{huis.LOGO if logo_onder else ""}<span>{html.escape(voet)}</span></div>' if voet else ""
     return (f'<!doctype html><html lang="nl"><meta charset="utf-8"><style>{huis.letters()}{CSS}</style>'
-            f'<body class="{klas}" style="--b:{b}px;--h:{h}px">{inhoud}<div class="voet">{html.escape(voet)}</div><script>{PAS}</script></body></html>')
+            f'<body class="{klas}" style="--b:{b}px;--h:{h}px">{inhoud}{onder}<script>{PAS}</script></body></html>')
 
 
 def maak(uit: Path, formaat: str, **inhoud) -> Path:
