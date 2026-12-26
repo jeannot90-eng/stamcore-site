@@ -144,7 +144,7 @@ export function pakketRegel() {
 // ── Homepage: prijsregel in de hero en de pakketten ──
 export function homePrijs() {
   const vanaf = Math.min(...pakketten.map((k) => k.prijs_pm));
-  return `<p class="prijs"><strong>${euro(P.website_eenmalig)} eenmalig</strong> Daarna vanaf ${euro(vanaf)} per maand voor hosting en onderhoud. Bedragen ${esc(BTW)}.</p>`;
+  return `<p class="prijs"><strong>${euro(P.website_eenmalig)} eenmalig</strong> Daarna vanaf ${euro(vanaf)} per maand, met lokale SEO vanaf ${euro(Math.min(...metKorting.map((k) => k.prijs_pm)))}. Bedragen ${esc(BTW)}.</p>`;
 }
 
 export function homePakketten() {
@@ -167,9 +167,11 @@ export function homePakketten() {
 // Elk antwoord staat ook elders op de site: prijs, planning en eigendom op /website-laten-maken, de bestaande
 // website op /website-laten-maken-dongen, de looptijden op /prijzen. Pas je daar iets aan, doe het dan ook hier.
 export const HOME_FAQ = [
-  { vraag: 'Wat kost een website?', antwoord: `De website kost ${euro(P.website_eenmalig)} eenmalig. Daarna betaal je ${pm(byId.start)} per maand voor hosting en onderhoud. Wil je ook gevonden worden in je regio, dan kies je een pakket met lokale SEO: ${metKorting.map((k) => `${k.naam} voor ${pm(k)}`).join(' of ')} per maand. Alle bedragen zijn ${BTW}.` },
+  { vraag: 'Wat kost een website met lokale SEO voor een zzp\'er of klein bedrijf?', antwoord: `De website kost ${euro(P.website_eenmalig)} eenmalig. Daarna betaal je ${pm(byId.start)} per maand voor hosting en onderhoud. Wil je ook gevonden worden in je regio, dan kies je een pakket met lokale SEO: ${metKorting.map((k) => `${k.naam} voor ${pm(k)}`).join(' of ')} per maand. Alle bedragen zijn ${BTW}.` },
   { vraag: 'Hoe snel staat mijn website online?', antwoord: 'Dat hangt vooral af van hoe snel we teksten en foto\'s rond hebben. Na het eerste gesprek krijg je een planning, zodat je weet waar je aan toe bent.' },
-  { vraag: 'Is de website van mij?', antwoord: 'Ja. De website, het domein, de teksten en alle pagina\'s zijn van jou. Stop je later, dan neem je alles mee.' },
+  { vraag: 'Is de website echt van mij als ik later stop?', antwoord: 'Ja. De website, het domein, de teksten en alle pagina\'s zijn van jou. Stop je later, dan neem je alles mee.' },
+  { vraag: 'Hoe kom ik hoger in Google Maps in mijn eigen werkgebied?', antwoord: 'Google kijkt of je bij de zoekvraag past, hoe dichtbij je zit en hoe bekend je bent. Waar je zit, kun je niet veranderen. De rest wel. Zorg dat je Bedrijfsprofiel klopt, maak pagina\'s per dienst en plaats, en vraag na elke klus om een review. Een vaste plek kan niemand je beloven.' },
+  { vraag: 'Ik heb geen tijd of zin om teksten te schrijven. Hoe werkt dat?', antwoord: 'Dat hoeft ook niet. We hebben een kort gesprek en jij vertelt over je werk. Ik schrijf de teksten en bouw de site. Jij leest alles na en stuurt foto\'s van je klussen, gewoon met je telefoon gemaakt.' },
   { vraag: 'Ik heb al een website. Kan die blijven?', antwoord: 'Vaak kan dat. Zelf maak ik liever een nieuwe, want die is sneller en makkelijker te onderhouden. Kies je daarvoor, dan gaan goede teksten en foto\'s mee en verwijzen je oude adressen door.' },
   { vraag: 'Zit ik ergens aan vast?', antwoord: `${byId.start.naam} loopt door en kun je per jaar opzeggen. ${jaarNamen.replace(' of ', ' en ')} neem je voor minimaal 3 maanden, daarna kun je per maand opzeggen.` },
 ];
