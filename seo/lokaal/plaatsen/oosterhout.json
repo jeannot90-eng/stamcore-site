@@ -75,8 +75,8 @@
       "bron": "https://www.oosterhout.nl/ondernemers/bedrijventerreinen/statendam"
     },
     {
-      "feit": "Rietbeemd (4907 ED) ligt in wijk 06 Dommelbergen; Made hoort bij gemeente Drimmelen, Raamsdonksveer bij Geertruidenberg, Dongen is een eigen gemeente. Opgezocht 2026-12-26",
-      "bron": "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=Rietbeemd%20Oosterhout"
+      "feit": "Stam Core ligt in wijk 06 Dommelbergen; Made hoort bij gemeente Drimmelen, Raamsdonksveer bij Geertruidenberg, Dongen is een eigen gemeente. Opgezocht 2026-12-26",
+      "bron": "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=Dommelbergen%20Oosterhout"
     }
   ],
   "diensten": {
@@ -91,7 +91,7 @@
       ],
       "lokaal_titel": "Een webbouwer om de hoek",
       "lokaal": [
-        "Stam Core zit aan de Rietbeemd, in de wijk Dommelbergen. Wil je eerst kennismaken, dan drinken we koffie bij mij of ik kom naar jouw zaak of werkplaats.",
+        "Stam Core zit in Oosterhout zelf, in de wijk Dommelbergen. Wil je eerst kennismaken, dan drinken we koffie bij mij of ik kom naar jouw zaak of werkplaats.",
         "Tijdens de bouw zie je de site groeien en kun je altijd even bellen of appen. Na de livegang blijf ik je aanspreekpunt voor vragen en aanpassingen."
       ],
       "lokaal_eigen": "Naast Stam Core run ik in Oosterhout Kustermans Glas & Gevelreiniging. Ik ken dus het verschil tussen een website die er mooi uitziet en een website die werk oplevert.",
@@ -110,7 +110,7 @@
         },
         {
           "titel": "Samen de teksten doorlopen",
-          "tekst": "Aan de keukentafel in Dorst of bij mij aan de Rietbeemd lezen we de eerste versie door. Zo komen de juiste woorden, diensten en kerkdorpen erin."
+          "tekst": "Aan de keukentafel in Dorst of bij mij in Dommelbergen lezen we de eerste versie door. Zo komen de juiste woorden, diensten en kerkdorpen erin."
         },
         {
           "titel": "Na de livegang gewoon bereikbaar",
@@ -160,7 +160,7 @@
         },
         {
           "vraag": "Kunnen we gewoon even in Oosterhout afspreken?",
-          "antwoord": "Ja, graag zelfs. Bij mij aan de Rietbeemd of bij jou op de zaak, ook in Dorst, Den Hout en Oosteind. Bel of app even, dan prikken we een moment."
+          "antwoord": "Ja, graag zelfs. Bij mij of bij jou op de zaak, ook in Dorst, Den Hout en Oosteind. Bel of app even, dan prikken we een moment."
         },
         {
           "vraag": "Ik zoek een goedkope website in Oosterhout. Kan dat bij jou?",
@@ -190,7 +190,7 @@
       "lokaal_titel": "Waarom lokale SEO uit Oosterhout zelf",
       "lokaal": [
         "Lokale SEO draait om plaatsnamen, wijken en wegen die je klant kent. Ik werk in Oosterhout, dus ik hoef niet op te zoeken waar Arkendonk ligt of hoe je van Dorst naar Den Hout rijdt.",
-        "We spreken af bij mij aan de Rietbeemd, in Dommelbergen, of bij jou op de zaak. Elke maand zie je wat er gedaan is, en heb je een vraag, dan bel je even."
+        "We spreken af bij mij in Dommelbergen, of bij jou op de zaak. Elke maand zie je wat er gedaan is, en heb je een vraag, dan bel je even."
       ],
       "lokaal_eigen": "Ik run in Oosterhout ook een eigen bedrijf, Kustermans Glas & Gevelreiniging. Hoe lokale klanten zoeken en kiezen, merk ik dus elke week zelf.",
       "ondernemen_titel": "Gevonden worden in Oosterhout",
@@ -211,7 +211,7 @@
         },
         {
           "titel": "Elke maand weten waar je staat",
-          "tekst": "Je krijgt een overzicht. Heb je er vragen over, dan bel je of spreken we af aan de Rietbeemd. Zo bepalen we samen wat er als volgende bijkomt."
+          "tekst": "Je krijgt een overzicht. Heb je er vragen over, dan bel je of spreken we af. Zo bepalen we samen wat er als volgende bijkomt."
         }
       ],
       "voorbeelden_titel": "Wat ik zou doen als het jouw zaak was",
@@ -272,7 +272,7 @@
       "lokaal_titel": "Ads-beheer van iemand die zelf adverteert",
       "lokaal": [
         "Ik adverteer al jaren met Google Ads voor mijn eigen bedrijf. Ik weet wat een klik kost als het je eigen geld is, en hoe snel een campagne budget opslokt zonder dat er iemand belt.",
-        "Je kunt langskomen aan de Rietbeemd, of ik kom bij jou. Elke maand hoor je wat je advertenties hebben gedaan en wat ik heb aangepast."
+        "We spreken af bij mij in Oosterhout, of ik kom bij jou. Elke maand hoor je wat je advertenties hebben gedaan en wat ik heb aangepast."
       ],
       "lokaal_eigen": "Dat eigen bedrijf is Kustermans Glas & Gevelreiniging, net als Stam Core gevestigd in Oosterhout.",
       "ondernemen_titel": "Adverteren in en rond Oosterhout",

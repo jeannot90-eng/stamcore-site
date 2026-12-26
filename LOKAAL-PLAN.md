@@ -33,7 +33,7 @@ De bestaande glazenwassers-pagina's (`/website-glazenwasser*`) blijven ongewijzi
 4. **Geen schoonmaak- of glazenwassersbedrijven als voorbeeldbranche** op de pagina's voor Oosterhout en ring 2. Jeannot doet in zijn eigen regio geen SEO voor schoonmaakbedrijven. Kies andere voorbeelden: kappers, installateurs, hoveniers, rijscholen, schilders, horeca, winkels, coaches, bouw en klussers.
 5. **Reviews:** nooit reviewteksten van Google overnemen of samenvatten zonder toestemming, en geen `aggregateRating` in de structured data voor Stam Core zelf. Link wel naar het Google Bedrijfsprofiel (https://maps.google.com/?cid=17300764218077348729, staat in `seo/lokaal/diensten.json`).
 6. **Prijzen** alleen uit `seo/config.json` (pakketten Start, Groei, Top en de website van €350).
-7. **Eén echt adres:** Rietbeemd 48, 4907 ED Oosterhout. Plaatspagina's buiten Oosterhout gebruiken `areaServed`, nooit een nep-adres.
+7. **Eén echte vestigingsplaats:** Oosterhout, zonder straat en huisnummer. Plaatspagina's buiten Oosterhout gebruiken `areaServed`, nooit een nep-adres.
 8. Bronvermeldingen nooit in de paginatekst, alleen in de JSON.
 9. Toon: Nederlands, je/jij, van ondernemer tot ondernemer, kort en concreet. Geen bureautaal.
 
@@ -62,7 +62,7 @@ Bestaat er al een pagina die op dezelfde zoekintentie mikt (bijvoorbeeld de home
 | # | Blok | Uniek? | Inhoud |
 |---|---|---|---|
 | 1 | Hero | ✅ | H1, 2–3 zinnen, CTA's: gratis website-scan en WhatsApp |
-| 2 | Waarom lokaal | ✅ | Stam Core zit in Oosterhout (Rietbeemd 48); Jeannot runt hier ook Kustermans Glas & Gevelreiniging, dus je praat met een ondernemer uit de buurt. Langskomen of afspreken kan. |
+| 2 | Waarom lokaal | ✅ | Stam Core zit in Oosterhout; Jeannot runt hier ook Kustermans Glas & Gevelreiniging, dus je praat met een ondernemer uit de buurt. Langskomen of afspreken kan. |
 | 3 | Ondernemen in {plaats} | ✅ verplicht | 150–250 woorden met geverifieerde feiten over de lokale ondernemersstructuur (centrum en winkelgebieden, bedrijventerreinen, kernen) en wat dat betekent voor gevonden worden. Bronnen in de JSON. |
 | 4 | Wat je krijgt | ⚪ per dienst | Website / lokale SEO / Ads: wat het is, in gewone taal |
 | 5 | Cases | ⚪ gedeeld | Uit §4, kort, met link naar `/werk` |

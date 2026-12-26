@@ -623,7 +623,7 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
       <p class="groot">${esc(fillTokens(tekst))}</p>
       <!-- /uniek -->
       ${knoppen(scanUrl, wa)}
-      <p>Of bel <a href="tel:${config.bedrijf.telefoonIntl}" class="link">${esc(config.bedrijf.telefoon)}</a>. Langskomen kan op ${esc(config.bedrijf.straat)} in ${esc(config.bedrijf.plaats)}, op afspraak.</p>
+      <p>Of bel <a href="tel:${config.bedrijf.telefoonIntl}" class="link">${esc(config.bedrijf.telefoon)}</a>. Langskomen kan in ${esc(config.bedrijf.plaats)}, op afspraak.</p>
     </div>
   </div>
 </section>`;
@@ -773,7 +773,7 @@ ${sectie(`${kop('Uit de praktijk', 'Recent werk')}
   <div class="w scheef">
     <div>
       <h2>Ondernemer in Oosterhout of omgeving?</h2>
-      <p class="groot" style="margin-top:1.25rem">Stam Core zit aan de Rietbeemd in Oosterhout. Ondernemers uit de buurt spreek ik het liefst gewoon in het echt. Zit je verder weg? Dan bellen we of spreken we online af.</p>
+      <p class="groot" style="margin-top:1.25rem">Stam Core zit in Oosterhout. Ondernemers uit de buurt spreek ik het liefst gewoon in het echt. Zit je verder weg? Dan bellen we of spreken we online af.</p>
     </div>
     <details class="plaatsblok" data-plaatsen open>
       <summary>Alle plaatsen</summary>
