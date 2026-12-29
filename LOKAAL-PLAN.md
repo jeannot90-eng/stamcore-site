@@ -91,7 +91,7 @@ Geen andere klanten noemen zonder dat Jeannot ze toevoegt.
 
 ## 5. Google Ads-pagina
 
-Google Ads-beheer staat nu nog onder "Binnenkort" op `/prijzen`. Bouw de pagina `/google-ads-uitbesteden-oosterhout` (en zo nodig de pijler) als **concept**, maar **publiceer hem niet** zolang `prijzen.ads_beheer_pm` niet is ingevuld in `seo/config.json`. *(2026-12-12, besluit Jeannot: er komt voorlopig geen prijs bij Ads-beheer; de pagina blijft concept tot Jeannot iets anders besluit, zie `publiceren_zonder_prijs` in `seo/lokaal/diensten.json`.)* Zodra de prijs er staat: verplaats Google Ads-beheer op `/prijzen` van "Binnenkort" naar een echte dienst, en publiceer.
+*(2026-12-29: Ads-beheer staat met prijs op `/prijzen`, zie `prijzen.los` in `seo/config.json`. Deze pagina blijft concept tot Jeannot ja zegt op publiceren.)* Google Ads-beheer stond tot dan onder "Binnenkort" op `/prijzen`. Bouw de pagina `/google-ads-uitbesteden-oosterhout` (en zo nodig de pijler) als **concept**, maar **publiceer hem niet** zolang `prijzen.ads_beheer_pm` niet is ingevuld in `seo/config.json`. *(2026-12-12, besluit Jeannot: er komt voorlopig geen prijs bij Ads-beheer; de pagina blijft concept tot Jeannot iets anders besluit, zie `publiceren_zonder_prijs` in `seo/lokaal/diensten.json`.)* Zodra de prijs er staat: verplaats Google Ads-beheer op `/prijzen` van "Binnenkort" naar een echte dienst, en publiceer.
 
 Inhoud: wat Ads-beheer is, waarom het lokaal sneller aanvragen oplevert dan SEO, dat het advertentiebudget apart is en rechtstreeks naar Google gaat, en dat Jeannot er jarenlange ervaring mee heeft voor zijn eigen bedrijf. Geen beloftes over kosten per klik of aantallen aanvragen.
 
