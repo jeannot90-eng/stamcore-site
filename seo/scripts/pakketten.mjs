@@ -4,7 +4,8 @@
    een template en `npm run seo:all` vult hem. Zo staat er nergens een bedrag met de hand.
 
    Partials:
-     pakketkaarten   /prijzen: vier secties. De pakketten met jaarkorting, looptijden en "Binnenkort",
+     pakketkaarten   /prijzen: vijf secties. De pakketten met jaarkorting, looptijden en "Binnenkort",
+                     het starterstarief met de oproep voor ondernemers die vastlopen,
                      de vergelijkingstabel met de waarde per onderdeel, los Google Ads-beheer, en de
                      stap van Groei met los Ads-beheer naar Top
      pakketcompact   compacte kaarten (naam, prijs, 3 punten) + knop naar /prijzen (pijlers)
@@ -32,6 +33,10 @@ const aanrader = pakketten.find((k) => k.aanrader);
 const tekst = (s, k) => fillTokens(String(s), { paginas_pm: k?.paginas_pm != null ? String(k.paginas_pm) : '' });
 const pm = (k) => euro(k.prijs_pm);
 
+// Starterstarief: de eerste maanden een lagere prijs voor een pakket.
+const starters = P.starters;
+const starterPakket = byId[starters.pakket];
+
 // Google Ads-beheer: ook los te koop, zonder pakket en zonder website van Stam Core.
 const los = P.los;
 
@@ -54,7 +59,7 @@ const verschilTop = top.prijs_pm - groeiMetAds;
 if (verschilTop <= 0) throw new Error('Top is niet duurder dan Groei met los Ads-beheer: pas stapOmhoog in pakketten.mjs aan.');
 
 /** Verkoopprijzen: mogen op de hele site staan (voor seo:check). */
-export const TOEGESTANE_BEDRAGEN = [...new Set([P.website_eenmalig, ...pakketten.map((k) => k.prijs_pm), ...pakketten.filter((k) => k.seo).map(jaarPrijs), los.prijs_pm, los.opzet_eenmalig])];
+export const TOEGESTANE_BEDRAGEN = [...new Set([P.website_eenmalig, ...pakketten.map((k) => k.prijs_pm), ...pakketten.filter((k) => k.seo).map(jaarPrijs), los.prijs_pm, los.opzet_eenmalig, starters.prijs_pm])];
 /** Waardes en de rekensom naar Top: alleen op /prijzen. */
 export const WAARDE_BEDRAGEN = [...new Set([...Object.keys(P.onderdelen).map((id) => waarde(id).bedrag), ...pakketten.map(waardePm), groeiMetAds, verschilTop])];
 
@@ -119,6 +124,32 @@ function vergelijking() {
 }
 
 const looptijdKlein = (k) => k.looptijd.replace(/^./, (c) => c.toLowerCase());
+
+const TELWOORD = ['nul', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes'];
+const starterMaanden = TELWOORD[starters.maanden] || String(starters.maanden);
+const wa = (t) => `https://wa.me/${config.bedrijf.whatsapp}?text=${encodeURIComponent(t)}`;
+
+function startersEnVastlopers() {
+  return `<section class="deel" id="starters">
+  <div class="w">
+    <div class="scheef gelijk" style="row-gap:4rem">
+      <div>
+        <h2>Net begonnen?</h2>
+        <p class="groot" style="margin-top:1.25rem">Staat je bedrijf korter dan een jaar bij de KvK? Dan betaal je voor ${esc(starterPakket.naam)} de eerste ${starterMaanden} maanden ${euro(starters.prijs_pm)} per maand.</p>
+        <p>Daarna is het ${pm(starterPakket)}. De website kost ook voor starters ${euro(P.website_eenmalig)} eenmalig. Je kunt dit niet samen met de jaarkorting gebruiken.</p>
+        <div class="knoppen"><a href="/?pakket=${esc(starterPakket.id)}#contact" class="knop">Begin met ${esc(starterPakket.naam)}</a></div>
+      </div>
+      <div>
+        <h2>Loopt het even niet?</h2>
+        <p class="groot" style="margin-top:1.25rem"><a href="tel:${config.bedrijf.telefoonIntl}" class="link">Bel</a> of <a href="${wa('Hoi Jeannot, het loopt even niet met mijn bedrijf. Kun je meedenken?')}" target="_blank" rel="noopener" class="link">app me</a>. Dan kijken we samen wat je nu nodig hebt en wat nog kan wachten.</p>
+        <h3 style="margin-top:2.5rem">Ken je iemand die vastloopt?</h3>
+        <p style="margin-top:1rem">Weet je een ondernemer die goed werk levert en toch te weinig klanten krijgt? Laten we diegene samen helpen. Vraag eerst even of ik contact mag opnemen, en stuur me dan een appje. Zo ben ik al eerder bij een ondernemer terechtgekomen.</p>
+        <div class="knoppen"><a href="${wa('Hoi Jeannot, ik ken een ondernemer die wel wat hulp kan gebruiken.')}" target="_blank" rel="noopener" class="knop open">App me over iemand</a></div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
 
 function losAds() {
   return `<section class="deel" id="google-ads">
@@ -205,6 +236,7 @@ export function pakketKaarten() {
     </div>
   </div>
 </section>
+${startersEnVastlopers()}
 ${vergelijking()}
 ${losAds()}
 ${stapOmhoog()}`;
@@ -256,6 +288,7 @@ export function homePakketten() {
       </li>`).join('\n      ')}
     </ul>
     <p style="margin-top:1.5rem">Alle bedragen ${esc(BTW)}. ${esc(jaarRegel)}</p>
+    <p>Net begonnen, of ken je een ondernemer die vastloopt? <a href="/prijzen#starters" class="link">Lees wat ik dan voor je kan doen</a>.</p>
     <div class="knoppen"><a href="/prijzen" class="knop open">Bekijk alle details</a></div>`;
 }
 

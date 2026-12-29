@@ -42,6 +42,10 @@
       "id": "ads", "naam": "Google Ads-beheer", "prijs_pm": 129, "opzet_eenmalig": 249,
       "looptijd": "Minimaal 3 maanden, daarna per maand opzegbaar"
     },
+    "starters": {
+      "_uitleg": "Voor bedrijven die korter dan een jaar bij de KvK staan. Niet samen met de jaarkorting.",
+      "pakket": "groei", "prijs_pm": 149, "maanden": 3
+    },
     "onderdelen": {
       "hosting": { "waarde_pm": 25 },
       "seo": { "waarde_pm": 149 },
