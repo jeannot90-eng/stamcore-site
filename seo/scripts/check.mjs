@@ -10,7 +10,7 @@ import {
   ROOT, SITE, PREVIEW_DIR, config, read, exists, slugify, words, loadNiches, loadCities, loadArticles, cityInfo, isExcluded,
   visibleText, uniqueText, trigrams, jaccard, resolveUrl, loadLokaal,
 } from './lib.mjs';
-import { TOEGESTANE_BEDRAGEN } from './pakketten.mjs';
+import { TOEGESTANE_BEDRAGEN, WAARDE_BEDRAGEN } from './pakketten.mjs';
 
 const niches = loadNiches();
 const cities = loadCities();
@@ -319,14 +319,17 @@ for (let i = 0; i < artikelZinnen.length; i++) for (let j = i + 1; j < artikelZi
 }
 
 // ── Bedragen: alleen wat in seo/config.json staat (hele site) ──────────────────
-// Elk €-bedrag op een pagina moet uit config.prijzen komen (website, pakketten, jaarkorting).
+// Elk €-bedrag op een pagina moet uit config.prijzen komen (website, pakketten, jaarkorting, los Ads-beheer).
+// De waardes per onderdeel mogen alleen op /prijzen staan.
 // Een bewust ander bedrag (bijv. een marktprijs in een artikel) zet je in een element met
 // data-vrij-bedrag; dat deel wordt overgeslagen.
 {
-  const toegestaan = new Set(TOEGESTANE_BEDRAGEN.map(Number));
+  const verkoop = new Set(TOEGESTANE_BEDRAGEN.map(Number));
+  const metWaarde = new Set([...verkoop, ...WAARDE_BEDRAGEN.map(Number)]);
   const lijst = (dir) => (exists(dir) ? fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`) : []);
   const bestanden = [...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')), ...lijst('kennis'), ...lijst(PREVIEW_DIR)];
   for (const file of bestanden) {
+    const toegestaan = file === 'prijzen.html' ? metWaarde : verkoop;
     const html = read(file)
       .replace(/<style[\s\S]*?<\/style>/g, '')
       .replace(/<(\w+)[^>]*\sdata-vrij-bedrag[^>]*>[\s\S]*?<\/\1>/g, '');

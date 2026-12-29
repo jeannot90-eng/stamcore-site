@@ -4,8 +4,9 @@
    een template en `npm run seo:all` vult hem. Zo staat er nergens een bedrag met de hand.
 
    Partials:
-     pakketkaarten   /prijzen: twee secties. De pakketten met jaarkorting, looptijden en "Binnenkort",
-                     en de vergelijkingstabel
+     pakketkaarten   /prijzen: vier secties. De pakketten met jaarkorting, looptijden en "Binnenkort",
+                     de vergelijkingstabel met de waarde per onderdeel, los Google Ads-beheer, en de
+                     stap van Groei met los Ads-beheer naar Top
      pakketcompact   compacte kaarten (naam, prijs, 3 punten) + knop naar /prijzen (pijlers)
      pakketregel     één regel "Start … · Groei … · Top …, website … eenmalig" + link
      homeprijs       prijsregel in de hero van de homepage
@@ -31,8 +32,31 @@ const aanrader = pakketten.find((k) => k.aanrader);
 const tekst = (s, k) => fillTokens(String(s), { paginas_pm: k?.paginas_pm != null ? String(k.paginas_pm) : '' });
 const pm = (k) => euro(k.prijs_pm);
 
-/** Alle bedragen die op de site mogen staan (voor seo:check). */
-export const TOEGESTANE_BEDRAGEN = [...new Set([P.website_eenmalig, ...pakketten.map((k) => k.prijs_pm), ...pakketten.filter((k) => k.seo).map(jaarPrijs)])];
+// Google Ads-beheer: ook los te koop, zonder pakket en zonder website van Stam Core.
+const los = P.los;
+
+// Waarde per onderdeel. Ads-beheer en de opzet halen hun waarde uit de losse prijs, zodat die maar op een plek staat.
+const waarde = (id) => {
+  const o = P.onderdelen[id];
+  if (!o) throw new Error(`seo/config.json: onderdeel "${id}" ontbreekt in prijzen.onderdelen.`);
+  if (o.los) return { bedrag: los[o.los], eenmalig: o.los.endsWith('_eenmalig') };
+  return { bedrag: o.waarde_pm ?? o.waarde_eenmalig, eenmalig: o.waarde_pm == null };
+};
+/** Alle onderdelen van een pakket, ook die van het pakket waar het op bouwt. */
+const onderdelenVan = (k) => [...(k.bouwt_op ? onderdelenVan(byId[k.bouwt_op]) : []), ...k.onderdelen];
+const waardePm = (k) => onderdelenVan(k).map(waarde).filter((w) => !w.eenmalig).reduce((som, w) => som + w.bedrag, 0);
+const heeftAds = (k) => onderdelenVan(k).includes('ads');
+
+// De stap omhoog: Groei met los Ads-beheer naast Top.
+const top = byId.top;
+const groeiMetAds = groei.prijs_pm + los.prijs_pm;
+const verschilTop = top.prijs_pm - groeiMetAds;
+if (verschilTop <= 0) throw new Error('Top is niet duurder dan Groei met los Ads-beheer: pas stapOmhoog in pakketten.mjs aan.');
+
+/** Verkoopprijzen: mogen op de hele site staan (voor seo:check). */
+export const TOEGESTANE_BEDRAGEN = [...new Set([P.website_eenmalig, ...pakketten.map((k) => k.prijs_pm), ...pakketten.filter((k) => k.seo).map(jaarPrijs), los.prijs_pm, los.opzet_eenmalig])];
+/** Waardes en de rekensom naar Top: alleen op /prijzen. */
+export const WAARDE_BEDRAGEN = [...new Set([...Object.keys(P.onderdelen).map((id) => waarde(id).bedrag), ...pakketten.map(waardePm), groeiMetAds, verschilTop])];
 
 // Jaarkorting: geldt voor de pakketten met lokale SEO (Groei en Top).
 const metKorting = pakketten.filter((k) => k.seo);
@@ -44,7 +68,7 @@ const kop = (k, tag) => `<${tag}>${esc(k.naam)}${k.aanrader ? ' <small>Aanrader<
         <p class="soort">${esc(k.label)}</p>
         <p class="bedrag">${pm(k)} <small>per maand</small></p>`;
 // Korte naam voor lopende tekst: "Groei + SEO"
-export const naamKort = (k) => `${k.naam}${k.seo ? ' + SEO' : ''}`;
+export const naamKort = (k) => `${k.naam}${k.seo ? ' + SEO' : ''}${heeftAds(k) ? ' + Ads' : ''}`;
 
 // ── /prijzen ────────────────────────────────────────────────────────────────
 function kaartVol(k) {
@@ -53,22 +77,31 @@ function kaartVol(k) {
         <p class="soort">${esc(k.looptijd)}</p>
         <ul class="vink">
           ${k.inhoud.map((i) => `<li>${esc(tekst(i, k))}</li>`).join('\n          ')}
-        </ul>
+        </ul>${k.seo ? `
+        <p class="waarde">Onderdelen samen t.w.v. ${euro(waardePm(k))} per maand</p>` : ''}
         <a href="/?pakket=${k.id}#contact" class="knop${k.aanrader ? '' : ' open'}">Kies ${esc(k.naam)}</a>
       </li>`;
 }
 
-function cel(waarde, k) {
-  if (waarde === true) return '<span aria-label="ja">&check;</span>';
-  if (waarde === false || waarde == null) return '<span aria-label="nee">&ndash;</span>';
-  return esc(tekst(waarde, k));
+function cel(v, k) {
+  if (v === true) return '<span aria-label="ja">&check;</span>';
+  if (v === false || v == null) return '<span aria-label="nee">&ndash;</span>';
+  return esc(tekst(v, k));
+}
+const aantallen = { groei_aantal: String(groei.paginas_pm), extra_aantal: String(top.paginas_pm - groei.paginas_pm) };
+function rij(r) {
+  const w = r.waarde && waarde(r.waarde);
+  const naam = `${esc(fillTokens(r.onderdeel, aantallen))}${w ? `<small>t.w.v. ${euro(w.bedrag)} ${w.eenmalig ? 'eenmalig' : 'per maand'}</small>` : ''}`;
+  // Met een waarde volgt het vinkje uit de onderdelen van het pakket; een eigen tekst per pakket gaat voor.
+  return `<tr><th scope="row">${naam}</th>${pakketten.map((k) => `<td>${cel(r[k.id] ?? (r.waarde ? onderdelenVan(k).includes(r.waarde) : false), k)}</td>`).join('')}</tr>`;
 }
 
 function vergelijking() {
   const head = pakketten.map((k) => `<th scope="col">${esc(k.naam)}${k.label ? `<small>${esc(k.label)}</small>` : ''}</th>`).join('');
-  const rows = P.vergelijking.map((r) => `<tr><th scope="row">${esc(tekst(r.onderdeel))}</th>${pakketten.map((k) => `<td>${cel(r[k.id], k)}</td>`).join('')}</tr>`);
+  const rows = P.vergelijking.map(rij);
+  rows.push(`<tr><th scope="row">Waarde samen, per maand</th>${pakketten.map((k) => `<td>${euro(waardePm(k))}</td>`).join('')}</tr>`);
   rows.push(`<tr><th scope="row">Looptijd</th>${pakketten.map((k) => `<td>${esc(k.looptijd)}</td>`).join('')}</tr>`);
-  rows.push(`<tr class="som"><th scope="row">Per maand</th>${pakketten.map((k) => `<td>${pm(k)}${k.seo ? `<small>${euro(jaarPrijs(k))} bij een jaar</small>` : ''}</td>`).join('')}</tr>`);
+  rows.push(`<tr class="som"><th scope="row">Je betaalt per maand</th>${pakketten.map((k) => `<td>${pm(k)}${k.seo ? `<small>${euro(jaarPrijs(k))} bij een jaar</small>` : ''}</td>`).join('')}</tr>`);
   return `<section class="deel">
   <div class="w">
       <h2>Vergelijk de pakketten</h2>
@@ -80,7 +113,68 @@ function vergelijking() {
           </tbody>
         </table>
       </div>
-      <p class="klein" style="margin-top:1rem">Alle bedragen ${esc(BTW)}. Website ${euro(P.website_eenmalig)} eenmalig bij elk pakket.</p>
+      <p class="klein" style="margin-top:1rem">Alle bedragen ${esc(BTW)}. Website ${euro(P.website_eenmalig)} eenmalig bij elk pakket. De waarde per onderdeel heb ik zelf bepaald, zodat je ziet wat er in een pakket zit. Los te koop is alleen <a href="#google-ads" class="link">Google Ads-beheer</a>.</p>
+  </div>
+</section>`;
+}
+
+const looptijdKlein = (k) => k.looptijd.replace(/^./, (c) => c.toLowerCase());
+
+function losAds() {
+  return `<section class="deel" id="google-ads">
+  <div class="w scheef">
+    <div class="kop">
+      <h2>${esc(los.naam)}, ook zonder pakket</h2>
+      <p class="groot">Wil je alleen adverteren in Google? Dat kan los, ook als een ander je website heeft gemaakt.</p>
+    </div>
+    <div>
+      <div class="tabel">
+        <table>
+          <tbody>
+            <tr class="som"><th scope="row">Beheer</th><td>${euro(los.prijs_pm)} per maand</td></tr>
+            <tr class="som"><th scope="row">Opzet</th><td>${euro(los.opzet_eenmalig)} eenmalig</td></tr>
+            <tr><th scope="row">Looptijd</th><td>${esc(los.looptijd)}</td></tr>
+            <tr><th scope="row">Advertentiekosten</th><td>Betaal je rechtstreeks aan Google, in je eigen account</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:2.5rem">Wat ik bij de opzet doe</h3>
+      <ul class="vink" style="margin-top:1rem">
+        <li>De campagne maken, voor de diensten en plaatsen waar je werk zoekt</li>
+        <li>Aanvragen meetbaar maken, zodat je ziet hoe vaak iemand via een advertentie belt, appt of het formulier invult</li>
+        <li>De pagina nakijken waar mensen na een klik op uitkomen</li>
+      </ul>
+      <h3 style="margin-top:2rem">Daarna, elke maand</h3>
+      <p style="margin-top:1rem">Ik loop na bij welke zoekopdrachten je advertentie verscheen. Zit daar geen klant achter, dan sluit ik dat woord uit. Je hoort van mij wat ik heb aangepast en waarom.</p>
+      <h3 style="margin-top:2rem">Wat ik van jou nodig heb</h3>
+      <p style="margin-top:1rem">Een eigen Google Ads-account met je eigen betaalmethode, en toegang tot je website om de aanvragen te kunnen meten. Heb je nog geen account, dan help ik je op weg. Hoeveel aanvragen je krijgt, kan ik vooraf niet zeggen. Dat hangt af van je vak, je budget en je werkgebied.</p>
+      <div class="knoppen"><a href="/?pakket=${los.id}#contact" class="knop">Vraag Google Ads-beheer aan</a></div>
+    </div>
+  </div>
+</section>`;
+}
+
+function stapOmhoog() {
+  const extra = top.paginas_pm - groei.paginas_pm;
+  return `<section class="deel">
+  <div class="w scheef">
+    <div class="kop">
+      <h2>${esc(groei.naam)} met Google Ads erbij, of ${esc(top.naam)}?</h2>
+    </div>
+    <div>
+      <div class="tabel" tabindex="0" role="region" aria-label="${esc(groei.naam)} met los Google Ads-beheer naast ${esc(top.naam)}">
+        <table>
+          <thead><tr><td></td><th scope="col">${esc(groei.naam)} met los Ads-beheer</th><th scope="col">${esc(top.naam)}</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Nieuwe pagina's per maand</th><td>tot ${groei.paginas_pm}</td><td>tot ${top.paginas_pm}</td></tr>
+            <tr><th scope="row">Kennisartikel met posts</th><td>${cel(false)}</td><td>1 per maand</td></tr>
+            <tr><th scope="row">Opzet van Google Ads</th><td>${euro(los.opzet_eenmalig)} eenmalig</td><td>zit erbij</td></tr>
+            <tr class="som"><th scope="row">Per maand</th><td>${euro(groeiMetAds)}<small>${pm(groei)} + ${euro(los.prijs_pm)}</small></td><td>${pm(top)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.5rem">${esc(top.naam)} kost ${euro(verschilTop)} per maand meer. Daarvoor komen er tot ${extra} extra pagina's per maand bij en een kennisartikel met posts. Heb je die niet nodig, dan betaal je met ${esc(groei.naam)} en los Ads-beheer per maand minder.</p>
+    </div>
   </div>
 </section>`;
 }
@@ -96,7 +190,7 @@ export function pakketKaarten() {
       <div>
         <h3>Jaarkorting en looptijden</h3>
         <ul class="vink" style="margin-top:1rem">
-          <li><strong>${esc(jaarNamen)} voor een jaar vastleggen:</strong> ${P.jaarkorting_procent}% korting. ${metKorting.map((k) => `${esc(k.naam)} ${euro(jaarPrijs(k))} per maand in plaats van ${pm(k)}`).join(', ')}.</li>
+          <li><strong>${esc(jaarNamen)} voor een jaar vastleggen:</strong> ${P.jaarkorting_procent}% korting. ${metKorting.map((k) => `${esc(k.naam)} is dan ${euro(jaarPrijs(k))}`).join(' en ')} per maand.</li>
           ${pakketten.map((k) => `<li><strong>${esc(k.naam)}:</strong> ${esc(k.looptijd.replace(/^./, (c) => c.toLowerCase()))}.</li>`).join('\n          ')}
           <li>Overstappen naar een hoger pakket kan altijd. Alle bedragen ${esc(BTW)}.</li>
         </ul>
@@ -111,7 +205,9 @@ export function pakketKaarten() {
     </div>
   </div>
 </section>
-${vergelijking()}`;
+${vergelijking()}
+${losAds()}
+${stapOmhoog()}`;
 }
 
 // ── Compact (pijlers) ───────────────────────────────────────────────────────
@@ -167,7 +263,7 @@ export function homePakketten() {
 // Elk antwoord staat ook elders op de site: prijs, planning en eigendom op /website-laten-maken, de bestaande
 // website op /website-laten-maken-dongen, de looptijden op /prijzen. Pas je daar iets aan, doe het dan ook hier.
 export const HOME_FAQ = [
-  { vraag: 'Wat kost een website met lokale SEO voor een zzp\'er of klein bedrijf?', antwoord: `De website kost ${euro(P.website_eenmalig)} eenmalig. Daarna betaal je ${pm(byId.start)} per maand voor hosting en onderhoud. Wil je ook gevonden worden in je regio, dan kies je een pakket met lokale SEO: ${metKorting.map((k) => `${k.naam} voor ${pm(k)}`).join(' of ')} per maand. Alle bedragen zijn ${BTW}.` },
+  { vraag: 'Wat kost een website met lokale SEO voor een zzp\'er of klein bedrijf?', antwoord: `De website kost ${euro(P.website_eenmalig)} eenmalig. Daarna betaal je ${pm(byId.start)} per maand voor hosting en onderhoud. Wil je ook gevonden worden in je regio, dan kies je een pakket met lokale SEO: ${metKorting.map((k) => `${k.naam} voor ${pm(k)}`).join(' of ')} per maand. Bij ${top.naam} zit ook ${los.naam}. Alle bedragen zijn ${BTW}.` },
   { vraag: 'Hoe snel staat mijn website online?', antwoord: 'Dat hangt vooral af van hoe snel we teksten en foto\'s rond hebben. Na het eerste gesprek krijg je een planning, zodat je weet waar je aan toe bent.' },
   { vraag: 'Is de website echt van mij als ik later stop?', antwoord: 'Ja. De website, het domein, de teksten en alle pagina\'s zijn van jou. Stop je later, dan neem je alles mee.' },
   { vraag: 'Hoe kom ik hoger in Google Maps in mijn eigen werkgebied?', antwoord: 'Google kijkt of je bij de zoekvraag past, hoe dichtbij je zit en hoe bekend je bent. Waar je zit, kun je niet veranderen. De rest wel. Zorg dat je Bedrijfsprofiel klopt, maak pagina\'s per dienst en plaats, en vraag na elke klus om een review. Een vaste plek kan niemand je beloven.' },
@@ -188,9 +284,11 @@ export const homeFaqSchema = () => ldScript({ '@context': 'https://schema.org', 
 
 // ── FAQ /prijzen ────────────────────────────────────────────────────────────
 export const PRIJZEN_FAQ = [
-  { vraag: 'Wat is het verschil tussen de pakketten?', antwoord: `${byId.start.naam} (${pm(byId.start)} per maand) houdt je website online en bijgehouden, met een ingericht Google Bedrijfsprofiel. ${groei.naam} (${pm(groei)} per maand) voegt lokale SEO toe en laat je groeien: tot ${groei.paginas_pm} nieuwe plaats- of dienstpagina's per maand, je Bedrijfsprofiel bijgehouden, een reviewlink met QR-code en een maandoverzicht. ${byId.top.naam} (${pm(byId.top)} per maand, ook met lokale SEO) doet dat met tot ${byId.top.paginas_pm} pagina's per maand, plus een kennisartikel per maand met kant-en-klare posts. De website kost bij elk pakket ${euro(P.website_eenmalig)} eenmalig. Alle bedragen ${BTW}.` },
+  { vraag: 'Wat is het verschil tussen de pakketten?', antwoord: `${byId.start.naam} (${pm(byId.start)} per maand) houdt je website online en bijgehouden, met een ingericht Google Bedrijfsprofiel. ${groei.naam} (${pm(groei)} per maand) voegt lokale SEO toe en laat je groeien: tot ${groei.paginas_pm} nieuwe plaats- of dienstpagina's per maand, je Bedrijfsprofiel bijgehouden, een reviewlink met QR-code en een maandoverzicht. ${byId.top.naam} (${pm(byId.top)} per maand, ook met lokale SEO) doet dat met tot ${byId.top.paginas_pm} pagina's per maand, plus ${los.naam} en een kennisartikel per maand met kant-en-klare posts. De website kost bij elk pakket ${euro(P.website_eenmalig)} eenmalig. Alle bedragen ${BTW}.` },
   { vraag: 'Kan ik later overstappen?', antwoord: 'Ja. Naar een hoger pakket kan op elk moment. Naar een lager pakket kan na de minimale looptijd.' },
-  { vraag: 'Hoe lang zit ik vast?', antwoord: `${pakketten.map((k) => `${k.naam}: ${k.looptijd.replace(/^./, (c) => c.toLowerCase())}`).join('. ')}. Leg je ${jaarNamen} voor een jaar vast, dan krijg je ${P.jaarkorting_procent}% korting: ${metKorting.map((k) => `${k.naam} is dan ${euro(jaarPrijs(k))}`).join(' en ')} per maand.` },
+  { vraag: 'Hoe lang zit ik vast?', antwoord: `${pakketten.map((k) => `${k.naam}: ${k.looptijd.replace(/^./, (c) => c.toLowerCase())}`).join('. ')}. Los ${los.naam}: ${looptijdKlein(los)}. Leg je ${jaarNamen} voor een jaar vast, dan krijg je ${P.jaarkorting_procent}% korting: ${metKorting.map((k) => `${k.naam} is dan ${euro(jaarPrijs(k))}`).join(' en ')} per maand.` },
+  { vraag: `Kan ik alleen ${los.naam} nemen?`, antwoord: `Ja, je hebt er geen pakket en geen website van mij voor nodig. Het kost ${euro(los.prijs_pm)} per maand, plus ${euro(los.opzet_eenmalig)} eenmalig voor de opzet. Bij ${top.naam} zit het er al bij.` },
+  { vraag: 'Zitten de advertentiekosten in de prijs?', antwoord: `Nee. Wat je aan advertenties uitgeeft, betaal je rechtstreeks aan Google. Dat is bij los beheer zo en bij ${top.naam} ook. Je bepaalt zelf hoeveel je per dag uitgeeft.` },
   { vraag: 'Is de website van mij?', antwoord: 'Ja. Website, domein, teksten en alle pagina\'s blijven van jou, ook als je stopt.' },
   { vraag: 'Belooft Stam Core posities in Google?', antwoord: 'Nee. Niemand kan een plek in Google beloven, en wie dat wel doet, moet je wantrouwen. Ik zorg dat je site en Bedrijfsprofiel goed in elkaar zitten en dat er elke maand iets bijkomt. In het maandoverzicht zie je hoe vaak je gevonden, aangeklikt en gebeld wordt.' },
 ];
@@ -213,9 +311,22 @@ export function offers() {
   ];
 }
 
+/** Los Google Ads-beheer: alleen in het aanbod van /prijzen, niet bij de diensten op de andere pagina's. */
+function losOffers() {
+  const basis = { '@type': 'Offer', priceCurrency: 'EUR', url: `${SITE}/prijzen` };
+  return [
+    { ...basis, '@id': `${SITE}/prijzen#ads-beheer`, name: los.naam, price: String(los.prijs_pm),
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: String(los.prijs_pm), priceCurrency: 'EUR', unitCode: 'MON', unitText: 'maand', valueAddedTaxIncluded: false },
+      description: `Ook zonder pakket. ${los.looptijd}. Advertentiekosten betaal je rechtstreeks aan Google. ${Btw}.` },
+    { ...basis, '@id': `${SITE}/prijzen#ads-opzet`, name: 'Google Ads opzetten', price: String(los.opzet_eenmalig),
+      priceSpecification: { '@type': 'PriceSpecification', price: String(los.opzet_eenmalig), priceCurrency: 'EUR', valueAddedTaxIncluded: false },
+      description: `Eenmalig, bij los ${los.naam}. Campagne opzetten, aanvragen meetbaar maken en de landingspagina controleren. ${Btw}.` },
+  ];
+}
+
 export function prijzenSchema() {
   const graph = [
-    { '@type': 'OfferCatalog', '@id': `${SITE}/prijzen#aanbod`, name: 'Pakketten Stam Core', url: `${SITE}/prijzen`, itemListElement: offers() },
+    { '@type': 'OfferCatalog', '@id': `${SITE}/prijzen#aanbod`, name: 'Pakketten Stam Core', url: `${SITE}/prijzen`, itemListElement: [...offers(), ...losOffers()] },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: 'Prijzen', item: `${SITE}/prijzen` },
@@ -241,7 +352,8 @@ export function prijzenMeta() {
 export function pakketOpties() {
   return [
     '<option value="">Weet ik nog niet</option>',
-    ...pakketten.map((k) => `<option value="${esc(k.naam)}" data-pakket="${esc(k.id)}"${k.seo ? ' data-seo' : ''}>${esc(k.naam)}${k.seo ? ' (met lokale SEO)' : ''}, ${pm(k)} per maand</option>`),
+    ...pakketten.map((k) => `<option value="${esc(k.naam)}" data-pakket="${esc(k.id)}"${k.seo ? ' data-seo' : ''}${heeftAds(k) ? ' data-ads' : ''}>${esc(k.naam)}${k.seo ? ` (${esc(k.label.replace(/^./, (c) => c.toLowerCase()))})` : ''}, ${pm(k)} per maand</option>`),
+    `<option value="Los ${esc(los.naam)}" data-pakket="${esc(los.id)}" data-ads data-los>Los ${esc(los.naam)}, ${euro(los.prijs_pm)} per maand</option>`,
   ].join('\n                ');
 }
 

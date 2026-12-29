@@ -38,6 +38,6 @@ Werk je in en rond Oosterhout, dan spreken we af bij mij of bij jou. Daarbuiten 
 
 ## Wat het kost
 
-Lokale SEO zit in de pakketten Groei en Top, naast de website van {website_eenmalig} eenmalig. Groei is voor de meeste ondernemers het begin. Top is voor wie sneller wil uitbreiden, met meer pagina's per maand en een kennisartikel op de eigen site.
+Lokale SEO zit in de pakketten Groei en Top, naast de website van {website_eenmalig} eenmalig. Groei is voor de meeste ondernemers het begin. Top is voor wie sneller wil uitbreiden, met meer pagina's per maand en een kennisartikel op de eigen site. Bij Top zit ook het beheer van je Google Ads.
 
 Nog geen goede website? Lees eerst wat er komt kijken bij [een website laten maken](/website-laten-maken). Of doe de [gratis website-scan](/website-scan?bron=lokale-seo) om te zien hoe je huidige site ervoor staat.

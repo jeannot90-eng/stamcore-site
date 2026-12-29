@@ -37,6 +37,8 @@ export const TOKENS = {
   ...Object.fromEntries(p.pakketten.filter((k) => k.seo).map((k) => [`${k.id}_jaar_pm`, euro(jaarPrijs(k))])),
   vanaf_pm: euro(Math.min(...p.pakketten.map((k) => k.prijs_pm))),
   btw: p.btw,
+  ads_pm: euro(p.los.prijs_pm),
+  ads_opzet: euro(p.los.opzet_eenmalig),
   ...Object.fromEntries(p.pakketten.flatMap((k) => [
     [`${k.id}_pm`, euro(k.prijs_pm)],
     [`${k.id}_looptijd`, k.looptijd.replace(/^./, (c) => c.toLowerCase())],

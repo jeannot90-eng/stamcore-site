@@ -51,6 +51,7 @@ def prijzen() -> dict:
     for k in p["pakketten"]:
         uit[k["id"]] = k["prijs_pm"]
         uit[k["id"] + "_paginas"] = k.get("paginas_pm", 0)
+    uit["ads"], uit["ads_opzet"] = p["los"]["prijs_pm"], p["los"]["opzet_eenmalig"]
     uit["termijn"] = (uit["website"] + 3 * uit["groei"]) // 3  # een derde van de eerste drie maanden met Groei
     return uit
 
