@@ -14,6 +14,8 @@
      8. dode interne links: pagina, bestand of #anker bestaat niet, of de link gaat naar een doorverwezen adres
      9. zinnen in de vorm "geen X, maar Y"
     10. plaatspagina's: hooguit 25% overlap met een andere pagina (overlap.mjs)
+    11. titel voor delen: og:title en twitter:title zijn precies gelijk aan de title (build.mjs vult ze).
+        Alleen een pagina met noindex (404, privacy) mag ze weglaten.
    Reviews van klanten (<blockquote>) zijn letterlijk en tellen niet mee bij 1 en 9.
 
    Gebruik: node seo/scripts/controle.mjs [--lijst]   (--lijst toont ook de pagina's zonder fout)
@@ -73,6 +75,13 @@ for (const f of bestanden) {
   else if (title.length > TITLE_MAX) meld('title', `${title.length} tekens (max ${TITLE_MAX})`);
   const meta = ontleed((kaal.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').trim();
   if (meta.length < META_MIN || meta.length > META_MAX) meld('description', `${meta.length} tekens (${META_MIN} tot ${META_MAX})`);
+
+  const noindex = /<meta name="robots" content="[^"]*noindex/.test(kaal);
+  for (const [tag, naam] of [['og:title', 'property'], ['twitter:title', 'name']]) {
+    const waarden = [...kaal.matchAll(/<meta\b[^>]*>/g)].filter((m) => attr(m[0], naam) === tag).map((m) => ontleed(attr(m[0], 'content') || '').trim());
+    if (!waarden.length && !noindex) meld('titel voor delen', `${tag} ontbreekt`);
+    for (const w of waarden) if (w !== title) meld('titel voor delen', `${tag} is "${w}", de title is "${title}" (draai npm run generate)`);
+  }
 
   const h1 = (zonderScript.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) meld('H1', `${h1} gevonden, precies 1 nodig`);

@@ -9,7 +9,7 @@
    3. Kennisartikelen uit seo/articles/*.md → /kennis/{slug}.html (concept → _preview/kennis/)
    4. Blokken "Per stad" en "Kennis" op de pijler bijwerken (markers PLAATSEN / KENNIS)
    5. Header/footer/scripts/scanblok uit templates/partials/, pakket-/prijsblokken uit pakketten.mjs,
-      en inline CSS in alle pagina's
+      en inline CSS in alle pagina's; og:title en twitter:title worden gelijk aan de <title>
    Daarna: npm run seo:check en npm run seo:sitemap (of in één keer: npm run seo:all).
 =========================================================================== */
 import fs from 'node:fs';
@@ -174,7 +174,12 @@ const inlineCss = (src) => src
   .replace(/<!-- css:app -->[\s\S]*?<!-- \/css:app -->/, () => `<!-- css:app --><style>${appCss}</style><!-- /css:app -->`);
 /** Lichte secties wisselen vanzelf af: wit, lichtgrijs, wit. De donkere .hero en secties met data-vast tellen niet mee. */
 const wissel = (src) => { let n = 0; return src.replace(/(<(?:section|div)\b[^>]*\bclass="deel)( grijs)?(?=[" ])([^>]*>)/g, (m, a, g, c) => (/\sdata-vast\b/.test(m) ? m : `${a}${n++ % 2 ? ' grijs' : ''}${c}`)); };
-const finish = (html) => wissel(inlineCss(fillPartials(html)));
+/** Titel voor delen (og:title, twitter:title): altijd de <title> van de pagina. Pas dus alleen de <title> aan. */
+const deelTitel = (html) => {
+  const titel = (html.match(/<title>([^<]*)<\/title>/) || [])[1]?.trim().replace(/"/g, '&quot;');
+  return titel ? html.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, (_, a, b) => a + titel + b) : html;
+};
+const finish = (html) => deelTitel(wissel(inlineCss(fillPartials(html))));
 
 const cityTpl = read('seo/templates/city.html');
 /** Alinea's met inline opmaak en links ([tekst](/url)). */
